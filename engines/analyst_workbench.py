@@ -23,6 +23,8 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from typing import Any, Dict, List, Optional, Tuple
 
+from engines.pdf_note_indexer import get_pdf_indexer
+
 # In-memory cache for live company-specific news: {ticker: (epoch_ts, [items])}
 _COMPANY_NEWS_CACHE: Dict[str, Tuple[float, List[Dict[str, str]]]] = {}
 _NEWS_TTL_SEC = 900  # 15 minutes
@@ -724,6 +726,80 @@ def parse_borrowings_note(raw_text: str) -> Dict[str, Any]:
 
 
 # ==============================================================================
+# 4B. SECTOR PEER VALUATION COMPS ENGINE
+# ==============================================================================
+def build_sector_peer_comps(
+    ticker: str,
+    all_companies: Dict[str, Dict[str, Any]],
+) -> Dict[str, Any]:
+    """
+    Build a buy-side Sector Peer Comps table comparing `ticker` side-by-side
+    against every covered NSE peer in the same sector (e.g. KCB vs all Kenyan Banks,
+    or SASN vs all Kenyan Agriculture stocks).
+    """
+    sym = ticker.strip().upper()
+    target = all_companies.get(sym)
+    if not target:
+        return {"sector": "Unknown", "median_pe": None, "median_yield": None, "peers": []}
+
+    sector = target.get("sector", "Other")
+    peers = []
+    pe_vals: List[float] = []
+    yld_vals: List[float] = []
+
+    for tk, comp in all_companies.items():
+        if comp.get("sector") != sector:
+            continue
+        a = comp.get("audited_7yr", {})
+        fm = comp.get("forensic_metrics", {})
+        dp = comp.get("debt_profile") or get_debt_lender_profile(tk, comp)
+        tech = comp.get("technical", {})
+
+        price = float(comp.get("price_kes", 0.0))
+        eps = float(a.get("eps_kes", [0.0])[-1])
+        pe = round(price / eps, 2) if (price > 0 and eps > 0.05) else None
+        if pe is not None and pe < 80:
+            pe_vals.append(pe)
+
+        div_yld = float(fm.get("div_yield_pct", 0.0))
+        if div_yld > 0:
+            yld_vals.append(div_yld)
+
+        npl = float(a.get("npl_ratio_pct", [0.0])[-1])
+        peers.append(
+            {
+                "ticker": tk,
+                "name": comp.get("name", tk),
+                "is_active": tk == sym,
+                "price_kes": round(price, 2),
+                "pe_ratio": pe,
+                "div_yield_pct": round(div_yld, 1),
+                "payout_pct": round(float(fm.get("payout_ratio_pct", 0.0)), 1),
+                "pat_growth_2yr_pct": round(float(fm.get("pat_growth_2yr_pct", 0.0)), 1),
+                "npl_pct": round(npl, 1) if sector == "Banking" else None,
+                "icr_x": dp.get("interest_coverage_x"),
+                "alpha_score": fm.get("alpha_score", 0),
+                "tech_score": tech.get("score", 0.0),
+                "tech_signal": tech.get("signal", "--"),
+                "confluence": tech.get("confluence", "--"),
+            }
+        )
+
+    peers.sort(key=lambda r: (-int(r["alpha_score"]), r["pe_ratio"] or 999))
+    pe_vals.sort()
+    yld_vals.sort()
+    med_pe = round(pe_vals[len(pe_vals) // 2], 2) if pe_vals else None
+    med_yld = round(yld_vals[len(yld_vals) // 2], 1) if yld_vals else None
+
+    return {
+        "sector": sector,
+        "median_pe": med_pe,
+        "median_yield": med_yld,
+        "peers": peers,
+    }
+
+
+# ==============================================================================
 # 5. INTERACTIVE "ASK THE FINANCIAL ANALYST" Q&A ENGINE
 # ==============================================================================
 def answer_analyst_question(
@@ -735,7 +811,8 @@ def answer_analyst_question(
 ) -> Dict[str, Any]:
     """
     Answer natural-language equity research questions about a single NSE company
-    with causal profit attribution, lender breakdown, live news, and technical confluence.
+    with causal profit attribution, lender breakdown, verbatim PDF Note citations,
+    live news, and technical confluence.
     """
     q = (question or "").strip().lower()
     name = company.get("name", ticker)
@@ -744,6 +821,23 @@ def answer_analyst_question(
     fm = company.get("forensic_metrics", {})
     forensic = company.get("forensic_annual_report", {})
     cat = company.get("catalyst_calendar", {})
+
+    # Pull real verbatim PDF Note citations from SQLite FTS5 index!
+    indexer = get_pdf_indexer()
+    pdf_citations = indexer.search_citations(ticker, question or "profit borrowings", limit=4)
+    pdf_status = indexer.get_ticker_pdf_status(ticker)
+    has_official = pdf_status.get("has_official_pdf", False)
+    source_tag = (
+        "VERIFIED OFFICIAL AUDITED PDF INDEXED"
+        if has_official
+        else "CURATED ANALYST MODEL (Upload Official Audited PDF for Verbatim Note Citations)"
+    )
+
+    def _wrap(res: Dict[str, Any]) -> Dict[str, Any]:
+        res["pdf_citations"] = pdf_citations
+        res["source_tag"] = source_tag
+        res["has_official_pdf"] = has_official
+        return res
 
     # Route intent like a buy-side analyst
     if any(w in q for w in ["why", "profit", "drop", "fell", "loss", "earn", "margin", "revenue", "income", "decline", "down"]):
@@ -756,13 +850,13 @@ def answer_analyst_question(
         )
         if news:
             bullets.append(f"Latest Related News: \"{news[0]['title']}\" ({news[0]['source']})")
-        return {
+        return _wrap({
             "category": "PROFIT ATTRIBUTION & CAUSAL BRIDGE",
             "title": f"Why {ticker} ({name}) Profit Moved",
             "verdict": bridge["headline"],
             "bullets": bullets,
             "evidence_table": bridge["waterfall"],
-        }
+        })
 
     if any(w in q for w in ["debt", "lender", "loan", "bank", "interest", "borrow", "owe", "bond", "credit", "solven"]):
         bullets = [
@@ -774,13 +868,13 @@ def answer_analyst_question(
             bullets.append(
                 f"Lender: {ld['lender']} — KES {ld['amount_kes_m']:,.0f}M ({ld['currency']}) @ {ld['rate']} | Matures {ld['maturity']} | {ld['facility']}"
             )
-        return {
+        return _wrap({
             "category": "DEBT & LENDER X-RAY",
             "title": f"{ticker} ({name}) Lenders, Facilities & Interest Burden",
             "verdict": debt["credit_verdict"],
             "bullets": bullets,
             "lenders": debt["lenders"],
-        }
+        })
 
     if any(w in q for w in ["dividend", "dps", "yield", "payout", "book closure", "income"]):
         a = company.get("audited_7yr", {})
@@ -793,12 +887,12 @@ def answer_analyst_question(
             f"Historical Ex-Div Behavior: Avg drop {cat.get('ex_div_drop_avg_pct', 0)}% with {cat.get('ex_div_recovery_days', 0)}-day recovery.",
             f"Balance Sheet Backing: Cash KES {debt['cash_kes_m']:,.0f}M | Interest Coverage {debt['interest_coverage_x']}x.",
         ]
-        return {
+        return _wrap({
             "category": "DIVIDEND SAFETY & CATALYST CHECK",
             "title": f"{ticker} ({name}) Dividend Sustainability",
             "verdict": f"Yield {fm.get('div_yield_pct', 0)}% | Payout {fm.get('payout_ratio_pct', 0)}% | Raise Prob {cat.get('dividend_raise_prob_pct', 50)}%",
             "bullets": bullets,
-        }
+        })
 
     if any(w in q for w in ["news", "headline", "latest", "happening", "catalyst", "rumor"]):
         bullets = [
@@ -806,12 +900,12 @@ def answer_analyst_question(
             for n in news
         ] or [f"No fresh RSS headlines returned right now for {name}; check Business Daily / Kenyan Wall Street."]
         bullets.append(f"Upcoming Calendar Catalyst: {cat.get('next_event', 'Next Earnings Release')} ({cat.get('expected_window', 'TBD')})")
-        return {
+        return _wrap({
             "category": "LIVE COMPANY NEWS & CATALYSTS",
             "title": f"Latest Live Intelligence on {ticker} ({name})",
             "verdict": f"{len(news)} live headlines fetched for {name}",
             "bullets": bullets,
-        }
+        })
 
     if any(w in q for w in ["buy", "sell", "entry", "signal", "technical", "chart", "trade", "worth", "valuation"]):
         tech_sig = tech.get("signal", "--")
@@ -824,14 +918,14 @@ def answer_analyst_question(
             f"Profit & Debt Check: {bridge['headline']}",
             f"Credit Check: {debt['credit_verdict']}",
         ]
-        return {
+        return _wrap({
             "category": "BUY / SELL CONFLUENCE VERDICT",
             "title": f"{ticker} ({name}) Fundamental + Technical Trade Read",
             "verdict": f"{conf} | Alpha {fm.get('alpha_score', 0)}/99 | Tech {tech_sc:+.1f} ({tech_sig})",
             "bullets": bullets,
-        }
+        })
 
-    # Comprehensive Executive Analyst Memo (default / governance / overview)
+    # Comprehensive Executive Analyst Memo (default / governance / overview / note lookup)
     ceo = forensic.get("ceo_chairman_statement", {})
     aud = forensic.get("auditor_kams", {})
     bullets = [
@@ -843,9 +937,9 @@ def answer_analyst_question(
     ]
     if news:
         bullets.append(f"Latest News: \"{news[0]['title']}\" ({news[0]['source']})")
-    return {
+    return _wrap({
         "category": "EXECUTIVE ANALYST DOSSIER",
         "title": f"Full Research Memo — {ticker} ({name})",
         "verdict": f"Alpha {fm.get('alpha_score', 0)}/99 | {tech.get('confluence', 'NEUTRAL')}",
         "bullets": bullets,
-    }
+    })

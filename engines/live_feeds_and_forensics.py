@@ -54,22 +54,24 @@ def get_all_active_companies() -> Dict[str, Dict[str, Any]]:
             comp["live_performance"] = live_info.get("performance", {})
             comp["live_history_10d"] = live_info.get("history_10d", [])
 
-            # If live NSE page reports latest trailing EPS or DPS, sync final year of 7-yr array if higher
+            # If live NSE page reports latest trailing EPS or DPS, sync final year of 7-yr array
+            # Skip cross-listed RWF/UGX tickers (e.g. BKG) where AFX reports EPS/DPS in home currency!
             m = comp["live_metrics"]
-            if m.get("eps"):
-                try:
-                    live_eps = float(str(m["eps"]).replace(",", ""))
-                    if live_eps > 0:
-                        comp["audited_7yr"]["eps_kes"][-1] = live_eps
-                except Exception:
-                    pass
-            if m.get("dps"):
-                try:
-                    live_dps = float(str(m["dps"]).replace(",", ""))
-                    if live_dps > 0:
-                        comp["audited_7yr"]["dps_kes"][-1] = live_dps
-                except Exception:
-                    pass
+            if ticker not in ("BKG", "UMME"):
+                if m.get("eps"):
+                    try:
+                        live_eps = float(str(m["eps"]).replace(",", ""))
+                        if live_eps > 0:
+                            comp["audited_7yr"]["eps_kes"][-1] = live_eps
+                    except Exception:
+                        pass
+                if m.get("dps"):
+                    try:
+                        live_dps = float(str(m["dps"]).replace(",", ""))
+                        if live_dps > 0:
+                            comp["audited_7yr"]["dps_kes"][-1] = live_dps
+                    except Exception:
+                        pass
         else:
             comp["current_price"] = comp["price_kes"]
             comp["live_change"] = 0.0

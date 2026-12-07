@@ -413,6 +413,39 @@
           </div>
         </div>
 
+        <!-- AUDITED PDF NOTE CITATIONS & VERBATIM SEARCH -->
+        <div class="card" style="border-color:var(--green);">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+            <div>
+              <h3 style="color:var(--green); margin-bottom:2px;">Audited Annual Report Note Citations &amp; Full-Text PDF Search (<span id="aw-pdf-ticker"></span>)</h3>
+              <div id="aw-pdf-status-badge" style="font-size:11px;"></div>
+            </div>
+            <label class="btn" style="background:var(--green); cursor:pointer;">
+              📄 Upload Official Audited PDF
+              <input type="file" accept=".pdf" style="display:none;" onchange="uploadAuditedPDF(this)" />
+            </label>
+          </div>
+          <div style="display:flex; gap:8px; margin-bottom:8px;">
+            <input id="aw-pdf-search-input" type="text" placeholder="Search verbatim across real audited PDF pages (e.g. borrowings, finance costs, Stanbic, Note 18, impairment, dividend)..."
+                   onkeydown="if(event.key==='Enter') searchPDFNotes()"
+                   style="flex:1; padding:7px 10px; background:#080b11; color:#fff; border:1px solid var(--border); border-radius:4px; font-family:inherit; font-size:12px;" />
+            <button class="btn btn-cyan" onclick="searchPDFNotes()">Search PDF Notes</button>
+          </div>
+          <div id="aw-pdf-detected-notes" style="display:flex; flex-wrap:wrap; gap:5px; margin-bottom:8px;"></div>
+          <div id="aw-pdf-citations-out"></div>
+        </div>
+
+        <!-- SECTOR PEER VALUATION COMPS TABLE -->
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:6px;">
+            <h3 style="color:var(--amber);">Sector Peer Valuation &amp; Technical Comps (<span id="aw-peer-sector"></span>)</h3>
+            <span id="aw-peer-medians" style="font-size:11px; color:var(--cyan);"></span>
+          </div>
+          <div style="overflow-x:auto;">
+            <table id="aw-peer-comps-table" style="width:100%; border-collapse:collapse; font-size:11.5px;"></table>
+          </div>
+        </div>
+
         <!-- BOTTOM: LIVE COMPANY-SPECIFIC NEWS FEED -->
         <div class="card">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
@@ -954,6 +987,136 @@
         `<div style="margin-top:5px; color:var(--muted); font-size:11px;">Click any prompt button above or type your own question (e.g. "Why did profit drop?" or "Who are the lenders?").</div>`;
 
       loadCompanyNews(ticker, false);
+      loadPDFNotesStatus(ticker);
+      loadSectorPeerComps(ticker);
+    }
+
+    function renderCitationsHtml(citations) {
+      if (!citations || !citations.length) {
+        return `<div style="color:var(--muted); font-size:11px;">No verbatim PDF excerpts matched yet — upload the company's official Audited Annual Report PDF above to unlock page-exact Note citations.</div>`;
+      }
+      return citations.map(ct => {
+        const isOfficial = ct.source_type === 'VERIFIED_OFFICIAL_PDF';
+        const qHtml = (ct.quote || '').replace(/\[\[/g, '<mark style="background:rgba(245,158,11,0.35);color:#fff;padding:0 2px;">').replace(/\]\]/g, '</mark>');
+        return `
+          <div style="background:#080b11; border:1px solid var(--border); border-left:3px solid ${isOfficial ? 'var(--green)' : 'var(--amber)'}; border-radius:4px; padding:8px 10px; margin-bottom:6px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:4px;">
+              <span>
+                <span class="tag ${isOfficial ? 'green' : 'amber'}" style="font-size:10px;">${ct.badge}</span>
+                <strong style="color:var(--cyan); margin-left:4px;">${ct.note_heading}</strong>
+              </span>
+              <a href="${ct.url}" target="_blank" style="color:var(--green); font-size:11px; font-weight:700; text-decoration:none;">Open PDF p. ${ct.page} ↗</a>
+            </div>
+            <div style="font-size:11.5px; color:#cbd5e1; line-height:1.45;">"${qHtml}"</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function loadPDFNotesStatus(ticker) {
+      document.getElementById('aw-pdf-ticker').innerText = ticker;
+      const badgeEl = document.getElementById('aw-pdf-status-badge');
+      const notesEl = document.getElementById('aw-pdf-detected-notes');
+      const citEl = document.getElementById('aw-pdf-citations-out');
+      badgeEl.innerHTML = `<span style="color:var(--muted);">Checking indexed audited PDFs...</span>`;
+      try {
+        const resp = await fetch(`/api/pdf/notes/${ticker}`);
+        const st = await resp.json();
+        if (st.has_official_pdf) {
+          const official = st.files.find(f => f.source_type === 'VERIFIED_OFFICIAL_PDF');
+          badgeEl.innerHTML = `<span class="tag green">VERIFIED OFFICIAL AUDITED PDF INDEXED</span> <span style="color:var(--muted);">${official.filename} (${official.pages} pages, ${official.size_kb} KB)</span>`;
+        } else {
+          badgeEl.innerHTML = `<span class="tag amber">CURATED DOSSIER ONLY</span> <span style="color:var(--muted);">Upload ${ticker}'s official Audited Annual Report PDF to cite verbatim pages &amp; Notes.</span>`;
+        }
+        const notes = (st.detected_notes || []).slice(0, 14);
+        notesEl.innerHTML = notes.map(n => `
+          <a href="${n.url}" target="_blank" class="tag ${n.source_type === 'VERIFIED_OFFICIAL_PDF' ? 'green' : ''}" style="text-decoration:none; font-size:10.5px;">
+            ${n.heading} (p.${n.page})
+          </a>
+        `).join('');
+        citEl.innerHTML = '';
+      } catch (e) {
+        badgeEl.innerHTML = `<span style="color:var(--red);">PDF index error: ${e}</span>`;
+      }
+    }
+
+    async function searchPDFNotes() {
+      const q = document.getElementById('aw-pdf-search-input').value.trim();
+      if (!q) return;
+      const out = document.getElementById('aw-pdf-citations-out');
+      out.innerHTML = `<span style="color:var(--cyan);">Searching indexed PDFs for "${q}"...</span>`;
+      try {
+        const resp = await fetch(`/api/pdf/search/${CURRENT_TICKER}?q=${encodeURIComponent(q)}`);
+        const data = await resp.json();
+        out.innerHTML = renderCitationsHtml(data.citations || []);
+      } catch (e) {
+        out.innerHTML = `<span style="color:var(--red);">PDF search error: ${e}</span>`;
+      }
+    }
+
+    async function uploadAuditedPDF(inputEl) {
+      if (!inputEl.files || !inputEl.files[0]) return;
+      const fd = new FormData();
+      fd.append('ticker', CURRENT_TICKER);
+      fd.append('file', inputEl.files[0]);
+      const badgeEl = document.getElementById('aw-pdf-status-badge');
+      badgeEl.innerHTML = `<span style="color:var(--cyan);">Uploading &amp; indexing every page &amp; Note of ${inputEl.files[0].name}...</span>`;
+      try {
+        const resp = await fetch('/api/pdf/upload', { method: 'POST', body: fd });
+        const data = await resp.json();
+        if (data.status === 'indexed') {
+          alert(`Indexed ${data.index_result.pages} pages (${data.index_result.detected_notes || 0} Notes detected) from ${data.index_result.filename}!`);
+          loadPDFNotesStatus(CURRENT_TICKER);
+        } else {
+          alert(data.error || 'Upload failed');
+        }
+      } catch (e) {
+        alert('Upload error: ' + e);
+      }
+    }
+
+    async function loadSectorPeerComps(ticker) {
+      try {
+        const resp = await fetch(`/api/peer_comps/${ticker}`);
+        const data = await resp.json();
+        document.getElementById('aw-peer-sector').innerText = data.sector || '';
+        document.getElementById('aw-peer-medians').innerText =
+          `Sector Median P/E: ${data.median_pe ? data.median_pe + 'x' : 'N/A'} | Median Div Yield: ${data.median_yield ? data.median_yield + '%' : 'N/A'}`;
+        const isBank = data.sector === 'Banking';
+        const rows = (data.peers || []).map(p => {
+          const sigCol = (p.tech_signal || '').includes('BUY') ? 'var(--green)' : ((p.tech_signal || '').includes('SELL') ? 'var(--red)' : 'var(--muted)');
+          const rowBg = p.is_active ? 'background:rgba(245,158,11,0.14); font-weight:700;' : '';
+          return `
+            <tr style="border-bottom:1px solid var(--border); cursor:pointer; ${rowBg}" onclick="selectCompany('${p.ticker}')">
+              <td style="padding:6px 5px; color:var(--amber); font-weight:700;">${p.ticker}</td>
+              <td style="padding:6px 5px;">${p.name.slice(0, 24)}</td>
+              <td style="padding:6px 5px; text-align:right;">${p.price_kes.toFixed(2)}</td>
+              <td style="padding:6px 5px; text-align:right; color:${(p.pe_ratio && data.median_pe && p.pe_ratio < data.median_pe) ? 'var(--green)' : '#e2e8f0'};">${p.pe_ratio ? p.pe_ratio + 'x' : '--'}</td>
+              <td style="padding:6px 5px; text-align:right; color:${p.div_yield_pct >= 8 ? 'var(--green)' : '#e2e8f0'};">${p.div_yield_pct}%</td>
+              <td style="padding:6px 5px; text-align:right; color:${p.pat_growth_2yr_pct >= 0 ? 'var(--green)' : 'var(--red)'};">${p.pat_growth_2yr_pct >= 0 ? '+' : ''}${p.pat_growth_2yr_pct}%</td>
+              <td style="padding:6px 5px; text-align:right;">${isBank ? (p.npl_pct != null ? p.npl_pct + '%' : '--') : (p.icr_x != null ? p.icr_x + 'x' : '--')}</td>
+              <td style="padding:6px 5px; text-align:center;">${p.alpha_score}/99</td>
+              <td style="padding:6px 5px; text-align:center; color:${sigCol}; font-weight:700;">${p.tech_signal}</td>
+            </tr>
+          `;
+        }).join('');
+        document.getElementById('aw-peer-comps-table').innerHTML = `
+          <thead>
+            <tr style="border-bottom:1px solid var(--border); color:var(--muted);">
+              <th style="text-align:left; padding:5px;">Ticker</th>
+              <th style="text-align:left; padding:5px;">Company</th>
+              <th style="text-align:right; padding:5px;">KES</th>
+              <th style="text-align:right; padding:5px;">P/E</th>
+              <th style="text-align:right; padding:5px;">Yield</th>
+              <th style="text-align:right; padding:5px;">2Yr PAT</th>
+              <th style="text-align:right; padding:5px;">${isBank ? 'NPL %' : 'Int Cov'}</th>
+              <th style="text-align:center; padding:5px;">Alpha</th>
+              <th style="text-align:center; padding:5px;">5-TF Tech</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        `;
+      } catch (e) {}
     }
 
     async function loadCompanyNews(ticker, force) {
@@ -1001,13 +1164,15 @@
         });
         const ans = await resp.json();
         out.innerHTML = `
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
             <strong style="color:var(--amber);">[${ans.category || 'ANALYST'}] ${ans.title || ''}</strong>
+            <span class="tag ${ans.has_official_pdf ? 'green' : 'amber'}" style="font-size:10px;">${ans.source_tag || ''}</span>
           </div>
           <div style="color:var(--cyan); font-weight:700; margin-bottom:6px;">${ans.verdict || ''}</div>
-          <ul style="margin-left:18px; line-height:1.55;">
+          <ul style="margin-left:18px; line-height:1.55; margin-bottom:8px;">
             ${(ans.bullets || []).map(b => `<li style="margin-bottom:4px;">${b}</li>`).join('')}
           </ul>
+          ${(ans.pdf_citations && ans.pdf_citations.length) ? `<div style="margin-top:8px; border-top:1px solid var(--border); padding-top:8px;"><div style="font-size:11px; color:var(--green); font-weight:700; margin-bottom:5px;">VERBATIM PDF NOTE CITATIONS (CLICK TO OPEN EXACT PAGE):</div>${renderCitationsHtml(ans.pdf_citations)}</div>` : ''}
         `;
       } catch (e) {
         out.innerHTML = `<span style="color:var(--red);">Analyst query error: ${e}</span>`;

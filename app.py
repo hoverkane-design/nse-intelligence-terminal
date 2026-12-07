@@ -47,10 +47,12 @@ from engines.live_feeds_and_forensics import (
 from engines.analyst_workbench import (
     answer_analyst_question,
     build_profit_bridge,
+    build_sector_peer_comps,
     fetch_company_news,
     get_debt_lender_profile,
     parse_borrowings_note,
 )
+from engines.pdf_note_indexer import get_pdf_indexer
 from engines.technical_bridge import (
     get_technical_snapshot,
     launch_chart_terminal,
@@ -254,6 +256,51 @@ def api_parse_debt_note():
 @app.route("/api/launch_chart/<ticker>", methods=["POST"])
 def api_launch_chart(ticker: str):
     return jsonify(launch_chart_terminal(ticker))
+
+
+@app.route("/api/peer_comps/<ticker>")
+def api_peer_comps(ticker: str):
+    companies = build_enriched_company_payload()
+    return jsonify(build_sector_peer_comps(ticker, companies))
+
+
+@app.route("/api/pdf/notes/<ticker>")
+def api_pdf_notes(ticker: str):
+    indexer = get_pdf_indexer()
+    return jsonify(indexer.get_ticker_pdf_status(ticker))
+
+
+@app.route("/api/pdf/search/<ticker>")
+def api_pdf_search(ticker: str):
+    q = str(request.args.get("q", "")).strip()
+    indexer = get_pdf_indexer()
+    citations = indexer.search_citations(ticker, q, limit=8)
+    return jsonify({"ticker": ticker.upper(), "query": q, "citations": citations})
+
+
+@app.route("/api/pdf/upload", methods=["POST"])
+def api_pdf_upload():
+    os.makedirs(PDF_DIR, exist_ok=True)
+    ticker = str(request.form.get("ticker", "")).strip().upper()
+    if not ticker:
+        return jsonify({"error": "Missing ticker"}), 400
+    if "file" not in request.files:
+        return jsonify({"error": "No PDF file uploaded"}), 400
+    f = request.files["file"]
+    if not f or not f.filename:
+        return jsonify({"error": "Empty filename"}), 400
+    safe_name = secure_filename(f.filename)
+    if not safe_name.lower().endswith(".pdf"):
+        return jsonify({"error": "File must be a .pdf"}), 400
+    if not safe_name.upper().startswith(f"{ticker}_"):
+        safe_name = f"{ticker}_{safe_name}"
+    dest = os.path.join(PDF_DIR, safe_name)
+    f.save(dest)
+
+    indexer = get_pdf_indexer()
+    result = indexer.index_single_pdf(dest, ticker=ticker, force=True)
+    status = indexer.get_ticker_pdf_status(ticker)
+    return jsonify({"status": "indexed", "index_result": result, "pdf_status": status})
 
 
 @app.route("/download/audited/<filename>")
