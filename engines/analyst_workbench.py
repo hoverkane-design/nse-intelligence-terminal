@@ -24,6 +24,7 @@ import xml.etree.ElementTree as ET
 from typing import Any, Dict, List, Optional, Tuple
 
 from engines.pdf_note_indexer import get_pdf_indexer
+from engines.subsidiary_tree import get_subsidiary_tree, match_subsidiary_in_question
 
 # In-memory cache for live company-specific news: {ticker: (epoch_ts, [items])}
 _COMPANY_NEWS_CACHE: Dict[str, Tuple[float, List[Dict[str, str]]]] = {}
@@ -838,6 +839,45 @@ def answer_analyst_question(
         res["source_tag"] = source_tag
         res["has_official_pdf"] = has_official
         return res
+
+    # Check Subsidiary / Regional Unit questions FIRST (e.g. "KCB Tanzania how much money did the sub make?")
+    sub_hit = match_subsidiary_in_question(ticker, question, company)
+    if sub_hit is not None:
+        tree = sub_hit["tree"]
+        matched = sub_hit["matched_sub"]
+        if matched is not None:
+            # Search indexed PDFs specifically for this subsidiary name!
+            sub_cits = indexer.search_citations(ticker, f"{matched['name']} {matched['country']} segment profit", limit=4)
+            if sub_cits:
+                pdf_citations = sub_cits
+            bullets = [
+                f"Subsidiary: {matched['name']} ({matched['country']}) — Ownership: {matched['ownership_pct']}% | Status: {matched['status']}",
+                f"Estimated Annual Net Profit (PAT): KES {matched['pat_kes_b']:+.2f}B (KES {matched['pat_kes_m']:+,.0f}M) — {matched['pat_share_pct']}% of {ticker} Group Profit | YoY: {matched['yoy_pat_pct']:+.1f}%",
+                f"Estimated Revenue: KES {matched['revenue_kes_b']:.2f}B ({matched['rev_share_pct']}% of Group Revenue)",
+                f"Role: {matched['sector_role']}",
+                f"Analyst Read: {matched['analyst_note']}",
+            ]
+            return _wrap({
+                "category": "SUBSIDIARY PROFIT BREAKDOWN",
+                "title": f"{matched['name']} ({matched['country']}) — Subsidiary Earnings Read",
+                "verdict": f"{matched['name']} made ~KES {matched['pat_kes_b']:+.2f}B PAT ({matched['pat_share_pct']}% of {ticker} Group profit, {matched['yoy_pat_pct']:+.1f}% YoY).",
+                "bullets": bullets,
+                "matched_subsidiary": matched,
+            })
+        else:
+            bullets = [
+                f"{tree['group_name']} operates {tree['subsidiary_count']} key subsidiaries/divisions across {', '.join(tree['countries'])} (Group PAT: KES {tree['group_pat_kes_b']:.2f}B)."
+            ]
+            for s in tree["subsidiaries"]:
+                bullets.append(
+                    f"{s['name']} ({s['country']}, {s['ownership_pct']}% owned): Revenue KES {s['revenue_kes_b']:.2f}B | PAT KES {s['pat_kes_b']:+.2f}B ({s['pat_share_pct']}% share, {s['yoy_pat_pct']:+.1f}% YoY) — {s['analyst_note']}"
+                )
+            return _wrap({
+                "category": "GROUP SUBSIDIARY TREE",
+                "title": f"{ticker} ({name}) — All Subsidiaries & Profit Contribution",
+                "verdict": f"{tree['subsidiary_count']} subsidiaries across {', '.join(tree['countries'])}.",
+                "bullets": bullets,
+            })
 
     # Route intent like a buy-side analyst
     if any(w in q for w in ["why", "profit", "drop", "fell", "loss", "earn", "margin", "revenue", "income", "decline", "down"]):

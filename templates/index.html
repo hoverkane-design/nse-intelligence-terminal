@@ -378,6 +378,7 @@
           <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px;">
             <button class="tab-btn" style="padding:4px 9px; font-size:11px;" onclick="quickAsk('Why did profit drop or move?')">Why did profit drop?</button>
             <button class="tab-btn" style="padding:4px 9px; font-size:11px;" onclick="quickAsk('Who are the lenders and how much debt do they owe?')">Who are the lenders &amp; debt?</button>
+            <button class="tab-btn" style="padding:4px 9px; font-size:11px;" onclick="quickAsk('Show all subsidiaries and how much profit each sub made')">Subsidiaries &amp; sub profit</button>
             <button class="tab-btn" style="padding:4px 9px; font-size:11px;" onclick="quickAsk('Is the dividend safe?')">Is the dividend safe?</button>
             <button class="tab-btn" style="padding:4px 9px; font-size:11px;" onclick="quickAsk('What is the latest news and catalyst?')">Latest news &amp; catalysts</button>
             <button class="tab-btn" style="padding:4px 9px; font-size:11px;" onclick="quickAsk('Should I buy or sell now combining fundamentals and technicals?')">Buy / Sell Confluence</button>
@@ -413,6 +414,20 @@
           </div>
         </div>
 
+        <!-- GROUP SUBSIDIARY & REGIONAL PROFIT TREE -->
+        <div class="card" style="border-color:var(--cyan);">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:6px;">
+            <h3 style="color:var(--cyan); margin:0;">Group Corporate Structure &amp; Subsidiary Profit Tree (<span id="aw-sub-ticker"></span>)</h3>
+            <span id="aw-sub-summary" style="font-size:11px; color:var(--amber);"></span>
+          </div>
+          <div class="grid-2" style="margin-bottom:0;">
+            <div id="chart-sub-tree" style="height:290px; border:1px solid var(--border); border-radius:4px;"></div>
+            <div style="max-height:290px; overflow-y:auto;">
+              <table id="aw-sub-table" style="width:100%; border-collapse:collapse; font-size:11.5px;"></table>
+            </div>
+          </div>
+        </div>
+
         <!-- AUDITED PDF NOTE CITATIONS & VERBATIM SEARCH -->
         <div class="card" style="border-color:var(--green);">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
@@ -420,10 +435,13 @@
               <h3 style="color:var(--green); margin-bottom:2px;">Audited Annual Report Note Citations &amp; Full-Text PDF Search (<span id="aw-pdf-ticker"></span>)</h3>
               <div id="aw-pdf-status-badge" style="font-size:11px;"></div>
             </div>
-            <label class="btn" style="background:var(--green); cursor:pointer;">
-              📄 Upload Official Audited PDF
-              <input type="file" accept=".pdf" style="display:none;" onchange="uploadAuditedPDF(this)" />
-            </label>
+            <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+              <button class="btn btn-cyan" onclick="crawlOfficialPDFs(this)">⬇ Auto-Fetch 7-Yr Official PDFs</button>
+              <label class="btn" style="background:var(--green); cursor:pointer;">
+                📄 Upload Official Audited PDF
+                <input type="file" accept=".pdf" style="display:none;" onchange="uploadAuditedPDF(this)" />
+              </label>
+            </div>
           </div>
           <div style="display:flex; gap:8px; margin-bottom:8px;">
             <input id="aw-pdf-search-input" type="text" placeholder="Search verbatim across real audited PDF pages (e.g. borrowings, finance costs, Stanbic, Note 18, impairment, dividend)..."
@@ -989,6 +1007,115 @@
       loadCompanyNews(ticker, false);
       loadPDFNotesStatus(ticker);
       loadSectorPeerComps(ticker);
+      renderSubsidiaryTree(ticker);
+    }
+
+    function renderSubsidiaryTree(ticker) {
+      const c = COMPANIES[ticker];
+      if (!c || !c.subsidiary_tree) return;
+      const tree = c.subsidiary_tree;
+      const subs = tree.subsidiaries || [];
+      document.getElementById('aw-sub-ticker').innerText = `${tree.ticker} — ${tree.group_name}`;
+      document.getElementById('aw-sub-summary').innerText =
+        `${tree.subsidiary_count} Subsidiaries / Segments across ${(tree.countries || []).join(', ')} • Click any sub row to ask the Analyst!`;
+
+      // Render Subsidiary Breakdown Table (clickable to ask about that exact sub!)
+      const rowsHtml = subs.map(s => {
+        const patCol = s.status === 'DIVESTED' ? 'var(--muted)' : (s.pat_kes_b >= 0 ? 'var(--green)' : 'var(--red)');
+        const qSafe = `${tree.ticker} ${s.name} (${s.country}) how much money did this subsidiary make?`.replace(/'/g, '');
+        return `
+          <tr style="border-bottom:1px solid var(--border); cursor:pointer;" onclick="quickAsk('${qSafe}')">
+            <td style="padding:6px 4px; font-weight:700; color:var(--cyan);">${s.name}</td>
+            <td style="padding:6px 4px;">${s.country}</td>
+            <td style="padding:6px 4px; text-align:right;">${s.ownership_pct}%</td>
+            <td style="padding:6px 4px; text-align:right;">${s.revenue_kes_b.toFixed(1)}B</td>
+            <td style="padding:6px 4px; text-align:right; font-weight:700; color:${patCol};">${s.pat_kes_b >= 0 ? '+' : ''}${s.pat_kes_b.toFixed(2)}B</td>
+            <td style="padding:6px 4px; text-align:right;">${s.pat_share_pct}%</td>
+          </tr>
+        `;
+      }).join('');
+      document.getElementById('aw-sub-table').innerHTML = `
+        <thead>
+          <tr style="border-bottom:1px solid var(--border); color:var(--muted);">
+            <th style="text-align:left; padding:4px;">Subsidiary / Unit</th>
+            <th style="text-align:left; padding:4px;">Country</th>
+            <th style="text-align:right; padding:4px;">Own%</th>
+            <th style="text-align:right; padding:4px;">Rev</th>
+            <th style="text-align:right; padding:4px;">PAT</th>
+            <th style="text-align:right; padding:4px;">Share</th>
+          </tr>
+        </thead>
+        <tbody>${rowsHtml}</tbody>
+      `;
+
+      // Render Interactive Plotly Org-Chart Tree: Group Parent (y=0.84) -> Subsidiaries (y=0.26)
+      const n = subs.length;
+      const rootX = 0.5, rootY = 0.84;
+      const subY = 0.28;
+      const xs = [rootX];
+      const ys = [rootY];
+      const labels = [`<b>${tree.ticker} GROUP</b><br>PAT: KES ${tree.group_pat_kes_b.toFixed(1)}B`];
+      const hovers = [`<b>${tree.group_name}</b><br>Group Revenue: KES ${tree.group_revenue_kes_b.toFixed(1)}B<br>Group PAT: KES ${tree.group_pat_kes_b.toFixed(2)}B`];
+      const colors = ['#f59e0b'];
+      const sizes = [28];
+      const edgeX = [], edgeY = [];
+
+      subs.forEach((s, i) => {
+        const sx = n === 1 ? 0.5 : 0.06 + (i / (n - 1)) * 0.88;
+        const sy = (n >= 6 && i % 2 === 1) ? 0.14 : subY;
+        xs.push(sx);
+        ys.push(sy);
+        const shortLbl = s.name.replace(/Bank |Group |Ltd|Plc|Kenya Breweries/gi, '').trim().slice(0, 14);
+        labels.push(`${shortLbl}<br><b>${s.pat_kes_b >= 0 ? '+' : ''}${s.pat_kes_b.toFixed(1)}B</b>`);
+        hovers.push(
+          `<b>${s.name}</b> (${s.country})<br>Ownership: ${s.ownership_pct}% | Status: ${s.status}<br>` +
+          `Revenue: KES ${s.revenue_kes_b.toFixed(2)}B | PAT: KES ${s.pat_kes_b >= 0 ? '+' : ''}${s.pat_kes_b.toFixed(2)}B (${s.pat_share_pct}% share)<br>` +
+          `<i>${s.analyst_note}</i>`
+        );
+        colors.push(s.status === 'DIVESTED' ? '#64748b' : (s.pat_kes_b >= 0 ? '#10b981' : '#ef4444'));
+        sizes.push(Math.max(14, Math.min(26, 14 + Math.abs(s.pat_share_pct) * 0.18)));
+        edgeX.push(rootX, sx, null);
+        edgeY.push(rootY, sy, null);
+      });
+
+      Plotly.newPlot('chart-sub-tree', [
+        { x: edgeX, y: edgeY, mode: 'lines', line: { color: '#334155', width: 1.8 }, hoverinfo: 'none' },
+        {
+          x: xs, y: ys, mode: 'markers+text',
+          text: labels, hovertext: hovers, hoverinfo: 'text',
+          textposition: ys.map(v => v > 0.5 ? 'top center' : 'bottom center'),
+          marker: { size: sizes, color: colors, line: { width: 2, color: '#080b11' } }
+        }
+      ], {
+        paper_bgcolor: '#0f141f', plot_bgcolor: '#0f141f',
+        font: { color: '#e2e8f0', family: 'Consolas, monospace', size: 10 },
+        showlegend: false,
+        margin: { l: 18, r: 18, t: 32, b: 36 },
+        xaxis: { showgrid: false, zeroline: false, showticklabels: false, range: [-0.06, 1.06] },
+        yaxis: { showgrid: false, zeroline: false, showticklabels: false, range: [-0.08, 1.08] }
+      }, { responsive: true, displayModeBar: false });
+    }
+
+    async function crawlOfficialPDFs(btn) {
+      const orig = btn.innerText;
+      btn.innerText = `Crawling ${CURRENT_TICKER} IR PDFs...`;
+      btn.disabled = true;
+      try {
+        const resp = await fetch(`/api/pdf/crawl/${CURRENT_TICKER}`, { method: 'POST' });
+        const data = await resp.json();
+        const cr = data.crawl_result || {};
+        const n = (cr.downloaded || []).length;
+        alert(n > 0
+          ? `Downloaded & indexed ${n} valid official Annual Report PDF(s) for ${CURRENT_TICKER}!`
+          : `Could not auto-fetch direct PDFs from ${CURRENT_TICKER}'s IR page (${(cr.errors || ['JS/Cloudflare protected'])[0]}). You can drop the official PDF manually via "Upload Official Audited PDF".`
+        );
+        loadPDFNotesStatus(CURRENT_TICKER);
+      } catch (e) {
+        alert('Crawl error: ' + e);
+      } finally {
+        btn.innerText = orig;
+        btn.disabled = false;
+      }
     }
 
     function renderCitationsHtml(citations) {

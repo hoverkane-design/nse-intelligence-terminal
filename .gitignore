@@ -12,6 +12,8 @@ __pycache__/
 *.db-wal
 *.db-shm
 data/pdf_reports/pdf_notes_index.db*
+data/pdf_reports/*.pdf
+!data/pdf_reports/*_7Yr_Audited_Annual_Report_2019_2025.pdf
 
 # OS / IDE
 .DS_Store

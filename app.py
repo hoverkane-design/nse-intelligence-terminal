@@ -53,6 +53,8 @@ from engines.analyst_workbench import (
     parse_borrowings_note,
 )
 from engines.pdf_note_indexer import get_pdf_indexer
+from engines.official_pdf_crawler import crawl_ticker_ir_pdfs
+from engines.subsidiary_tree import get_subsidiary_tree
 from engines.technical_bridge import (
     get_technical_snapshot,
     launch_chart_terminal,
@@ -78,6 +80,7 @@ def build_enriched_company_payload() -> dict:
         c_copy["family_tree"] = build_company_family_tree(ticker, comp)
         c_copy["profit_bridge"] = build_profit_bridge(ticker, c_copy)
         c_copy["debt_profile"] = get_debt_lender_profile(ticker, c_copy)
+        c_copy["subsidiary_tree"] = get_subsidiary_tree(ticker, c_copy)
         tech = get_technical_snapshot(ticker, fundamental_alpha=float(fm.get("alpha_score", 0)))
         c_copy["technical"] = tech
         # Keep spot price fresh using latest TradingView NSEKE close from nse_data.db when available
@@ -276,6 +279,23 @@ def api_pdf_search(ticker: str):
     indexer = get_pdf_indexer()
     citations = indexer.search_citations(ticker, q, limit=8)
     return jsonify({"ticker": ticker.upper(), "query": q, "citations": citations})
+
+
+@app.route("/api/pdf/crawl/<ticker>", methods=["POST"])
+def api_pdf_crawl(ticker: str):
+    res = crawl_ticker_ir_pdfs(ticker, max_pdfs=7)
+    status = get_pdf_indexer().get_ticker_pdf_status(ticker)
+    return jsonify({"crawl_result": res, "pdf_status": status})
+
+
+@app.route("/api/subsidiaries/<ticker>")
+def api_subsidiaries(ticker: str):
+    companies = build_enriched_company_payload()
+    t = ticker.upper()
+    comp = companies.get(t)
+    if not comp:
+        return jsonify({"error": f"Ticker {t} not found"}), 404
+    return jsonify(comp.get("subsidiary_tree") or get_subsidiary_tree(t, comp))
 
 
 @app.route("/api/pdf/upload", methods=["POST"])
