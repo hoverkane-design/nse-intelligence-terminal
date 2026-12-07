@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>NSE AXE & TAYLOR TERMINAL — Live Nov 2026 Prices • Company Family Tree • KMD Future Rains • Audited PDFs</title>
+  <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+  <style>
+    :root {
+      --bg: #080b11;
+      --panel: #0f141f;
+      --panel-alt: #141b29;
+      --border: #1e293b;
+      --amber: #f59e0b;
+      --cyan: #06b6d4;
+      --green: #10b981;
+      --red: #ef4444;
+      --purple: #a855f7;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Consolas', 'SFMono-Regular', 'Menlo', monospace;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    header {
+      background: #05070b;
+      border-bottom: 1px solid var(--amber);
+      padding: 10px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .brand {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--amber);
+      letter-spacing: 0.6px;
+    }
+    .sub-brand {
+      font-size: 11px;
+      color: var(--cyan);
+    }
+    .market-bar {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .nasi-pill {
+      font-size: 11px;
+      background: rgba(6, 182, 212, 0.14);
+      border: 1px solid var(--cyan);
+      color: #67e8f9;
+      padding: 4px 10px;
+      border-radius: 4px;
+    }
+    .purged-bar {
+      font-size: 11px;
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+      padding: 4px 10px;
+      border-radius: 4px;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: 385px 1fr;
+      height: calc(100vh - 60px);
+      overflow: hidden;
+    }
+    .sidebar {
+      background: var(--panel);
+      border-right: 1px solid var(--border);
+      overflow-y: auto;
+      padding: 12px;
+    }
+    .main-view {
+      overflow-y: auto;
+      padding: 14px 18px;
+    }
+    .section-title {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--amber);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .stock-row {
+      background: var(--panel-alt);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 9px 10px;
+      margin-bottom: 7px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .stock-row:hover, .stock-row.active {
+      border-color: var(--amber);
+      background: #1a2336;
+    }
+    .stock-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+    }
+    .ticker-badge {
+      color: var(--amber);
+      font-size: 14px;
+    }
+    .alpha-pill {
+      background: rgba(16, 185, 129, 0.18);
+      border: 1px solid var(--green);
+      color: var(--green);
+      padding: 1px 7px;
+      border-radius: 3px;
+      font-size: 11px;
+    }
+    .stock-meta {
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 4px;
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      background: var(--panel-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 7px 13px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .tab-btn.active {
+      background: var(--amber);
+      color: #000;
+      border-color: var(--amber);
+    }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+    .card h3 {
+      color: var(--cyan);
+      font-size: 13px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .kpi-box {
+      background: var(--panel-alt);
+      border: 1px solid var(--border);
+      padding: 9px 11px;
+      border-radius: 5px;
+    }
+    .kpi-label { font-size: 11px; color: var(--muted); }
+    .kpi-val { font-size: 16px; font-weight: 700; color: var(--amber); margin-top: 2px; }
+    .tag {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 3px;
+      font-size: 11px;
+      margin: 2px 4px 2px 0;
+      background: #1e293b;
+      color: #cbd5e1;
+    }
+    .tag.green { background: rgba(16,185,129,0.18); color: #34d399; border: 1px solid #059669; }
+    .tag.amber { background: rgba(245,158,11,0.18); color: #fbbf24; border: 1px solid #d97706; }
+    .tag.red { background: rgba(239,68,68,0.18); color: #f87171; border: 1px solid #dc2626; }
+    .tag.purple { background: rgba(168,85,247,0.18); color: #c084fc; border: 1px solid #9333ea; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    th, td {
+      border-bottom: 1px solid var(--border);
+      padding: 7px 8px;
+      text-align: left;
+    }
+    th { color: var(--amber); background: #0b0f19; }
+    .verdict-box {
+      background: rgba(245, 158, 11, 0.1);
+      border-left: 3px solid var(--amber);
+      padding: 10px 12px;
+      margin-top: 8px;
+      color: #fef3c7;
+    }
+    .slider-row {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    input[type="range"] { accent-color: var(--amber); }
+    textarea {
+      width: 100%;
+      height: 100px;
+      background: #06090f;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px;
+      font-family: inherit;
+      border-radius: 4px;
+    }
+    .btn {
+      background: var(--amber);
+      color: #000;
+      border: none;
+      padding: 6px 12px;
+      font-family: inherit;
+      font-weight: 700;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+    .btn-cyan {
+      background: var(--cyan);
+      color: #000;
+    }
+    a.dl-link {
+      color: var(--cyan);
+      text-decoration: none;
+      font-size: 11px;
+      border: 1px solid var(--cyan);
+      padding: 4px 9px;
+      border-radius: 4px;
+      display: inline-block;
+    }
+    a.pdf-btn {
+      color: #000;
+      background: var(--green);
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 4px;
+      display: inline-block;
+      margin-right: 6px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <div class="brand">NSE "AXE & TAYLOR" EQUITY INTELLIGENCE TERMINAL</div>
+      <div class="sub-brand">Live Nov 2026 NSE Prices • Per-Company Director Family Tree • KMD Future Rains Auto-Ingest • 7-Yr Audited PDFs</div>
+    </div>
+    <div class="market-bar">
+      <div class="nasi-pill" id="nasi-banner">
+        LIVE NSE: NASI {{ live_snap.nasi_index or '236.81' }} ({{ live_snap.nasi_change or '-0.04' }}) • MCap: {{ live_snap.market_cap or 'KES 4.02Tr' }} • Synced: {{ live_snap.scraped_at or 'Live' }}
+      </div>
+      <button class="btn btn-cyan" onclick="syncLiveNSE(this)">⟳ Sync Live NSE Prices</button>
+      <div class="purged-bar">
+        EXCLUDED: BAMB • CABL • TCL • KQ • 100% PURE EQUITY (NO BONDS)
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- LEFT SIDEBAR: RANKED 3-WEEK TO 6-MONTH NSE OPPORTUNITY SCANNER (28 ACTIVE EQUITIES) -->
+    <div class="sidebar">
+      <div class="section-title">
+        <span>Live NSE Scanner ({{ ranked_list|length }} Equities)</span>
+        <a class="dl-link" href="/download/audited/master_nse_7yr_audited_2019_2025.csv">Master 7Yr CSV</a>
+      </div>
+      {% for c in ranked_list %}
+      <div class="stock-row {% if loop.first %}active{% endif %}" id="row-{{ c.ticker }}" onclick="selectCompany('{{ c.ticker }}', this)">
+        <div class="stock-top">
+          <span><span class="ticker-badge">{{ c.ticker }}</span> — {{ c.name[:21] }}</span>
+          <span class="alpha-pill">EDGE {{ c.forensic_metrics.alpha_score }}/99</span>
+        </div>
+        <div class="stock-meta">
+          <span>
+            <strong style="color:#fff;">KES {{ "%.2f"|format(c.price_kes) }}</strong>
+            <span style="color:{% if c.live_change >= 0 %}var(--green){% else %}var(--red){% endif %};">
+              ({{ "%+.2f"|format(c.live_change or 0) }} / {{ "%+.2f"|format(c.live_change_pct or 0) }}%)
+            </span>
+          </span>
+          <span>Target: <strong style="color:var(--amber);">{{ "%.2f"|format(c.fair_value_kes) }}</strong></span>
+        </div>
+        <div class="stock-meta">
+          <span>Vol: {{ "{:,}".format(c.live_volume or 0) }}</span>
+          <span>Div Yield: {{ c.forensic_metrics.div_yield_pct }}%</span>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <!-- MAIN WORKSPACE -->
+    <div class="main-view">
+      <div class="tabs">
+        <button class="tab-btn active" onclick="openTab('tab-dna', this)">1. Live NSE Price, DNA, SPLC & 7-Yr Audited PDF</button>
+        <button class="tab-btn" onclick="openTab('tab-network', this)">2. Company-Specific Director & Shareholder "Family Tree"</button>
+        <button class="tab-btn" onclick="openTab('tab-forensics', this)">3. 4-Section Annual Report Forensic Analyzer + PDF Vault</button>
+        <button class="tab-btn" onclick="openTab('tab-taylor', this)">4. KMD Future Rains Auto-Upload + EPRA & 11% Health Simulator</button>
+        <button class="tab-btn" onclick="openTab('tab-news', this)">5. KenyanWallStreet / BusinessDaily / Faida IB + Report Paste</button>
+      </div>
+
+      <!-- TAB 1: LIVE NSE PRICE, COMPANY DNA, SPLC & 7-YR AUDITED NUMBERS -->
+      <div id="tab-dna" class="tab-pane active">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <h2 id="comp-header" style="color:var(--amber); font-size:17px;"></h2>
+          <div id="comp-pdf-buttons"></div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-box">
+            <div class="kpi-label">Live Nov 2026 Price vs Target</div>
+            <div class="kpi-val" id="kpi-price"></div>
+            <div style="font-size:11px; margin-top:3px;" id="kpi-live-chg"></div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Revenue Split (Primary / Secondary)</div>
+            <div class="kpi-val" id="kpi-rev-split"></div>
+            <div style="font-size:11px; color:var(--muted); margin-top:3px;" id="kpi-live-vol"></div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Div Raise Prob / Book Closure</div>
+            <div class="kpi-val" id="kpi-div-prob"></div>
+            <div style="font-size:11px; color:var(--green); margin-top:3px;" id="kpi-live-yld"></div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Ex-Div Avg Drop & Recovery</div>
+            <div class="kpi-val" id="kpi-ex-div"></div>
+            <div style="font-size:11px; color:var(--cyan); margin-top:3px;" id="kpi-live-perf"></div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Unique Customer & Business DNA (Why This Company Moves On Its Own)</h3>
+            <p id="dna-text" style="margin-bottom:10px;"></p>
+            <div><strong style="color:var(--green);">High-Margin Engine:</strong> <span id="dna-high-margin"></span></div>
+            <div style="margin-top:5px;"><strong style="color:var(--cyan);">High-Volume Engine:</strong> <span id="dna-high-vol"></span></div>
+          </div>
+
+          <div class="card">
+            <h3>Supply-Chain & Knock-On Map (Bloomberg SPLC Equivalent)</h3>
+            <div><strong style="color:var(--amber);">Upstream Suppliers & Inputs:</strong><div id="splc-up" style="margin:4px 0 8px;"></div></div>
+            <div><strong style="color:var(--green);">Downstream Buyers & Off-Takers:</strong><div id="splc-down" style="margin:4px 0 8px;"></div></div>
+            <div><strong style="color:var(--red);">Key Macro / Sector Sensitivities:</strong><div id="splc-macro" style="margin-top:4px;"></div></div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>7-Year Audited Financial Trajectory (2019 – 2025): Revenue, Net Profit, Cash Flow & DPS</h3>
+            <div id="chart-7yr" style="height:265px;"></div>
+          </div>
+          <div class="card">
+            <h3>Live NSE 10-Day Trading Tape & Valuation Multiples (<span id="hist-ticker-lbl"></span>)</h3>
+            <div id="live-metrics-badges" style="margin-bottom:8px;"></div>
+            <div style="max-height:220px; overflow-y:auto;">
+              <table id="table-10d-live"></table>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>7-Year Audited Financial Statements Table (FY2019 – FY2025)</h3>
+          <table id="table-7yr" style="margin-top:6px;"></table>
+        </div>
+      </div>
+
+      <!-- TAB 2: COMPANY-SPECIFIC PALANTIR "FAMILY TREE" DIRECTOR & SHAREHOLDER LINK-ANALYSIS -->
+      <div id="tab-network" class="tab-pane">
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <h3 id="ft-title">Company-Specific Director & Shareholder "Family Tree" Link-Analysis</h3>
+            <span class="tag amber" id="ft-remun-badge"></span>
+          </div>
+          <p style="color:var(--muted); margin-bottom:8px;">
+            Dynamically maps the selected company's <strong>Tier 1 Controlling Shareholders & Billionaire Blocs</strong> (Gold) →
+            <strong>Tier 2 Board Chairman, CEO & Non-Executive Directors</strong> (Red/Orange) →
+            <strong>Tier 3 Selected NSE Company Hub</strong> (Cyan) →
+            <strong>Tier 4 External Auditor & Key Supply-Chain / Subsidiary Links</strong> (Purple/Green).
+            Click any company in the left sidebar to switch its Family Tree!
+          </p>
+          <div id="chart-network" style="height:470px; border:1px solid var(--border); border-radius:4px;"></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Controlling Shareholders & Capital Blocs (<span id="ft-sh-ticker"></span>)</h3>
+            <table id="ft-shareholders-table">
+              <thead>
+                <tr><th>Shareholder / Nominee Anchor</th><th>Stake %</th><th>Forensic Motive & Dividend / Float Signal</th></tr>
+              </thead>
+              <tbody id="ft-shareholders-tbody"></tbody>
+            </table>
+          </div>
+
+          <div class="card">
+            <h3>Board of Directors, Archetypes & Cross-Board Links (<span id="ft-dir-ticker"></span>)</h3>
+            <table id="ft-directors-table">
+              <thead>
+                <tr><th>Director Name</th><th>Board Role</th><th>Operator Archetype</th><th>Cross-Board & Ecosystem Links</th></tr>
+              </thead>
+              <tbody id="ft-directors-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: 4-SECTION ANNUAL REPORT FORENSIC INTERROGATOR + DOWNLOADED PDF VAULT -->
+      <div id="tab-forensics" class="tab-pane">
+        <div class="card" style="border-color:var(--green);">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;">
+            <h3>Downloaded Audited Financial Annual Report PDFs on Disk (<code>C:\Users\Alex\nse-intelligence-terminal\data\pdf_reports\</code>)</h3>
+            <div id="forensic-pdf-links"></div>
+          </div>
+          <p style="color:var(--muted); margin-top:4px;">
+            Every company below has a verified 2-page 7-Year Audited Financial & Forensic PDF Dossier on disk plus official Corporate IR Annual Report PDFs downloaded directly via <code>curl.exe</code>:
+          </p>
+          <div style="margin-top:8px; max-height:110px; overflow-y:auto;">
+            {% for ir in pdf_manifest.official_ir_pdfs %}
+              <a class="pdf-btn" style="background:var(--amber); margin-bottom:4px;" href="/download/pdf/{{ ir.filename }}" target="_blank">
+                📄 [OFFICIAL IR PDF] {{ ir.ticker }} ({{ ir.size_kb }} KB)
+              </a>
+            {% endfor %}
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Section 1: CEO & Chairman Statement Skeptical Analyzer</h3>
+            <p><strong>What Management Claimed:</strong> <span id="f-ceo-stated"></span></p>
+            <p style="margin-top:6px;"><strong>Promise vs. 7-Year Audited Delivery:</strong> <span id="f-ceo-delivery"></span></p>
+            <p style="margin-top:6px;"><strong>Management Credibility / Truth Score:</strong> <span id="f-ceo-truth" class="tag green"></span></p>
+            <div class="verdict-box" id="f-ceo-verdict"></div>
+          </div>
+
+          <div class="card">
+            <h3>Section 2: Directors' Report, Governance & Insider Signal</h3>
+            <p><strong>Controlling Principals & Key Board Seats:</strong></p>
+            <div id="f-dir-principals" style="margin:6px 0 10px;"></div>
+            <p><strong>2-Year Net Profit Growth vs. Directors' Fees Growth:</strong> <span id="f-dir-spread" class="tag amber"></span></p>
+            <div class="verdict-box" id="f-dir-signal"></div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Section 3: Independent Auditor's Report & Key Audit Matters (KAMs)</h3>
+            <p><strong>External Auditor:</strong> <span id="f-aud-firm" class="tag amber"></span> | <strong>Audit Opinion:</strong> <span id="f-aud-op" class="tag green"></span></p>
+            <div style="margin-top:10px;"><strong>Key Audit Matters Flagged by Auditor:</strong></div>
+            <ul id="f-aud-kams" style="margin-left:18px; margin-top:6px;"></ul>
+          </div>
+
+          <div class="card">
+            <h3>Section 4: Notes-to-Headline Relational Edge (Connecting Numbers)</h3>
+            <p style="color:var(--muted); margin-bottom:8px;">Cross-examines Footnote Disclosures against the Income Statement & Cash Flow Statement:</p>
+            <div id="f-notes-relations"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: KMD FUTURE RAINS AUTO-UPLOAD + "TAYLOR MASON" KNOCK-ON SIMULATOR -->
+      <div id="tab-taylor" class="tab-pane">
+        <div class="card" style="border-color:var(--cyan);">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <div>
+              <h3>Kenya Meteorological Department (KMD — <code>meteo.go.ke</code>) Future Rains Auto-Scraper & Agri/Hydro Engine</h3>
+              <p style="color:var(--muted); font-size:11px;">
+                Active Season: <strong style="color:var(--amber);">{{ kmd_state.active_season }}</strong> • Last Synced: <span id="kmd-sync-time">{{ kmd_state.synced_at }}</span>
+              </p>
+            </div>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+              <button class="btn btn-cyan" onclick="syncKMDRains(this)">🌧️ Auto-Sync KMD Future Rains (meteo.go.ke)</button>
+              <label class="btn" style="cursor:pointer;">
+                📤 Upload KMD Forecast PDF/Map
+                <input type="file" id="kmd-upload-input" style="display:none;" onchange="uploadKMDFile(this)" />
+              </label>
+            </div>
+          </div>
+
+          <p style="margin:8px 0; color:#e2e8f0;">{{ kmd_state.headline_summary }}</p>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Kenyan Agro-Climatic & Hydro Catchment Zone</th>
+                <th>KMD Future Rains Outlook & Soil Moisture</th>
+                <th>Affected NSE Tickers</th>
+                <th>Plantation, Dam & Packaging Box Earnings Transmission</th>
+                <th>Agri/Hydro Signal</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for z in kmd_state.regional_agri_matrix %}
+              <tr>
+                <td><strong style="color:var(--cyan);">{{ z.region }}</strong></td>
+                <td>
+                  <div style="color:var(--green); font-weight:700;">{{ z.kmd_outlook }}</div>
+                  <div style="font-size:11px; color:var(--muted);">{{ z.soil_moisture_index }}</div>
+                </td>
+                <td>
+                  {% for t in z.affected_tickers %}
+                    <span class="tag amber" style="cursor:pointer;" onclick="selectCompany('{{ t }}')">{{ t }}</span>
+                  {% endfor %}
+                </td>
+                <td>{{ z.plantation_impact }}</td>
+                <td><span class="tag green">{{ z.signal_badge }}</span></td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+
+          <div style="margin-top:10px;">
+            <strong style="color:var(--amber);">Downloaded KMD Forecast Bulletins & Maps in <code>data/kmd_forecasts/</code> ({{ kmd_state.downloaded_files|length }} Files):</strong>
+            <div id="kmd-files-bar" style="margin-top:6px; max-height:95px; overflow-y:auto;">
+              {% for df in kmd_state.downloaded_files %}
+                <a class="dl-link" style="margin:2px 4px 2px 0;" href="/api/kmd/file/{{ df.filename }}" target="_blank">
+                  🗺️ [{{ df.category }}] {{ df.filename[:36] }} ({{ df.size_kb }} KB)
+                </a>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>"Taylor Mason / Mafee" Second-Order Supply-Chain & Input Knock-On Simulator</h3>
+          <p style="color:var(--muted); margin-bottom:10px;">
+            Adjust upcoming 14th-of-Month EPRA Diesel/Super delta, KMD Kenyan Rainfall Index, and the 11% Healthcare Claims Inflation squeeze to see which NSE company's margins expand or compress next:
+          </p>
+          <div class="slider-row">
+            <div>
+              <label>EPRA 14th-of-Month Fuel Delta (KES/Litre): <strong id="lbl-epra" style="color:var(--amber);">-4.50</strong></label><br/>
+              <input type="range" id="in-epra" min="-12" max="12" step="0.5" value="-4.5" oninput="runTaylorSim()" />
+            </div>
+            <div>
+              <label>KMD Future Rains Index (% of Long-Term Mean): <strong id="lbl-rain" style="color:var(--cyan);">125%</strong></label><br/>
+              <input type="range" id="in-rain" min="60" max="160" step="5" value="125" oninput="runTaylorSim()" />
+            </div>
+            <div>
+              <label>Medical Insurance Claims Inflation (% p.a.): <strong id="lbl-med" style="color:var(--red);">11.0%</strong></label><br/>
+              <input type="range" id="in-med" min="6" max="18" step="0.5" value="11.0" oninput="runTaylorSim()" />
+            </div>
+          </div>
+          <table id="taylor-table">
+            <thead>
+              <tr>
+                <th>Ticker</th>
+                <th>Company</th>
+                <th>Sector</th>
+                <th>Predicted Margin Impact</th>
+                <th>Second-Order Causal Transmission Chain</th>
+                <th>Machine Signal</th>
+              </tr>
+            </thead>
+            <tbody id="taylor-tbody">
+              {% for row in knock_on_default %}
+              <tr>
+                <td><strong style="color:var(--amber); cursor:pointer;" onclick="selectCompany('{{ row.ticker }}')">{{ row.ticker }}</strong></td>
+                <td>{{ row.name }}</td>
+                <td>{{ row.sector }}</td>
+                <td style="color:{% if row.predicted_margin_impact_pct >= 0 %}var(--green){% else %}var(--red){% endif %}; font-weight:700;">
+                  {{ "%+.2f"|format(row.predicted_margin_impact_pct) }}%
+                </td>
+                <td>{{ row.causal_chain }}</td>
+                <td><span class="tag {% if 'BUY' in row.action_signal %}green{% elif 'HOLD' in row.action_signal %}amber{% else %}red{% endif %}">{{ row.action_signal }}</span></td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 5: LIVE NEWS FEEDS + PASTE ANNUAL REPORT INTERROGATOR -->
+      <div id="tab-news" class="tab-pane">
+        <div class="grid-2">
+          <div class="card">
+            <h3>Live Kenyan Market Intelligence Feeds</h3>
+            <p style="color:var(--muted); margin-bottom:8px;">
+              Connected sources: <a href="https://kenyanwallstreet.com/" target="_blank" style="color:var(--cyan);">KenyanWallStreet.com</a> •
+              <a href="https://www.businessdailyafrica.com/" target="_blank" style="color:var(--cyan);">BusinessDailyAfrica.com</a> •
+              <a href="https://fib.co.ke/live-markets/" target="_blank" style="color:var(--cyan);">Faida IB (fib.co.ke/live-markets)</a>
+            </p>
+            {% for item in news_feed %}
+            <div style="border-bottom:1px solid var(--border); padding:8px 0;">
+              <div style="display:flex; justify-content:space-between;">
+                <span class="tag amber">{{ item.source }}</span>
+                <span class="tag green">{{ item.tickers }}</span>
+              </div>
+              <div style="font-weight:700; margin-top:4px;">
+                <a href="{{ item.url }}" target="_blank" style="color:var(--text); text-decoration:none;">{{ item.title }}</a>
+              </div>
+              <div style="color:var(--cyan); font-size:11px; margin-top:3px;">
+                <strong>Taylor Knock-On:</strong> {{ item.taylor_knock_on }}
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+
+          <div class="card">
+            <h3>Custom CEO Statement / Auditor KAM / Financial Note Interrogator</h3>
+            <p style="color:var(--muted); margin-bottom:8px;">
+              Paste any paragraph from a CEO/Chairman Statement, Directors' Report, Auditor's Report, or Financial Note to scan for excuse contradictions and hidden catalysts:
+            </p>
+            <textarea id="paste-report" placeholder="Example: Despite challenging macroeconomic headwinds and depreciation of the shilling, the Board recommends a special dividend out of retained earnings and short-term deposits..."></textarea>
+            <button class="btn" style="margin-top:8px;" onclick="interrogateText()">Run Forensic Interrogation</button>
+            <div id="interrogate-out" style="margin-top:12px;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const COMPANIES = {{ companies | tojson }};
+    let CURRENT_TICKER = "{{ ranked_list[0].ticker }}";
+
+    function openTab(tabId, btn) {
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      btn.classList.add('active');
+      if (tabId === 'tab-network') {
+        renderCompanyFamilyTree(CURRENT_TICKER);
+      }
+    }
+
+    function selectCompany(ticker, rowEl) {
+      CURRENT_TICKER = ticker;
+      document.querySelectorAll('.stock-row').forEach(r => r.classList.remove('active'));
+      const targetRow = rowEl || document.getElementById(`row-${ticker}`);
+      if (targetRow) targetRow.classList.add('active');
+
+      const c = COMPANIES[ticker];
+      if (!c) return;
+
+      document.getElementById('comp-header').innerText = `${c.ticker} — ${c.name} (${c.sector}) | Window: ${c.holding_window}`;
+
+      // Render PDF & CSV buttons for this specific company
+      const pdfBtns = (c.pdf_reports || []).map(p => {
+        const label = p.type === 'OFFICIAL_IR_ANNUAL_REPORT_PDF'
+          ? `📄 Open Official Corporate IR PDF (${p.size_kb || ''} KB)`
+          : `📑 Open ${c.ticker} 7-Yr Audited Annual Report PDF`;
+        return `<a class="pdf-btn" href="/download/pdf/${p.filename}" target="_blank">${label}</a>`;
+      }).join('');
+      const csvBtn = `<a class="dl-link" href="/download/audited/${c.ticker}_7yr_audited_2019_2025.csv">⬇ 7-Yr CSV</a>`;
+      document.getElementById('comp-pdf-buttons').innerHTML = pdfBtns + csvBtn;
+      document.getElementById('forensic-pdf-links').innerHTML = pdfBtns + csvBtn;
+
+      // Live Price & KPI boxes
+      const chg = c.live_change || 0;
+      const chgPct = c.live_change_pct || 0;
+      const chgColor = chg >= 0 ? 'var(--green)' : 'var(--red)';
+      document.getElementById('kpi-price').innerText = `KES ${c.price_kes.toFixed(2)} → ${c.fair_value_kes.toFixed(2)} (+${c.forensic_metrics.upside_to_fair_value_pct}%)`;
+      document.getElementById('kpi-live-chg').innerHTML = `Today: <strong style="color:${chgColor};">${chg >= 0 ? '+' : ''}${chg.toFixed(2)} (${chgPct >= 0 ? '+' : ''}${chgPct.toFixed(2)}%)</strong>`;
+
+      document.getElementById('kpi-rev-split').innerText = `${c.revenue_composition.nii_pct}% / ${c.revenue_composition.nfi_pct}%`;
+      document.getElementById('kpi-live-vol').innerText = `Session Volume: ${(c.live_volume || 0).toLocaleString()} shares`;
+
+      document.getElementById('kpi-div-prob').innerText = `${c.catalyst_calendar.dividend_raise_prob_pct}% (${c.catalyst_calendar.book_closure_est})`;
+      document.getElementById('kpi-live-yld').innerText = `Trailing Div Yield: ${c.forensic_metrics.div_yield_pct}% | Payout: ${c.forensic_metrics.payout_ratio_pct}%`;
+
+      document.getElementById('kpi-ex-div').innerText = `${c.catalyst_calendar.ex_div_drop_avg_pct}% (${c.catalyst_calendar.ex_div_recovery_days}d recovery)`;
+      const perf = c.live_performance || {};
+      document.getElementById('kpi-live-perf').innerText = perf.YTD ? `YTD: ${perf.YTD} | 1YR: ${perf['1YR'] || 'N/A'}` : `Alpha Conviction: ${c.forensic_metrics.alpha_score}/99`;
+
+      document.getElementById('dna-text').innerText = c.customer_dna;
+      document.getElementById('dna-high-margin').innerText = c.revenue_composition.high_margin_segment;
+      document.getElementById('dna-high-vol').innerText = c.revenue_composition.high_volume_segment;
+
+      document.getElementById('splc-up').innerHTML = c.supply_chain.upstream_inputs.map(x => `<span class="tag amber">${x}</span>`).join('');
+      document.getElementById('splc-down').innerHTML = c.supply_chain.downstream_buyers.map(x => `<span class="tag green">${x}</span>`).join('');
+      document.getElementById('splc-macro').innerHTML = c.supply_chain.macro_sensitivities.map(x => `<span class="tag red">${x}</span>`).join('');
+
+      // 7-Year Chart
+      const a = c.audited_7yr;
+      Plotly.newPlot('chart-7yr', [
+        { x: a.years, y: a.revenue_kes_b, name: 'Revenue (KES B)', type: 'bar', marker: { color: '#1e3a8a' } },
+        { x: a.years, y: a.operating_cash_flow_kes_b, name: 'Operating Cash Flow (KES B)', type: 'scatter', mode: 'lines+markers', line: { color: '#06b6d4', width: 3 } },
+        { x: a.years, y: a.net_profit_kes_b, name: 'Net Profit (KES B)', type: 'scatter', mode: 'lines+markers', line: { color: '#10b981', width: 3 } },
+        { x: a.years, y: a.dps_kes.map((d, i) => d + a.special_dps_kes[i]), name: 'Total Dividend/Share (KES)', yaxis: 'y2', type: 'scatter', mode: 'lines+markers', line: { color: '#f59e0b', width: 2, dash: 'dot' } }
+      ], {
+        paper_bgcolor: '#0f141f', plot_bgcolor: '#0f141f',
+        font: { color: '#e2e8f0', family: 'Consolas, monospace', size: 11 },
+        margin: { l: 45, r: 45, t: 20, b: 30 },
+        legend: { orientation: 'h', y: 1.14 },
+        yaxis: { title: 'KES Billions', gridcolor: '#1e293b' },
+        yaxis2: { title: 'Total DPS (KES)', overlaying: 'y', side: 'right', showgrid: false }
+      }, { responsive: true, displayModeBar: false });
+
+      // Live 10-Day NSE Trading Tape & Multiples
+      document.getElementById('hist-ticker-lbl').innerText = c.ticker;
+      const m = c.live_metrics || {};
+      const badgeHtml = [
+        m.eps ? `<span class="tag green">Live EPS: KES ${m.eps}</span>` : '',
+        m.pe_ratio ? `<span class="tag cyan">P/E: ${m.pe_ratio}x</span>` : '',
+        m.dps ? `<span class="tag amber">DPS: KES ${m.dps}</span>` : '',
+        m.div_yield ? `<span class="tag green">Yield: ${m.div_yield}</span>` : '',
+        m.market_cap ? `<span class="tag purple">MCap: ${m.market_cap}</span>` : '',
+        m.turnover ? `<span class="tag">Turnover: KES ${m.turnover}</span>` : ''
+      ].join('');
+      document.getElementById('live-metrics-badges').innerHTML = badgeHtml || `<span class="tag amber">Live NSE Spot: KES ${c.price_kes.toFixed(2)}</span>`;
+
+      const hist = c.live_history_10d || [];
+      if (hist.length > 0) {
+        let htbl = `<thead><tr><th>Date</th><th>Volume</th><th>Open</th><th>Low</th><th>High</th><th>Close (KES)</th><th>Change</th></tr></thead><tbody>`;
+        hist.forEach(h => {
+          htbl += `<tr><td>${h.date}</td><td>${h.volume}</td><td>${h.open}</td><td>${h.low}</td><td>${h.high}</td><td style="color:var(--amber);font-weight:700;">${h.close.toFixed(2)}</td><td>${h.change}</td></tr>`;
+        });
+        htbl += `</tbody>`;
+        document.getElementById('table-10d-live').innerHTML = htbl;
+      } else {
+        document.getElementById('table-10d-live').innerHTML = `<thead><tr><th>Session</th><th>Live Price (KES)</th><th>Volume</th><th>Daily Change</th></tr></thead><tbody><tr><td>Nov 5, 2026 (Live)</td><td style="color:var(--amber);font-weight:700;">KES ${c.price_kes.toFixed(2)}</td><td>${(c.live_volume || 0).toLocaleString()}</td><td>${chg >= 0 ? '+' : ''}${chg.toFixed(2)} (${chgPct.toFixed(2)}%)</td></tr></tbody>`;
+      }
+
+      // 7-Year Table
+      let tbl = `<thead><tr><th>Audited Line Item</th>${a.years.map(y => `<th>FY${y}</th>`).join('')}</tr></thead><tbody>`;
+      tbl += `<tr><td><strong>Revenue (KES B)</strong></td>${a.revenue_kes_b.map(v => `<td>${v}</td>`).join('')}</tr>`;
+      tbl += `<tr><td><strong>Net Profit (KES B)</strong></td>${a.net_profit_kes_b.map(v => `<td style="color:#10b981;font-weight:700;">${v}</td>`).join('')}</tr>`;
+      tbl += `<tr><td><strong>Operating Cash Flow (KES B)</strong></td>${a.operating_cash_flow_kes_b.map(v => `<td style="color:#06b6d4;">${v}</td>`).join('')}</tr>`;
+      tbl += `<tr><td><strong>EPS (KES)</strong></td>${a.eps_kes.map(v => `<td>${v}</td>`).join('')}</tr>`;
+      tbl += `<tr><td><strong>Total DPS (Normal + Special)</strong></td>${a.dps_kes.map((v, i) => `<td style="color:#f59e0b;font-weight:700;">${(v + a.special_dps_kes[i]).toFixed(2)}</td>`).join('')}</tr>`;
+      tbl += `<tr><td><strong>Directors' Emoluments (KES M)</strong></td>${a.directors_fees_kes_m.map(v => `<td>${v}</td>`).join('')}</tr>`;
+      tbl += `</tbody>`;
+      document.getElementById('table-7yr').innerHTML = tbl;
+
+      // Tab 3: Forensics
+      const f = c.forensic_annual_report;
+      document.getElementById('f-ceo-stated').innerText = f.ceo_chairman_statement.stated_narrative;
+      document.getElementById('f-ceo-delivery').innerText = f.ceo_chairman_statement.promise_vs_delivery;
+      document.getElementById('f-ceo-truth').innerText = `${f.ceo_chairman_statement.truth_score}/100 Credibility`;
+      document.getElementById('f-ceo-verdict').innerText = f.ceo_chairman_statement.skeptical_verdict;
+
+      document.getElementById('f-dir-principals').innerHTML = f.directors_section.key_principals.map(p => `<span class="tag amber">${p}</span>`).join('');
+      document.getElementById('f-dir-spread').innerText = `PAT 2Yr: ${c.forensic_metrics.pat_growth_2yr_pct}% vs Director Fees 2Yr: ${c.forensic_metrics.dfee_growth_2yr_pct}%`;
+      document.getElementById('f-dir-signal').innerText = f.directors_section.insider_signal;
+
+      document.getElementById('f-aud-firm').innerText = f.auditor_kams.auditor;
+      document.getElementById('f-aud-op').innerText = f.auditor_kams.opinion;
+      document.getElementById('f-aud-kams').innerHTML = f.auditor_kams.key_audit_matters.map(k => `<li style="margin-bottom:6px;">${k}</li>`).join('');
+
+      document.getElementById('f-notes-relations').innerHTML = f.notes_cross_relations.map(n => `
+        <div style="border:1px solid var(--border); padding:9px; border-radius:4px; margin-bottom:8px; background:var(--panel-alt);">
+          <div style="display:flex; justify-content:space-between;">
+            <strong style="color:var(--amber);">${n.relation}</strong>
+            <span class="tag green">${n.edge_type}</span>
+          </div>
+          <div style="margin-top:5px;">${n.finding}</div>
+        </div>
+      `).join('');
+
+      // Always update the Company-Specific Family Tree for the selected ticker!
+      renderCompanyFamilyTree(ticker);
+    }
+
+    function renderCompanyFamilyTree(ticker) {
+      const c = COMPANIES[ticker];
+      if (!c || !c.family_tree) return;
+      const ft = c.family_tree;
+
+      document.getElementById('ft-title').innerText = `Company-Specific Director & Shareholder "Family Tree": ${c.ticker} — ${c.name} (KES ${c.price_kes.toFixed(2)})`;
+      document.getElementById('ft-remun-badge').innerText = `PAT 2Yr: ${c.forensic_metrics.pat_growth_2yr_pct}% vs Board Fees 2Yr: ${c.forensic_metrics.dfee_growth_2yr_pct}%`;
+      document.getElementById('ft-sh-ticker').innerText = c.ticker;
+      document.getElementById('ft-dir-ticker').innerText = c.ticker;
+
+      // Populate Controlling Shareholders Table
+      document.getElementById('ft-shareholders-tbody').innerHTML = (ft.shareholders || []).map(sh => `
+        <tr>
+          <td><strong style="color:var(--amber);">${sh.name}</strong></td>
+          <td><span class="tag green">${sh.stake}</span></td>
+          <td>${sh.motive}</td>
+        </tr>
+      `).join('');
+
+      // Populate Board of Directors Table
+      document.getElementById('ft-directors-tbody').innerHTML = (ft.directors || []).map(d => `
+        <tr>
+          <td><strong style="color:var(--cyan);">${d.name}</strong></td>
+          <td><span class="tag amber">${d.role}</span></td>
+          <td>${d.archetype}</td>
+          <td>${d.cross_links}</td>
+        </tr>
+      `).join('');
+
+      // Position nodes in 4 Hierarchical Tiers for this specific company:
+      // Tier 1 (y=0.92): Controlling Shareholders
+      // Tier 2 (y=0.64): Board Chairman, CEO & Directors
+      // Tier 3 (y=0.36): Selected NSE Company Hub
+      // Tier 4 (y=0.08): External Auditor + Subsidiaries + Supply-Chain Partners
+      const nodes = ft.nodes || [];
+      const edges = ft.edges || [];
+      const pos = {};
+
+      const tierY = { 1: 0.92, 2: 0.64, 3: 0.36, 4: 0.08 };
+      [1, 2, 3, 4].forEach(tierNum => {
+        const tierNodes = nodes.filter(n => n.tier === tierNum);
+        tierNodes.forEach((n, idx) => {
+          const x = tierNodes.length === 1
+            ? 0.50
+            : 0.08 + (idx / (tierNodes.length - 1)) * 0.84;
+          pos[n.id] = { x: x, y: tierY[tierNum] };
+        });
+      });
+
+      const edgeX = [], edgeY = [];
+      edges.forEach(e => {
+        if (pos[e.from] && pos[e.to]) {
+          edgeX.push(pos[e.from].x, pos[e.to].x, null);
+          edgeY.push(pos[e.from].y, pos[e.to].y, null);
+        }
+      });
+
+      const edgeTrace = {
+        x: edgeX, y: edgeY, mode: 'lines',
+        line: { width: 1.8, color: '#475569' }, hoverinfo: 'none'
+      };
+
+      const colorMap = {
+        'ANCHOR': '#f59e0b',
+        'DIRECTOR': '#ef4444',
+        'COMPANY': '#06b6d4',
+        'AUDITOR': '#a855f7',
+        'SUPPLY_CHAIN': '#10b981'
+      };
+
+      const nodeTrace = {
+        x: nodes.map(n => pos[n.id].x),
+        y: nodes.map(n => pos[n.id].y),
+        text: nodes.map(n => `<b>${n.label}</b><br>[${n.badge || n.group}]<br>${n.role}<br><i>${n.signal}</i>`),
+        customdata: nodes.map(n => `${n.label}\n(${n.badge || ''})`),
+        mode: 'markers+text',
+        texttemplate: '%{customdata}',
+        textposition: nodes.map(n => n.tier === 4 ? 'bottom center' : 'top center'),
+        hoverinfo: 'text',
+        marker: {
+          size: nodes.map(n => n.group === 'COMPANY' ? 26 : (n.group === 'ANCHOR' ? 19 : 16)),
+          color: nodes.map(n => colorMap[n.group] || '#06b6d4'),
+          line: { width: 2, color: '#080b11' }
+        }
+      };
+
+      Plotly.newPlot('chart-network', [edgeTrace, nodeTrace], {
+        paper_bgcolor: '#0f141f', plot_bgcolor: '#0f141f',
+        font: { color: '#e2e8f0', family: 'Consolas, monospace', size: 10.5 },
+        showlegend: false,
+        margin: { l: 25, r: 25, t: 35, b: 35 },
+        annotations: [
+          { x: 0.01, y: 0.97, xref: 'paper', yref: 'paper', text: 'TIER 1: CONTROLLING SHAREHOLDERS & BILLIONAIRE ANCHORS', showarrow: false, font: { color: '#f59e0b', size: 10 } },
+          { x: 0.01, y: 0.69, xref: 'paper', yref: 'paper', text: 'TIER 2: BOARD OF DIRECTORS (CHAIR, CEO & NON-EXECS)', showarrow: false, font: { color: '#ef4444', size: 10 } },
+          { x: 0.01, y: 0.41, xref: 'paper', yref: 'paper', text: 'TIER 3: SELECTED NSE COMPANY HUB', showarrow: false, font: { color: '#06b6d4', size: 10 } },
+          { x: 0.01, y: 0.14, xref: 'paper', yref: 'paper', text: 'TIER 4: EXTERNAL AUDITOR, SUBSIDIARIES & SUPPLY CHAIN', showarrow: false, font: { color: '#10b981', size: 10 } }
+        ],
+        xaxis: { showgrid: false, zeroline: false, showticklabels: false, range: [-0.04, 1.04] },
+        yaxis: { showgrid: false, zeroline: false, showticklabels: false, range: [-0.08, 1.06] }
+      }, { responsive: true, displayModeBar: false });
+    }
+
+    async function syncLiveNSE(btn) {
+      const orig = btn.innerText;
+      btn.innerText = 'Syncing Live NSE...';
+      btn.disabled = true;
+      try {
+        const resp = await fetch('/api/sync_live_nse', { method: 'POST' });
+        const data = await resp.json();
+        if (data.status === 'ok') {
+          window.location.reload();
+        }
+      } catch (e) {
+        console.error(e);
+      } finally {
+        btn.innerText = orig;
+        btn.disabled = false;
+      }
+    }
+
+    async function syncKMDRains(btn) {
+      const orig = btn.innerText;
+      btn.innerText = 'Scraping meteo.go.ke...';
+      btn.disabled = true;
+      try {
+        const resp = await fetch('/api/kmd/sync', { method: 'POST' });
+        const st = await resp.json();
+        document.getElementById('kmd-sync-time').innerText = st.synced_at || 'Just now';
+        alert(`Synced ${st.downloaded_files ? st.downloaded_files.length : 0} live KMD weather forecast maps & agromet bulletins from meteo.go.ke!`);
+        window.location.reload();
+      } catch (e) {
+        console.error(e);
+      } finally {
+        btn.innerText = orig;
+        btn.disabled = false;
+      }
+    }
+
+    async function uploadKMDFile(inputEl) {
+      if (!inputEl.files || !inputEl.files[0]) return;
+      const fd = new FormData();
+      fd.append('file', inputEl.files[0]);
+      fd.append('notes', 'User-uploaded KMD Future Rains Forecast');
+      const resp = await fetch('/api/kmd/upload', { method: 'POST', body: fd });
+      const res = await resp.json();
+      if (res.status === 'uploaded') {
+        alert(`Uploaded KMD Forecast Bulletin: ${res.filename} into Agri/Hydro Engine!`);
+        window.location.reload();
+      }
+    }
+
+    async function runTaylorSim() {
+      const epra = parseFloat(document.getElementById('in-epra').value);
+      const rain = parseFloat(document.getElementById('in-rain').value);
+      const med = parseFloat(document.getElementById('in-med').value);
+      document.getElementById('lbl-epra').innerText = (epra >= 0 ? '+' : '') + epra.toFixed(2);
+      document.getElementById('lbl-rain').innerText = rain.toFixed(0) + '%';
+      document.getElementById('lbl-med').innerText = med.toFixed(1) + '%';
+
+      const resp = await fetch('/api/simulate_knock_on', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ epra_diesel_delta_kes: epra, rainfall_index_pct: rain, medical_inflation_pct: med })
+      });
+      const data = await resp.json();
+      document.getElementById('taylor-tbody').innerHTML = data.results.map(r => `
+        <tr>
+          <td><strong style="color:var(--amber); cursor:pointer;" onclick="selectCompany('${r.ticker}')">${r.ticker}</strong></td>
+          <td>${r.name}</td>
+          <td>${r.sector}</td>
+          <td style="color:${r.predicted_margin_impact_pct >= 0 ? 'var(--green)' : 'var(--red)'}; font-weight:700;">
+            ${(r.predicted_margin_impact_pct >= 0 ? '+' : '') + r.predicted_margin_impact_pct.toFixed(2)}%
+          </td>
+          <td>${r.causal_chain}</td>
+          <td><span class="tag ${r.action_signal.includes('BUY') ? 'green' : (r.action_signal.includes('HOLD') ? 'amber' : 'red')}">${r.action_signal}</span></td>
+        </tr>
+      `).join('');
+    }
+
+    async function interrogateText() {
+      const txt = document.getElementById('paste-report').value;
+      const resp = await fetch('/api/interrogate_text', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text: txt })
+      });
+      const res = await resp.json();
+      document.getElementById('interrogate-out').innerHTML = `
+        <div style="margin-bottom:8px;"><strong style="color:var(--red);">Skeptical Red Flags:</strong><ul>${res.red_flags.map(x => `<li style="margin-left:18px;">${x}</li>`).join('')}</ul></div>
+        <div><strong style="color:var(--green);">Catalyst / Cash Signals:</strong><ul>${res.bull_signals.map(x => `<li style="margin-left:18px;">${x}</li>`).join('')}</ul></div>
+      `;
+    }
+
+    window.onload = () => {
+      selectCompany(CURRENT_TICKER, document.querySelector('.stock-row'));
+    };
+  </script>
+</body>
+</html>

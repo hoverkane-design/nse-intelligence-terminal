@@ -1,0 +1,8 @@
+ticker,name,sector,year,revenue_kes_b,net_profit_kes_b,operating_cash_flow_kes_b,eps_kes,dps_kes,special_dps_kes,total_dps_kes,directors_fees_kes_m,npl_ratio_pct,ocf_to_net_profit_ratio,payout_ratio_pct
+FMLY,Family Bank Ltd,Banking,2019,7.5,0.95,1.8,0.74,0.22,0.0,0.22,42.0,14.8,1.89,29.7
+FMLY,Family Bank Ltd,Banking,2020,8.6,1.15,2.4,0.9,0.25,0.0,0.25,45.0,14.2,2.09,27.8
+FMLY,Family Bank Ltd,Banking,2021,10.4,2.31,3.9,1.8,0.83,0.0,0.83,52.0,13.5,1.69,46.1
+FMLY,Family Bank Ltd,Banking,2022,11.8,2.52,4.2,1.96,0.65,0.0,0.65,58.0,13.9,1.67,33.2
+FMLY,Family Bank Ltd,Banking,2023,13.5,2.51,4.5,1.95,0.56,0.0,0.56,61.0,14.1,1.79,28.7
+FMLY,Family Bank Ltd,Banking,2024,16.2,3.42,5.8,2.66,1.1,0.0,1.1,68.0,13.2,1.7,41.4
+FMLY,Family Bank Ltd,Banking,2025,19.4,4.65,7.4,3.61,1.65,0.0,1.65,74.0,12.4,1.59,45.7

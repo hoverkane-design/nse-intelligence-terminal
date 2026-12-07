@@ -1,0 +1,8 @@
+ticker,name,sector,year,revenue_kes_b,net_profit_kes_b,operating_cash_flow_kes_b,eps_kes,dps_kes,special_dps_kes,total_dps_kes,directors_fees_kes_m,npl_ratio_pct,ocf_to_net_profit_ratio,payout_ratio_pct
+SCOM,Safaricom Plc,Telecommunications,2019,250.3,62.5,108.4,1.56,1.25,0.62,1.87,290.0,0.0,1.73,119.9
+SCOM,Safaricom Plc,Telecommunications,2020,262.6,73.7,115.2,1.84,1.4,0.0,1.4,285.0,0.0,1.56,76.1
+SCOM,Safaricom Plc,Telecommunications,2021,264.0,68.7,112.8,1.71,1.37,0.0,1.37,310.0,0.0,1.64,80.1
+SCOM,Safaricom Plc,Telecommunications,2022,298.1,67.5,124.5,1.74,1.39,0.0,1.39,335.0,0.0,1.84,79.9
+SCOM,Safaricom Plc,Telecommunications,2023,310.9,62.3,118.9,1.55,1.2,0.0,1.2,360.0,0.0,1.91,77.4
+SCOM,Safaricom Plc,Telecommunications,2024,349.4,63.0,138.6,1.57,1.2,0.0,1.2,378.0,0.0,2.2,76.4
+SCOM,Safaricom Plc,Telecommunications,2025,384.2,74.8,154.0,1.87,1.35,0.0,1.35,392.0,0.0,2.06,72.2

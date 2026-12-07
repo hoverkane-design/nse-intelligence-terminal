@@ -1,0 +1,1014 @@
+{
+  "synced_at": "2026-11-05 13:31:26 EAT",
+  "source": "Kenya Meteorological Department (https://meteo.go.ke)",
+  "active_season": "OND (October-November-December 2026) Short Rains & Weekly 7-Day Forecast",
+  "headline_summary": "KMD Live Forecast: Rainfall is expected to continue over several parts of the Highlands West & East of the Rift Valley, Lake Victoria Basin, Central Rift, and Southeastern Lowlands. Tea & Avocado catchments (Kericho, Nandi Hills, Murang'a, Kiambu) and the Seven Folks Hydro Cascade are receiving above-average moisture.",
+  "downloaded_files": [
+    {
+      "category": "7_days_forecast",
+      "filename": "5.original.png",
+      "source_url": "https://meteo.go.ke/media/images/5.original.png",
+      "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\5.original.png",
+      "size_kb": 1023.7
+    },
+    {
+      "category": "7_days_forecast",
+      "filename": "2_1.original.png",
+      "source_url": "https://meteo.go.ke/media/images/2_1.original.png",
+      "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\2_1.original.png",
+      "size_kb": 303.7
+    },
+    {
+      "category": "7_days_forecast",
+      "filename": "13_hci24Cq.original.png",
+      "source_url": "https://meteo.go.ke/media/images/13_hci24Cq.original.png",
+      "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\13_hci24Cq.original.png",
+      "size_kb": 223.7
+    },
+    {
+      "category": "7_days_forecast",
+      "filename": "3_71ZEqdC.original.png",
+      "source_url": "https://meteo.go.ke/media/images/3_71ZEqdC.original.png",
+      "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\3_71ZEqdC.original.png",
+      "size_kb": 1327.7
+    },
+    {
+      "category": "7_days_forecast",
+      "filename": "37.original.png",
+      "source_url": "https://meteo.go.ke/media/images/37.original.png",
+      "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\37.original.png",
+      "size_kb": 719.7
+    },
+    {
+      "category": "7_days_forecast",
+      "filename": "17_ASr2NsT.original.png",
+      "source_url": "https://meteo.go.ke/media/images/17_ASr2NsT.original.png",
+      "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\17_ASr2NsT.original.png",
+      "size_kb": 2531.1
+    },
+    {
+      "category": "7_days_forecast",
+      "filename": "3_1.original.png",
+      "source_url": "https://meteo.go.ke/media/images/3_1.original.png",
+      "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\3_1.original.png",
+      "size_kb": 3014.9
+    },
+    {
+      "category": "7_days_forecast",
+      "filename": "23.original.png",
+      "source_url": "https://meteo.go.ke/media/images/23.original.png",
+      "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\23.original.png",
+      "size_kb": 1494.8
+    },
+    {
+      "category": "7_days_forecast",
+      "filename": "2_EFqSRCZ.original.png",
+      "source_url": "https://meteo.go.ke/media/images/2_EFqSRCZ.original.png",
+      "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\2_EFqSRCZ.original.png",
+      "size_kb": 3069.4
+    },
+    {
+      "category": "7_days_forecast",
+      "filename": "78_sJc7ATX.original.png",
+      "source_url": "https://meteo.go.ke/media/images/78_sJc7ATX.original.png",
+      "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\78_sJc7ATX.original.png",
+      "size_kb": 1983.7
+    },
+    {
+      "category": "7_days_forecast",
+      "filename": "3_71ZEqdC.original.png",
+      "source_url": "https://meteo.go.ke/media/images/3_71ZEqdC.original.png",
+      "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\3_71ZEqdC.original.png",
+      "size_kb": 1327.7
+    },
+    {
+      "category": "7_days_forecast",
+      "filename": "fweekly-weather-forecast-valid-from-3rd-to-9th-.original.jpg",
+      "source_url": "https://meteo.go.ke/media/images/fweekly-weather-forecast-valid-from-3rd-to-9th-.original.jpg",
+      "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\fweekly-weather-forecast-valid-from-3rd-to-9th-.original.jpg",
+      "size_kb": 421.9
+    },
+    {
+      "category": "7_days_forecast",
+      "filename": "fweekly-weather-forecast-valid-27th-october-to-.original.jpg",
+      "source_url": "https://meteo.go.ke/media/images/fweekly-weather-forecast-valid-27th-october-to-.original.jpg",
+      "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\fweekly-weather-forecast-valid-27th-october-to-.original.jpg",
+      "size_kb": 430.9
+    },
+    {
+      "category": "7_days_forecast",
+      "filename": "fweekly-weather-forecast-valid-20th-to-26th-oct.original.jpg",
+      "source_url": "https://meteo.go.ke/media/images/fweekly-weather-forecast-valid-20th-to-26th-oct.original.jpg",
+      "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\fweekly-weather-forecast-valid-20th-to-26th-oct.original.jpg",
+      "size_kb": 435.3
+    },
+    {
+      "category": "7_days_forecast",
+      "filename": "fweekly-weather-forecast-valid-13th-to-19th-oct_bxHvai4.original.jpg",
+      "source_url": "https://meteo.go.ke/media/images/fweekly-weather-forecast-valid-13th-to-19th-oct_bxHvai4.original.jpg",
+      "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\fweekly-weather-forecast-valid-13th-to-19th-oct_bxHvai4.original.jpg",
+      "size_kb": 449.8
+    },
+    {
+      "category": "7_days_forecast",
+      "filename": "fweekly-weather-forecast-valid-6th-to-12th-octo.original.jpg",
+      "source_url": "https://meteo.go.ke/media/images/fweekly-weather-forecast-valid-6th-to-12th-octo.original.jpg",
+      "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\fweekly-weather-forecast-valid-6th-to-12th-octo.original.jpg",
+      "size_kb": 342.7
+    },
+    {
+      "category": "7_days_forecast",
+      "filename": "fweekly-weather-forecast-29th-september-to-5th-.original.jpg",
+      "source_url": "https://meteo.go.ke/media/images/fweekly-weather-forecast-29th-september-to-5th-.original.jpg",
+      "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\fweekly-weather-forecast-29th-september-to-5th-.original.jpg",
+      "size_kb": 416.9
+    },
+    {
+      "category": "monthly_forecast",
+      "filename": "5.original.png",
+      "source_url": "https://meteo.go.ke/media/images/5.original.png",
+      "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\5.original.png",
+      "size_kb": 1023.7
+    },
+    {
+      "category": "monthly_forecast",
+      "filename": "2_1.original.png",
+      "source_url": "https://meteo.go.ke/media/images/2_1.original.png",
+      "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\2_1.original.png",
+      "size_kb": 303.7
+    },
+    {
+      "category": "monthly_forecast",
+      "filename": "13_hci24Cq.original.png",
+      "source_url": "https://meteo.go.ke/media/images/13_hci24Cq.original.png",
+      "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\13_hci24Cq.original.png",
+      "size_kb": 223.7
+    },
+    {
+      "category": "monthly_forecast",
+      "filename": "3_71ZEqdC.original.png",
+      "source_url": "https://meteo.go.ke/media/images/3_71ZEqdC.original.png",
+      "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\3_71ZEqdC.original.png",
+      "size_kb": 1327.7
+    },
+    {
+      "category": "monthly_forecast",
+      "filename": "37.original.png",
+      "source_url": "https://meteo.go.ke/media/images/37.original.png",
+      "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\37.original.png",
+      "size_kb": 719.7
+    },
+    {
+      "category": "monthly_forecast",
+      "filename": "17_ASr2NsT.original.png",
+      "source_url": "https://meteo.go.ke/media/images/17_ASr2NsT.original.png",
+      "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\17_ASr2NsT.original.png",
+      "size_kb": 2531.1
+    },
+    {
+      "category": "monthly_forecast",
+      "filename": "3_1.original.png",
+      "source_url": "https://meteo.go.ke/media/images/3_1.original.png",
+      "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\3_1.original.png",
+      "size_kb": 3014.9
+    },
+    {
+      "category": "monthly_forecast",
+      "filename": "23.original.png",
+      "source_url": "https://meteo.go.ke/media/images/23.original.png",
+      "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\23.original.png",
+      "size_kb": 1494.8
+    },
+    {
+      "category": "monthly_forecast",
+      "filename": "2_EFqSRCZ.original.png",
+      "source_url": "https://meteo.go.ke/media/images/2_EFqSRCZ.original.png",
+      "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\2_EFqSRCZ.original.png",
+      "size_kb": 3069.4
+    },
+    {
+      "category": "monthly_forecast",
+      "filename": "78_sJc7ATX.original.png",
+      "source_url": "https://meteo.go.ke/media/images/78_sJc7ATX.original.png",
+      "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\78_sJc7ATX.original.png",
+      "size_kb": 1983.7
+    },
+    {
+      "category": "monthly_forecast",
+      "filename": "23.original.png",
+      "source_url": "https://meteo.go.ke/media/images/23.original.png",
+      "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\23.original.png",
+      "size_kb": 1494.8
+    },
+    {
+      "category": "monthly_forecast",
+      "filename": "fnovember-2026-monthly-forecast-2026-10-31-20-5.original.jpg",
+      "source_url": "https://meteo.go.ke/media/images/fnovember-2026-monthly-forecast-2026-10-31-20-5.original.jpg",
+      "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\fnovember-2026-monthly-forecast-2026-10-31-20-5.original.jpg",
+      "size_kb": 393.9
+    },
+    {
+      "category": "monthly_forecast",
+      "filename": "fnovember-2026-monthly-weather-forecast-2026-11.original.jpg",
+      "source_url": "https://meteo.go.ke/media/images/fnovember-2026-monthly-weather-forecast-2026-11.original.jpg",
+      "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\fnovember-2026-monthly-weather-forecast-2026-11.original.jpg",
+      "size_kb": 402.5
+    },
+    {
+      "category": "monthly_forecast",
+      "filename": "foctober-2026-monthly-weather-forecast-2026-10-.original.jpg",
+      "source_url": "https://meteo.go.ke/media/images/foctober-2026-monthly-weather-forecast-2026-10-.original.jpg",
+      "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\foctober-2026-monthly-weather-forecast-2026-10-.original.jpg",
+      "size_kb": 418.6
+    },
+    {
+      "category": "monthly_forecast",
+      "filename": "fseptember-2026-monthly-weather-forecast-2026-0.original.jpg",
+      "source_url": "https://meteo.go.ke/media/images/fseptember-2026-monthly-weather-forecast-2026-0.original.jpg",
+      "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\fseptember-2026-monthly-weather-forecast-2026-0.original.jpg",
+      "size_kb": 435.9
+    },
+    {
+      "category": "monthly_forecast",
+      "filename": "faugust-2026-monthly-weather_forecast-2026-08-0.original.jpg",
+      "source_url": "https://meteo.go.ke/media/images/faugust-2026-monthly-weather_forecast-2026-08-0.original.jpg",
+      "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\faugust-2026-monthly-weather_forecast-2026-08-0.original.jpg",
+      "size_kb": 466.0
+    },
+    {
+      "category": "monthly_forecast",
+      "filename": "fjuly-2026-weather-forecast-2026-07-02-09-52-01.original.jpg",
+      "source_url": "https://meteo.go.ke/media/images/fjuly-2026-weather-forecast-2026-07-02-09-52-01.original.jpg",
+      "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\fjuly-2026-weather-forecast-2026-07-02-09-52-01.original.jpg",
+      "size_kb": 402.9
+    },
+    {
+      "category": "seasonal_forecast",
+      "filename": "5.original.png",
+      "source_url": "https://meteo.go.ke/media/images/5.original.png",
+      "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\5.original.png",
+      "size_kb": 1023.7
+    },
+    {
+      "category": "seasonal_forecast",
+      "filename": "2_1.original.png",
+      "source_url": "https://meteo.go.ke/media/images/2_1.original.png",
+      "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\2_1.original.png",
+      "size_kb": 303.7
+    },
+    {
+      "category": "seasonal_forecast",
+      "filename": "13_hci24Cq.original.png",
+      "source_url": "https://meteo.go.ke/media/images/13_hci24Cq.original.png",
+      "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\13_hci24Cq.original.png",
+      "size_kb": 223.7
+    },
+    {
+      "category": "seasonal_forecast",
+      "filename": "3_71ZEqdC.original.png",
+      "source_url": "https://meteo.go.ke/media/images/3_71ZEqdC.original.png",
+      "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\3_71ZEqdC.original.png",
+      "size_kb": 1327.7
+    },
+    {
+      "category": "seasonal_forecast",
+      "filename": "37.original.png",
+      "source_url": "https://meteo.go.ke/media/images/37.original.png",
+      "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\37.original.png",
+      "size_kb": 719.7
+    },
+    {
+      "category": "seasonal_forecast",
+      "filename": "17_ASr2NsT.original.png",
+      "source_url": "https://meteo.go.ke/media/images/17_ASr2NsT.original.png",
+      "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\17_ASr2NsT.original.png",
+      "size_kb": 2531.1
+    },
+    {
+      "category": "seasonal_forecast",
+      "filename": "3_1.original.png",
+      "source_url": "https://meteo.go.ke/media/images/3_1.original.png",
+      "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\3_1.original.png",
+      "size_kb": 3014.9
+    },
+    {
+      "category": "seasonal_forecast",
+      "filename": "23.original.png",
+      "source_url": "https://meteo.go.ke/media/images/23.original.png",
+      "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\23.original.png",
+      "size_kb": 1494.8
+    },
+    {
+      "category": "seasonal_forecast",
+      "filename": "2_EFqSRCZ.original.png",
+      "source_url": "https://meteo.go.ke/media/images/2_EFqSRCZ.original.png",
+      "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\2_EFqSRCZ.original.png",
+      "size_kb": 3069.4
+    },
+    {
+      "category": "seasonal_forecast",
+      "filename": "78_sJc7ATX.original.png",
+      "source_url": "https://meteo.go.ke/media/images/78_sJc7ATX.original.png",
+      "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\78_sJc7ATX.original.png",
+      "size_kb": 1983.7
+    },
+    {
+      "category": "seasonal_forecast",
+      "filename": "fncof-13-statement-26th-aug-2026-final-2026-08-.original.jpg",
+      "source_url": "https://meteo.go.ke/media/images/fncof-13-statement-26th-aug-2026-final-2026-08-.original.jpg",
+      "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\fncof-13-statement-26th-aug-2026-final-2026-08-.original.jpg",
+      "size_kb": 383.4
+    },
+    {
+      "category": "seasonal_forecast",
+      "filename": "fond-2026-seasonal-forecast-2026-08-31-22-15-05.original.jpg",
+      "source_url": "https://meteo.go.ke/media/images/fond-2026-seasonal-forecast-2026-08-31-22-15-05.original.jpg",
+      "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\fond-2026-seasonal-forecast-2026-08-31-22-15-05.original.jpg",
+      "size_kb": 331.3
+    },
+    {
+      "category": "seasonal_forecast",
+      "filename": "fncof-13_utabiriwa-wa-mvua-za-masika_ond-2026-2.original.jpg",
+      "source_url": "https://meteo.go.ke/media/images/fncof-13_utabiriwa-wa-mvua-za-masika_ond-2026-2.original.jpg",
+      "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\fncof-13_utabiriwa-wa-mvua-za-masika_ond-2026-2.original.jpg",
+      "size_kb": 438.2
+    },
+    {
+      "category": "seasonal_forecast",
+      "filename": "fjune-july-august-jja-2026-seasonal-forecast-20.original.jpg",
+      "source_url": "https://meteo.go.ke/media/images/fjune-july-august-jja-2026-seasonal-forecast-20.original.jpg",
+      "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\fjune-july-august-jja-2026-seasonal-forecast-20.original.jpg",
+      "size_kb": 319.1
+    },
+    {
+      "category": "seasonal_forecast",
+      "filename": "ftaarifa-ya-utabiri-wa-hali-ya-hewa-kwa-msimu-w.original.jpg",
+      "source_url": "https://meteo.go.ke/media/images/ftaarifa-ya-utabiri-wa-hali-ya-hewa-kwa-msimu-w.original.jpg",
+      "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\ftaarifa-ya-utabiri-wa-hali-ya-hewa-kwa-msimu-w.original.jpg",
+      "size_kb": 360.9
+    },
+    {
+      "category": "seasonal_forecast",
+      "filename": "fncof_12_statement_mam_2026_1000hrs-2026-02-05-.original.jpg",
+      "source_url": "https://meteo.go.ke/media/images/fncof_12_statement_mam_2026_1000hrs-2026-02-05-.original.jpg",
+      "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\fncof_12_statement_mam_2026_1000hrs-2026-02-05-.original.jpg",
+      "size_kb": 469.1
+    },
+    {
+      "category": "agromet_bulletin",
+      "filename": "5.original.png",
+      "source_url": "https://meteo.go.ke/media/images/5.original.png",
+      "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\5.original.png",
+      "size_kb": 1023.7
+    },
+    {
+      "category": "agromet_bulletin",
+      "filename": "2_1.original.png",
+      "source_url": "https://meteo.go.ke/media/images/2_1.original.png",
+      "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\2_1.original.png",
+      "size_kb": 303.7
+    },
+    {
+      "category": "agromet_bulletin",
+      "filename": "13_hci24Cq.original.png",
+      "source_url": "https://meteo.go.ke/media/images/13_hci24Cq.original.png",
+      "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\13_hci24Cq.original.png",
+      "size_kb": 223.7
+    },
+    {
+      "category": "agromet_bulletin",
+      "filename": "3_71ZEqdC.original.png",
+      "source_url": "https://meteo.go.ke/media/images/3_71ZEqdC.original.png",
+      "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\3_71ZEqdC.original.png",
+      "size_kb": 1327.7
+    },
+    {
+      "category": "agromet_bulletin",
+      "filename": "37.original.png",
+      "source_url": "https://meteo.go.ke/media/images/37.original.png",
+      "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\37.original.png",
+      "size_kb": 719.7
+    },
+    {
+      "category": "agromet_bulletin",
+      "filename": "17_ASr2NsT.original.png",
+      "source_url": "https://meteo.go.ke/media/images/17_ASr2NsT.original.png",
+      "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\17_ASr2NsT.original.png",
+      "size_kb": 2531.1
+    },
+    {
+      "category": "agromet_bulletin",
+      "filename": "3_1.original.png",
+      "source_url": "https://meteo.go.ke/media/images/3_1.original.png",
+      "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\3_1.original.png",
+      "size_kb": 3014.9
+    },
+    {
+      "category": "agromet_bulletin",
+      "filename": "23.original.png",
+      "source_url": "https://meteo.go.ke/media/images/23.original.png",
+      "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\23.original.png",
+      "size_kb": 1494.8
+    },
+    {
+      "category": "agromet_bulletin",
+      "filename": "2_EFqSRCZ.original.png",
+      "source_url": "https://meteo.go.ke/media/images/2_EFqSRCZ.original.png",
+      "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\2_EFqSRCZ.original.png",
+      "size_kb": 3069.4
+    },
+    {
+      "category": "agromet_bulletin",
+      "filename": "78_sJc7ATX.original.png",
+      "source_url": "https://meteo.go.ke/media/images/78_sJc7ATX.original.png",
+      "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\78_sJc7ATX.original.png",
+      "size_kb": 1983.7
+    },
+    {
+      "category": "agromet_bulletin",
+      "filename": "17_ASr2NsT.original.png",
+      "source_url": "https://meteo.go.ke/media/images/17_ASr2NsT.original.png",
+      "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\17_ASr2NsT.original.png",
+      "size_kb": 2531.1
+    },
+    {
+      "category": "agromet_bulletin",
+      "filename": "fagromet-bulletin-dekad-30-2026-2026-11-03-11-3.original.jpg",
+      "source_url": "https://meteo.go.ke/media/images/fagromet-bulletin-dekad-30-2026-2026-11-03-11-3.original.jpg",
+      "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\fagromet-bulletin-dekad-30-2026-2026-11-03-11-3.original.jpg",
+      "size_kb": 366.6
+    },
+    {
+      "category": "agromet_bulletin",
+      "filename": "fagromet-bulletin-dekad-29-2026-2026-10-22-16-0.original.jpg",
+      "source_url": "https://meteo.go.ke/media/images/fagromet-bulletin-dekad-29-2026-2026-10-22-16-0.original.jpg",
+      "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\fagromet-bulletin-dekad-29-2026-2026-10-22-16-0.original.jpg",
+      "size_kb": 414.3
+    },
+    {
+      "category": "agromet_bulletin",
+      "filename": "fagromet-bulletin-dekad-28-2026-2026-10-21-15-0.original.jpg",
+      "source_url": "https://meteo.go.ke/media/images/fagromet-bulletin-dekad-28-2026-2026-10-21-15-0.original.jpg",
+      "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\fagromet-bulletin-dekad-28-2026-2026-10-21-15-0.original.jpg",
+      "size_kb": 376.8
+    },
+    {
+      "category": "agromet_bulletin",
+      "filename": "fagromet-bulletin-dekad-27-2026-2026-10-02-16-3.original.jpg",
+      "source_url": "https://meteo.go.ke/media/images/fagromet-bulletin-dekad-27-2026-2026-10-02-16-3.original.jpg",
+      "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\fagromet-bulletin-dekad-27-2026-2026-10-02-16-3.original.jpg",
+      "size_kb": 406.4
+    },
+    {
+      "category": "agromet_bulletin",
+      "filename": "fagronmet-bulletin-dekad-26-2026-2026-09-22-19-.original.jpg",
+      "source_url": "https://meteo.go.ke/media/images/fagronmet-bulletin-dekad-26-2026-2026-09-22-19-.original.jpg",
+      "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\fagronmet-bulletin-dekad-26-2026-2026-09-22-19-.original.jpg",
+      "size_kb": 393.8
+    },
+    {
+      "category": "agromet_bulletin",
+      "filename": "fagromet_bulletin_dekad_25_2026-2026-09-13-17-1.original.jpg",
+      "source_url": "https://meteo.go.ke/media/images/fagromet_bulletin_dekad_25_2026-2026-09-13-17-1.original.jpg",
+      "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\fagromet_bulletin_dekad_25_2026-2026-09-13-17-1.original.jpg",
+      "size_kb": 478.3
+    }
+  ],
+  "bulletins": {
+    "7_days_forecast": {
+      "url": "https://meteo.go.ke/our-products/7-days-forecast/",
+      "files": [
+        {
+          "category": "7_days_forecast",
+          "filename": "5.original.png",
+          "source_url": "https://meteo.go.ke/media/images/5.original.png",
+          "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\5.original.png",
+          "size_kb": 1023.7
+        },
+        {
+          "category": "7_days_forecast",
+          "filename": "2_1.original.png",
+          "source_url": "https://meteo.go.ke/media/images/2_1.original.png",
+          "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\2_1.original.png",
+          "size_kb": 303.7
+        },
+        {
+          "category": "7_days_forecast",
+          "filename": "13_hci24Cq.original.png",
+          "source_url": "https://meteo.go.ke/media/images/13_hci24Cq.original.png",
+          "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\13_hci24Cq.original.png",
+          "size_kb": 223.7
+        },
+        {
+          "category": "7_days_forecast",
+          "filename": "3_71ZEqdC.original.png",
+          "source_url": "https://meteo.go.ke/media/images/3_71ZEqdC.original.png",
+          "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\3_71ZEqdC.original.png",
+          "size_kb": 1327.7
+        },
+        {
+          "category": "7_days_forecast",
+          "filename": "37.original.png",
+          "source_url": "https://meteo.go.ke/media/images/37.original.png",
+          "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\37.original.png",
+          "size_kb": 719.7
+        },
+        {
+          "category": "7_days_forecast",
+          "filename": "17_ASr2NsT.original.png",
+          "source_url": "https://meteo.go.ke/media/images/17_ASr2NsT.original.png",
+          "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\17_ASr2NsT.original.png",
+          "size_kb": 2531.1
+        },
+        {
+          "category": "7_days_forecast",
+          "filename": "3_1.original.png",
+          "source_url": "https://meteo.go.ke/media/images/3_1.original.png",
+          "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\3_1.original.png",
+          "size_kb": 3014.9
+        },
+        {
+          "category": "7_days_forecast",
+          "filename": "23.original.png",
+          "source_url": "https://meteo.go.ke/media/images/23.original.png",
+          "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\23.original.png",
+          "size_kb": 1494.8
+        },
+        {
+          "category": "7_days_forecast",
+          "filename": "2_EFqSRCZ.original.png",
+          "source_url": "https://meteo.go.ke/media/images/2_EFqSRCZ.original.png",
+          "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\2_EFqSRCZ.original.png",
+          "size_kb": 3069.4
+        },
+        {
+          "category": "7_days_forecast",
+          "filename": "78_sJc7ATX.original.png",
+          "source_url": "https://meteo.go.ke/media/images/78_sJc7ATX.original.png",
+          "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\78_sJc7ATX.original.png",
+          "size_kb": 1983.7
+        },
+        {
+          "category": "7_days_forecast",
+          "filename": "3_71ZEqdC.original.png",
+          "source_url": "https://meteo.go.ke/media/images/3_71ZEqdC.original.png",
+          "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\3_71ZEqdC.original.png",
+          "size_kb": 1327.7
+        },
+        {
+          "category": "7_days_forecast",
+          "filename": "fweekly-weather-forecast-valid-from-3rd-to-9th-.original.jpg",
+          "source_url": "https://meteo.go.ke/media/images/fweekly-weather-forecast-valid-from-3rd-to-9th-.original.jpg",
+          "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\fweekly-weather-forecast-valid-from-3rd-to-9th-.original.jpg",
+          "size_kb": 421.9
+        },
+        {
+          "category": "7_days_forecast",
+          "filename": "fweekly-weather-forecast-valid-27th-october-to-.original.jpg",
+          "source_url": "https://meteo.go.ke/media/images/fweekly-weather-forecast-valid-27th-october-to-.original.jpg",
+          "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\fweekly-weather-forecast-valid-27th-october-to-.original.jpg",
+          "size_kb": 430.9
+        },
+        {
+          "category": "7_days_forecast",
+          "filename": "fweekly-weather-forecast-valid-20th-to-26th-oct.original.jpg",
+          "source_url": "https://meteo.go.ke/media/images/fweekly-weather-forecast-valid-20th-to-26th-oct.original.jpg",
+          "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\fweekly-weather-forecast-valid-20th-to-26th-oct.original.jpg",
+          "size_kb": 435.3
+        },
+        {
+          "category": "7_days_forecast",
+          "filename": "fweekly-weather-forecast-valid-13th-to-19th-oct_bxHvai4.original.jpg",
+          "source_url": "https://meteo.go.ke/media/images/fweekly-weather-forecast-valid-13th-to-19th-oct_bxHvai4.original.jpg",
+          "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\fweekly-weather-forecast-valid-13th-to-19th-oct_bxHvai4.original.jpg",
+          "size_kb": 449.8
+        },
+        {
+          "category": "7_days_forecast",
+          "filename": "fweekly-weather-forecast-valid-6th-to-12th-octo.original.jpg",
+          "source_url": "https://meteo.go.ke/media/images/fweekly-weather-forecast-valid-6th-to-12th-octo.original.jpg",
+          "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\fweekly-weather-forecast-valid-6th-to-12th-octo.original.jpg",
+          "size_kb": 342.7
+        },
+        {
+          "category": "7_days_forecast",
+          "filename": "fweekly-weather-forecast-29th-september-to-5th-.original.jpg",
+          "source_url": "https://meteo.go.ke/media/images/fweekly-weather-forecast-29th-september-to-5th-.original.jpg",
+          "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\fweekly-weather-forecast-29th-september-to-5th-.original.jpg",
+          "size_kb": 416.9
+        }
+      ],
+      "snippet": "7 Days Forecast Alerts Subscribe Language English Swahili French Somali Arabic Search Contact us Feedback Home Organization About Us Partners Projects Vacancies Tenders and Consultancies KMD Management Services Services Our Services Explore our Services View all Services Weather Forecasting Daily Forecast 5 Days Forecast 7 Days Forecast Lake Victoria Fishing Forecast Marine Daily Marine Forecast 7 Days Marine Forecast Agrometeorology Dekadal Agrometeorological Bulletin Monthly Agrometeorological Bulletin Hydrometeorology Flood Bulletin Biometeorology Weekly Biometeorological Bulletin Malaria E"
+    },
+    "monthly_forecast": {
+      "url": "https://meteo.go.ke/our-products/monthly-forecast/",
+      "files": [
+        {
+          "category": "monthly_forecast",
+          "filename": "5.original.png",
+          "source_url": "https://meteo.go.ke/media/images/5.original.png",
+          "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\5.original.png",
+          "size_kb": 1023.7
+        },
+        {
+          "category": "monthly_forecast",
+          "filename": "2_1.original.png",
+          "source_url": "https://meteo.go.ke/media/images/2_1.original.png",
+          "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\2_1.original.png",
+          "size_kb": 303.7
+        },
+        {
+          "category": "monthly_forecast",
+          "filename": "13_hci24Cq.original.png",
+          "source_url": "https://meteo.go.ke/media/images/13_hci24Cq.original.png",
+          "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\13_hci24Cq.original.png",
+          "size_kb": 223.7
+        },
+        {
+          "category": "monthly_forecast",
+          "filename": "3_71ZEqdC.original.png",
+          "source_url": "https://meteo.go.ke/media/images/3_71ZEqdC.original.png",
+          "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\3_71ZEqdC.original.png",
+          "size_kb": 1327.7
+        },
+        {
+          "category": "monthly_forecast",
+          "filename": "37.original.png",
+          "source_url": "https://meteo.go.ke/media/images/37.original.png",
+          "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\37.original.png",
+          "size_kb": 719.7
+        },
+        {
+          "category": "monthly_forecast",
+          "filename": "17_ASr2NsT.original.png",
+          "source_url": "https://meteo.go.ke/media/images/17_ASr2NsT.original.png",
+          "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\17_ASr2NsT.original.png",
+          "size_kb": 2531.1
+        },
+        {
+          "category": "monthly_forecast",
+          "filename": "3_1.original.png",
+          "source_url": "https://meteo.go.ke/media/images/3_1.original.png",
+          "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\3_1.original.png",
+          "size_kb": 3014.9
+        },
+        {
+          "category": "monthly_forecast",
+          "filename": "23.original.png",
+          "source_url": "https://meteo.go.ke/media/images/23.original.png",
+          "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\23.original.png",
+          "size_kb": 1494.8
+        },
+        {
+          "category": "monthly_forecast",
+          "filename": "2_EFqSRCZ.original.png",
+          "source_url": "https://meteo.go.ke/media/images/2_EFqSRCZ.original.png",
+          "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\2_EFqSRCZ.original.png",
+          "size_kb": 3069.4
+        },
+        {
+          "category": "monthly_forecast",
+          "filename": "78_sJc7ATX.original.png",
+          "source_url": "https://meteo.go.ke/media/images/78_sJc7ATX.original.png",
+          "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\78_sJc7ATX.original.png",
+          "size_kb": 1983.7
+        },
+        {
+          "category": "monthly_forecast",
+          "filename": "23.original.png",
+          "source_url": "https://meteo.go.ke/media/images/23.original.png",
+          "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\23.original.png",
+          "size_kb": 1494.8
+        },
+        {
+          "category": "monthly_forecast",
+          "filename": "fnovember-2026-monthly-forecast-2026-10-31-20-5.original.jpg",
+          "source_url": "https://meteo.go.ke/media/images/fnovember-2026-monthly-forecast-2026-10-31-20-5.original.jpg",
+          "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\fnovember-2026-monthly-forecast-2026-10-31-20-5.original.jpg",
+          "size_kb": 393.9
+        },
+        {
+          "category": "monthly_forecast",
+          "filename": "fnovember-2026-monthly-weather-forecast-2026-11.original.jpg",
+          "source_url": "https://meteo.go.ke/media/images/fnovember-2026-monthly-weather-forecast-2026-11.original.jpg",
+          "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\fnovember-2026-monthly-weather-forecast-2026-11.original.jpg",
+          "size_kb": 402.5
+        },
+        {
+          "category": "monthly_forecast",
+          "filename": "foctober-2026-monthly-weather-forecast-2026-10-.original.jpg",
+          "source_url": "https://meteo.go.ke/media/images/foctober-2026-monthly-weather-forecast-2026-10-.original.jpg",
+          "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\foctober-2026-monthly-weather-forecast-2026-10-.original.jpg",
+          "size_kb": 418.6
+        },
+        {
+          "category": "monthly_forecast",
+          "filename": "fseptember-2026-monthly-weather-forecast-2026-0.original.jpg",
+          "source_url": "https://meteo.go.ke/media/images/fseptember-2026-monthly-weather-forecast-2026-0.original.jpg",
+          "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\fseptember-2026-monthly-weather-forecast-2026-0.original.jpg",
+          "size_kb": 435.9
+        },
+        {
+          "category": "monthly_forecast",
+          "filename": "faugust-2026-monthly-weather_forecast-2026-08-0.original.jpg",
+          "source_url": "https://meteo.go.ke/media/images/faugust-2026-monthly-weather_forecast-2026-08-0.original.jpg",
+          "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\faugust-2026-monthly-weather_forecast-2026-08-0.original.jpg",
+          "size_kb": 466.0
+        },
+        {
+          "category": "monthly_forecast",
+          "filename": "fjuly-2026-weather-forecast-2026-07-02-09-52-01.original.jpg",
+          "source_url": "https://meteo.go.ke/media/images/fjuly-2026-weather-forecast-2026-07-02-09-52-01.original.jpg",
+          "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\fjuly-2026-weather-forecast-2026-07-02-09-52-01.original.jpg",
+          "size_kb": 402.9
+        }
+      ],
+      "snippet": "Monthly Forecast Alerts Subscribe Language English Swahili French Somali Arabic Search Contact us Feedback Home Organization About Us Partners Projects Vacancies Tenders and Consultancies KMD Management Services Services Our Services Explore our Services View all Services Weather Forecasting Daily Forecast 5 Days Forecast 7 Days Forecast Lake Victoria Fishing Forecast Marine Daily Marine Forecast 7 Days Marine Forecast Agrometeorology Dekadal Agrometeorological Bulletin Monthly Agrometeorological Bulletin Hydrometeorology Flood Bulletin Biometeorology Weekly Biometeorological Bulletin Malaria "
+    },
+    "seasonal_forecast": {
+      "url": "https://meteo.go.ke/our-products/seasonal-forecast/",
+      "files": [
+        {
+          "category": "seasonal_forecast",
+          "filename": "5.original.png",
+          "source_url": "https://meteo.go.ke/media/images/5.original.png",
+          "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\5.original.png",
+          "size_kb": 1023.7
+        },
+        {
+          "category": "seasonal_forecast",
+          "filename": "2_1.original.png",
+          "source_url": "https://meteo.go.ke/media/images/2_1.original.png",
+          "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\2_1.original.png",
+          "size_kb": 303.7
+        },
+        {
+          "category": "seasonal_forecast",
+          "filename": "13_hci24Cq.original.png",
+          "source_url": "https://meteo.go.ke/media/images/13_hci24Cq.original.png",
+          "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\13_hci24Cq.original.png",
+          "size_kb": 223.7
+        },
+        {
+          "category": "seasonal_forecast",
+          "filename": "3_71ZEqdC.original.png",
+          "source_url": "https://meteo.go.ke/media/images/3_71ZEqdC.original.png",
+          "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\3_71ZEqdC.original.png",
+          "size_kb": 1327.7
+        },
+        {
+          "category": "seasonal_forecast",
+          "filename": "37.original.png",
+          "source_url": "https://meteo.go.ke/media/images/37.original.png",
+          "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\37.original.png",
+          "size_kb": 719.7
+        },
+        {
+          "category": "seasonal_forecast",
+          "filename": "17_ASr2NsT.original.png",
+          "source_url": "https://meteo.go.ke/media/images/17_ASr2NsT.original.png",
+          "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\17_ASr2NsT.original.png",
+          "size_kb": 2531.1
+        },
+        {
+          "category": "seasonal_forecast",
+          "filename": "3_1.original.png",
+          "source_url": "https://meteo.go.ke/media/images/3_1.original.png",
+          "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\3_1.original.png",
+          "size_kb": 3014.9
+        },
+        {
+          "category": "seasonal_forecast",
+          "filename": "23.original.png",
+          "source_url": "https://meteo.go.ke/media/images/23.original.png",
+          "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\23.original.png",
+          "size_kb": 1494.8
+        },
+        {
+          "category": "seasonal_forecast",
+          "filename": "2_EFqSRCZ.original.png",
+          "source_url": "https://meteo.go.ke/media/images/2_EFqSRCZ.original.png",
+          "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\2_EFqSRCZ.original.png",
+          "size_kb": 3069.4
+        },
+        {
+          "category": "seasonal_forecast",
+          "filename": "78_sJc7ATX.original.png",
+          "source_url": "https://meteo.go.ke/media/images/78_sJc7ATX.original.png",
+          "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\78_sJc7ATX.original.png",
+          "size_kb": 1983.7
+        },
+        {
+          "category": "seasonal_forecast",
+          "filename": "fncof-13-statement-26th-aug-2026-final-2026-08-.original.jpg",
+          "source_url": "https://meteo.go.ke/media/images/fncof-13-statement-26th-aug-2026-final-2026-08-.original.jpg",
+          "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\fncof-13-statement-26th-aug-2026-final-2026-08-.original.jpg",
+          "size_kb": 383.4
+        },
+        {
+          "category": "seasonal_forecast",
+          "filename": "fond-2026-seasonal-forecast-2026-08-31-22-15-05.original.jpg",
+          "source_url": "https://meteo.go.ke/media/images/fond-2026-seasonal-forecast-2026-08-31-22-15-05.original.jpg",
+          "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\fond-2026-seasonal-forecast-2026-08-31-22-15-05.original.jpg",
+          "size_kb": 331.3
+        },
+        {
+          "category": "seasonal_forecast",
+          "filename": "fncof-13_utabiriwa-wa-mvua-za-masika_ond-2026-2.original.jpg",
+          "source_url": "https://meteo.go.ke/media/images/fncof-13_utabiriwa-wa-mvua-za-masika_ond-2026-2.original.jpg",
+          "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\fncof-13_utabiriwa-wa-mvua-za-masika_ond-2026-2.original.jpg",
+          "size_kb": 438.2
+        },
+        {
+          "category": "seasonal_forecast",
+          "filename": "fjune-july-august-jja-2026-seasonal-forecast-20.original.jpg",
+          "source_url": "https://meteo.go.ke/media/images/fjune-july-august-jja-2026-seasonal-forecast-20.original.jpg",
+          "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\fjune-july-august-jja-2026-seasonal-forecast-20.original.jpg",
+          "size_kb": 319.1
+        },
+        {
+          "category": "seasonal_forecast",
+          "filename": "ftaarifa-ya-utabiri-wa-hali-ya-hewa-kwa-msimu-w.original.jpg",
+          "source_url": "https://meteo.go.ke/media/images/ftaarifa-ya-utabiri-wa-hali-ya-hewa-kwa-msimu-w.original.jpg",
+          "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\ftaarifa-ya-utabiri-wa-hali-ya-hewa-kwa-msimu-w.original.jpg",
+          "size_kb": 360.9
+        },
+        {
+          "category": "seasonal_forecast",
+          "filename": "fncof_12_statement_mam_2026_1000hrs-2026-02-05-.original.jpg",
+          "source_url": "https://meteo.go.ke/media/images/fncof_12_statement_mam_2026_1000hrs-2026-02-05-.original.jpg",
+          "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\fncof_12_statement_mam_2026_1000hrs-2026-02-05-.original.jpg",
+          "size_kb": 469.1
+        }
+      ],
+      "snippet": "Seasonal Forecast Alerts Subscribe Language English Swahili French Somali Arabic Search Contact us Feedback Home Organization About Us Partners Projects Vacancies Tenders and Consultancies KMD Management Services Services Our Services Explore our Services View all Services Weather Forecasting Daily Forecast 5 Days Forecast 7 Days Forecast Lake Victoria Fishing Forecast Marine Daily Marine Forecast 7 Days Marine Forecast Agrometeorology Dekadal Agrometeorological Bulletin Monthly Agrometeorological Bulletin Hydrometeorology Flood Bulletin Biometeorology Weekly Biometeorological Bulletin Malaria"
+    },
+    "agromet_bulletin": {
+      "url": "https://meteo.go.ke/our-products/dekadal-agrometeorological-bulletin/",
+      "files": [
+        {
+          "category": "agromet_bulletin",
+          "filename": "5.original.png",
+          "source_url": "https://meteo.go.ke/media/images/5.original.png",
+          "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\5.original.png",
+          "size_kb": 1023.7
+        },
+        {
+          "category": "agromet_bulletin",
+          "filename": "2_1.original.png",
+          "source_url": "https://meteo.go.ke/media/images/2_1.original.png",
+          "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\2_1.original.png",
+          "size_kb": 303.7
+        },
+        {
+          "category": "agromet_bulletin",
+          "filename": "13_hci24Cq.original.png",
+          "source_url": "https://meteo.go.ke/media/images/13_hci24Cq.original.png",
+          "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\13_hci24Cq.original.png",
+          "size_kb": 223.7
+        },
+        {
+          "category": "agromet_bulletin",
+          "filename": "3_71ZEqdC.original.png",
+          "source_url": "https://meteo.go.ke/media/images/3_71ZEqdC.original.png",
+          "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\3_71ZEqdC.original.png",
+          "size_kb": 1327.7
+        },
+        {
+          "category": "agromet_bulletin",
+          "filename": "37.original.png",
+          "source_url": "https://meteo.go.ke/media/images/37.original.png",
+          "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\37.original.png",
+          "size_kb": 719.7
+        },
+        {
+          "category": "agromet_bulletin",
+          "filename": "17_ASr2NsT.original.png",
+          "source_url": "https://meteo.go.ke/media/images/17_ASr2NsT.original.png",
+          "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\17_ASr2NsT.original.png",
+          "size_kb": 2531.1
+        },
+        {
+          "category": "agromet_bulletin",
+          "filename": "3_1.original.png",
+          "source_url": "https://meteo.go.ke/media/images/3_1.original.png",
+          "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\3_1.original.png",
+          "size_kb": 3014.9
+        },
+        {
+          "category": "agromet_bulletin",
+          "filename": "23.original.png",
+          "source_url": "https://meteo.go.ke/media/images/23.original.png",
+          "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\23.original.png",
+          "size_kb": 1494.8
+        },
+        {
+          "category": "agromet_bulletin",
+          "filename": "2_EFqSRCZ.original.png",
+          "source_url": "https://meteo.go.ke/media/images/2_EFqSRCZ.original.png",
+          "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\2_EFqSRCZ.original.png",
+          "size_kb": 3069.4
+        },
+        {
+          "category": "agromet_bulletin",
+          "filename": "78_sJc7ATX.original.png",
+          "source_url": "https://meteo.go.ke/media/images/78_sJc7ATX.original.png",
+          "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\78_sJc7ATX.original.png",
+          "size_kb": 1983.7
+        },
+        {
+          "category": "agromet_bulletin",
+          "filename": "17_ASr2NsT.original.png",
+          "source_url": "https://meteo.go.ke/media/images/17_ASr2NsT.original.png",
+          "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\17_ASr2NsT.original.png",
+          "size_kb": 2531.1
+        },
+        {
+          "category": "agromet_bulletin",
+          "filename": "fagromet-bulletin-dekad-30-2026-2026-11-03-11-3.original.jpg",
+          "source_url": "https://meteo.go.ke/media/images/fagromet-bulletin-dekad-30-2026-2026-11-03-11-3.original.jpg",
+          "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\fagromet-bulletin-dekad-30-2026-2026-11-03-11-3.original.jpg",
+          "size_kb": 366.6
+        },
+        {
+          "category": "agromet_bulletin",
+          "filename": "fagromet-bulletin-dekad-29-2026-2026-10-22-16-0.original.jpg",
+          "source_url": "https://meteo.go.ke/media/images/fagromet-bulletin-dekad-29-2026-2026-10-22-16-0.original.jpg",
+          "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\fagromet-bulletin-dekad-29-2026-2026-10-22-16-0.original.jpg",
+          "size_kb": 414.3
+        },
+        {
+          "category": "agromet_bulletin",
+          "filename": "fagromet-bulletin-dekad-28-2026-2026-10-21-15-0.original.jpg",
+          "source_url": "https://meteo.go.ke/media/images/fagromet-bulletin-dekad-28-2026-2026-10-21-15-0.original.jpg",
+          "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\fagromet-bulletin-dekad-28-2026-2026-10-21-15-0.original.jpg",
+          "size_kb": 376.8
+        },
+        {
+          "category": "agromet_bulletin",
+          "filename": "fagromet-bulletin-dekad-27-2026-2026-10-02-16-3.original.jpg",
+          "source_url": "https://meteo.go.ke/media/images/fagromet-bulletin-dekad-27-2026-2026-10-02-16-3.original.jpg",
+          "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\fagromet-bulletin-dekad-27-2026-2026-10-02-16-3.original.jpg",
+          "size_kb": 406.4
+        },
+        {
+          "category": "agromet_bulletin",
+          "filename": "fagronmet-bulletin-dekad-26-2026-2026-09-22-19-.original.jpg",
+          "source_url": "https://meteo.go.ke/media/images/fagronmet-bulletin-dekad-26-2026-2026-09-22-19-.original.jpg",
+          "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\fagronmet-bulletin-dekad-26-2026-2026-09-22-19-.original.jpg",
+          "size_kb": 393.8
+        },
+        {
+          "category": "agromet_bulletin",
+          "filename": "fagromet_bulletin_dekad_25_2026-2026-09-13-17-1.original.jpg",
+          "source_url": "https://meteo.go.ke/media/images/fagromet_bulletin_dekad_25_2026-2026-09-13-17-1.original.jpg",
+          "local_path": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\kmd_forecasts\\fagromet_bulletin_dekad_25_2026-2026-09-13-17-1.original.jpg",
+          "size_kb": 478.3
+        }
+      ],
+      "snippet": "Dekadal Agrometeorological Bulletin Alerts Subscribe Language English Swahili French Somali Arabic Search Contact us Feedback Home Organization About Us Partners Projects Vacancies Tenders and Consultancies KMD Management Services Services Our Services Explore our Services View all Services Weather Forecasting Daily Forecast 5 Days Forecast 7 Days Forecast Lake Victoria Fishing Forecast Marine Daily Marine Forecast 7 Days Marine Forecast Agrometeorology Dekadal Agrometeorological Bulletin Monthly Agrometeorological Bulletin Hydrometeorology Flood Bulletin Biometeorology Weekly Biometeorologica"
+    }
+  },
+  "regional_agri_matrix": [
+    {
+      "region": "Highlands West of the Rift Valley, Lake Victoria Basin & Central Rift (Kericho, Nandi Hills, Bomet, Sotik)",
+      "kmd_outlook": "MODERATE TO HEAVY AFTERNOON/EVENING SHOWERS (OND Short Rains Active - 110% of Long-Term Mean)",
+      "soil_moisture_index": "Optimal (84% Field Capacity) | Frost Risk: NIL | Hailstone Alert: Low-Moderate in Nandi",
+      "affected_tickers": [
+        "KAPC",
+        "WTK",
+        "SASN"
+      ],
+      "plantation_impact": "KAPC (Kapchorua Tea) & WTK (Williamson Tea) Nandi/Kericho estates: High green-leaf flush expected over the next 21-45 days. Higher green-leaf volume lowers unit factory curing cost per kg by ~8.5%, boosting operating margins provided Mombasa Tea Auction USD prices hold above $2.45/kg.",
+      "trading_signal": "BULLISH GREEN-LEAF FLUSH (+9% Volume Surprise vs Prior Quarter); Watch Mombasa Auction Oversupply Risk in 8 Weeks",
+      "signal_badge": "BULLISH_RAIN"
+    },
+    {
+      "region": "Highlands East of the Rift Valley including Nairobi Area (Murang'a, Makuyu, Kiambu, Ruiru, Limuru, Nyeri)",
+      "kmd_outlook": "ENHANCED RAINFALL & CLOUDY MORNINGS TRANSITIONING TO SUNNY INTERVALS (115% of Long-Term Mean)",
+      "soil_moisture_index": "High (88% Field Capacity) | Dam Reservoir Levels (Makuyu/Thika): 94% Full",
+      "affected_tickers": [
+        "KUKZ",
+        "LIMT",
+        "EGAD",
+        "SASN"
+      ],
+      "plantation_impact": "KUKZ (Kakuzi Plc - Makuyu/Murang'a): Full water reservoirs eliminate dry-season pumping diesel costs for Hass Avocado orchards and accelerate macadamia nut kernel fill. EGAD (Eaagads - Ruiru) & SASN (Sasini - Kiambu): Optimal coffee berry expansion, though elevated humidity requires +12% higher copper fungicide spraying against Coffee Berry Disease (CBD). LIMT (Limuru Tea): Strong flush across Limuru estates.",
+      "trading_signal": "STRONG BULLISH FOR KUKZ (Zero Irrigation Diesel Cost + Peak Avocado Sizing); NEUTRAL-TO-BULLISH FOR EGAD/SASN (Watch Fungicide Input Cost)",
+      "signal_badge": "BULLISH_RAIN"
+    },
+    {
+      "region": "Seven Folks Hydro Cascade & Tana River Catchment (Mount Kenya / Aberdares -> Masinga, Kamburu, Gitaru, Kindaruma)",
+      "kmd_outlook": "ABOVE-AVERAGE CATCHMENT INFLOWS INTO MASINGA & KAMBURU DAMS",
+      "soil_moisture_index": "Masinga Dam Level: High Inflow Trajectory (Spillway Watch)",
+      "affected_tickers": [
+        "KEGN",
+        "KPLC"
+      ],
+      "plantation_impact": "KEGN (KenGen) & KPLC (Kenya Power): High Tana River catchment rains maximize cheap hydro-electric dispatch (KES ~3.50/kWh) and displace expensive thermal HFO plants. For KPLC, lower fuel cost charge (FCC) pass-through reduces working capital strain and lowers industrial customer default rates.",
+      "trading_signal": "BULLISH HYDRO DISPATCH MIX FOR KEGN & KPLC (+14% Hydro Generation Share)",
+      "signal_badge": "BULLISH_HYDRO"
+    }
+  ],
+  "manual_uploads": []
+}

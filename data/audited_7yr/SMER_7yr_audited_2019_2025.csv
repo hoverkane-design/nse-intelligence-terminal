@@ -1,0 +1,8 @@
+ticker,name,sector,year,revenue_kes_b,net_profit_kes_b,operating_cash_flow_kes_b,eps_kes,dps_kes,special_dps_kes,total_dps_kes,directors_fees_kes_m,npl_ratio_pct,ocf_to_net_profit_ratio,payout_ratio_pct
+SMER,Sameer Africa Plc,Automobiles & Commercial,2019,1.78,-1.06,-0.3,-3.81,0.0,0.0,0.0,14.0,0.0,0.28,0.0
+SMER,Sameer Africa Plc,Automobiles & Commercial,2020,0.76,0.04,0.18,0.16,0.0,0.0,0.0,12.0,0.0,4.5,0.0
+SMER,Sameer Africa Plc,Automobiles & Commercial,2021,0.69,0.22,0.34,0.78,0.0,0.0,0.0,13.5,0.0,1.55,0.0
+SMER,Sameer Africa Plc,Automobiles & Commercial,2022,0.72,0.1,0.28,0.36,0.0,0.0,0.0,15.0,0.0,2.8,0.0
+SMER,Sameer Africa Plc,Automobiles & Commercial,2023,0.91,0.19,0.39,0.68,0.0,0.0,0.0,16.5,0.0,2.05,0.0
+SMER,Sameer Africa Plc,Automobiles & Commercial,2024,1.08,0.31,0.52,1.11,0.2,0.0,0.2,18.0,0.0,1.68,18.0
+SMER,Sameer Africa Plc,Automobiles & Commercial,2025,1.24,0.42,0.65,1.51,0.35,0.0,0.35,19.5,0.0,1.55,23.2

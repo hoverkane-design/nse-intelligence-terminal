@@ -1,0 +1,8 @@
+ticker,name,sector,year,revenue_kes_b,net_profit_kes_b,operating_cash_flow_kes_b,eps_kes,dps_kes,special_dps_kes,total_dps_kes,directors_fees_kes_m,npl_ratio_pct,ocf_to_net_profit_ratio,payout_ratio_pct
+HFCK,HF Group Plc,Banking,2019,3.4,-0.11,0.8,-0.31,0.0,0.0,0.0,45.0,23.8,-7.27,0.0
+HFCK,HF Group Plc,Banking,2020,2.4,-1.71,-0.4,-4.44,0.0,0.0,0.0,41.0,25.4,0.23,0.0
+HFCK,HF Group Plc,Banking,2021,2.6,-0.68,0.5,-1.77,0.0,0.0,0.0,38.0,22.1,-0.74,0.0
+HFCK,HF Group Plc,Banking,2022,3.0,0.26,1.1,0.68,0.0,0.0,0.0,42.0,19.8,4.23,0.0
+HFCK,HF Group Plc,Banking,2023,3.7,0.39,1.4,1.01,0.0,0.0,0.0,46.0,18.4,3.59,0.0
+HFCK,HF Group Plc,Banking,2024,4.3,0.53,1.9,1.15,0.0,0.0,0.0,51.0,16.5,3.58,0.0
+HFCK,HF Group Plc,Banking,2025,5.2,0.88,2.8,0.8326,0.0,0.0,0.0,56.0,14.2,3.18,0.0

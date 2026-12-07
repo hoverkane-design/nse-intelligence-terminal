@@ -1,0 +1,8 @@
+ticker,name,sector,year,revenue_kes_b,net_profit_kes_b,operating_cash_flow_kes_b,eps_kes,dps_kes,special_dps_kes,total_dps_kes,directors_fees_kes_m,npl_ratio_pct,ocf_to_net_profit_ratio,payout_ratio_pct
+CIC,CIC Insurance Group Plc,Insurance,2019,17.8,0.32,1.4,0.12,0.0,0.0,0.0,72.0,0.0,4.38,0.0
+CIC,CIC Insurance Group Plc,Insurance,2020,16.9,-0.3,0.8,-0.11,0.0,0.0,0.0,68.0,0.0,-2.67,0.0
+CIC,CIC Insurance Group Plc,Insurance,2021,19.4,0.67,1.9,0.23,0.0,0.0,0.0,75.0,0.0,2.84,0.0
+CIC,CIC Insurance Group Plc,Insurance,2022,21.8,1.09,2.6,0.4,0.13,0.0,0.13,82.0,0.0,2.39,32.5
+CIC,CIC Insurance Group Plc,Insurance,2023,25.4,1.44,3.1,0.57,0.13,0.0,0.13,88.0,0.0,2.15,22.8
+CIC,CIC Insurance Group Plc,Insurance,2024,28.2,2.15,4.2,0.82,0.15,0.0,0.15,94.0,0.0,1.95,18.3
+CIC,CIC Insurance Group Plc,Insurance,2025,31.0,2.6,4.9,0.2046,0.1182,0.0,0.12,99.0,0.0,1.88,58.7

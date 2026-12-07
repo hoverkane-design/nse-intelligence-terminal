@@ -1,0 +1,8 @@
+ticker,name,sector,year,revenue_kes_b,net_profit_kes_b,operating_cash_flow_kes_b,eps_kes,dps_kes,special_dps_kes,total_dps_kes,directors_fees_kes_m,npl_ratio_pct,ocf_to_net_profit_ratio,payout_ratio_pct
+EABL,East African Breweries Plc,Manufacturing & Allied,2019,82.5,11.5,18.9,11.8,8.5,0.0,8.5,175.0,0.0,1.64,72.0
+EABL,East African Breweries Plc,Manufacturing & Allied,2020,74.9,7.0,13.4,5.19,3.0,0.0,3.0,168.0,0.0,1.91,57.8
+EABL,East African Breweries Plc,Manufacturing & Allied,2021,86.0,6.9,16.2,5.71,0.0,0.0,0.0,182.0,0.0,2.35,0.0
+EABL,East African Breweries Plc,Manufacturing & Allied,2022,109.4,15.6,24.8,15.0,11.0,0.0,11.0,205.0,0.0,1.59,73.3
+EABL,East African Breweries Plc,Manufacturing & Allied,2023,109.6,12.3,20.1,12.47,5.5,0.0,5.5,218.0,0.0,1.63,44.1
+EABL,East African Breweries Plc,Manufacturing & Allied,2024,124.1,10.9,22.4,10.85,7.0,0.0,7.0,229.0,0.0,2.06,64.5
+EABL,East African Breweries Plc,Manufacturing & Allied,2025,133.8,14.8,27.6,15.9132,9.5,0.0,9.5,240.0,0.0,1.86,59.7

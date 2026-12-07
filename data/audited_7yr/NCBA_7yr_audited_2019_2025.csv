@@ -1,0 +1,8 @@
+ticker,name,sector,year,revenue_kes_b,net_profit_kes_b,operating_cash_flow_kes_b,eps_kes,dps_kes,special_dps_kes,total_dps_kes,directors_fees_kes_m,npl_ratio_pct,ocf_to_net_profit_ratio,payout_ratio_pct
+NCBA,NCBA Group PLC,Banking,2019,33.7,7.8,14.2,5.2,1.75,0.0,1.75,210.0,12.1,1.82,33.7
+NCBA,NCBA Group PLC,Banking,2020,46.4,4.6,16.5,2.77,1.5,0.0,1.5,225.0,13.8,3.59,54.2
+NCBA,NCBA Group PLC,Banking,2021,49.2,10.2,22.8,6.21,3.0,0.0,3.0,260.0,15.5,2.24,48.3
+NCBA,NCBA Group PLC,Banking,2022,60.9,13.8,28.4,8.36,4.25,0.0,4.25,310.0,13.4,2.06,50.8
+NCBA,NCBA Group PLC,Banking,2023,63.7,21.5,33.1,13.02,4.75,0.0,4.75,345.0,12.2,1.54,36.5
+NCBA,NCBA Group PLC,Banking,2024,68.4,22.9,36.0,13.9,5.25,0.0,5.25,368.0,11.9,1.57,37.8
+NCBA,NCBA Group PLC,Banking,2025,73.1,25.4,39.8,14.4957,7.1,0.0,7.1,385.0,11.2,1.57,49.0

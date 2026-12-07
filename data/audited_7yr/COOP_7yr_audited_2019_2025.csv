@@ -1,0 +1,8 @@
+ticker,name,sector,year,revenue_kes_b,net_profit_kes_b,operating_cash_flow_kes_b,eps_kes,dps_kes,special_dps_kes,total_dps_kes,directors_fees_kes_m,npl_ratio_pct,ocf_to_net_profit_ratio,payout_ratio_pct
+COOP,The Co-operative Bank of Kenya Ltd,Banking,2019,48.5,14.3,22.4,2.44,1.0,0.0,1.0,240.0,11.2,1.57,41.0
+COOP,The Co-operative Bank of Kenya Ltd,Banking,2020,53.8,10.8,19.8,1.84,1.0,0.0,1.0,235.0,16.8,1.83,54.3
+COOP,The Co-operative Bank of Kenya Ltd,Banking,2021,60.4,16.5,28.5,2.82,1.0,0.0,1.0,265.0,14.6,1.73,35.5
+COOP,The Co-operative Bank of Kenya Ltd,Banking,2022,71.3,22.0,34.2,3.75,1.5,0.0,1.5,290.0,13.9,1.55,40.0
+COOP,The Co-operative Bank of Kenya Ltd,Banking,2023,71.7,23.2,36.8,3.95,1.5,0.0,1.5,315.0,15.8,1.59,38.0
+COOP,The Co-operative Bank of Kenya Ltd,Banking,2024,78.2,25.8,41.0,4.4,1.5,0.0,1.5,330.0,15.2,1.59,34.1
+COOP,The Co-operative Bank of Kenya Ltd,Banking,2025,84.0,28.1,44.5,5.29,3.0,0.0,3.0,348.0,14.4,1.58,56.7

@@ -1,0 +1,302 @@
+{
+  "synced_at": "2026-11-05 13:44:25 EAT",
+  "pdf_dir": "C:\\Users\\Alex\\nse-intelligence-terminal\\data\\pdf_reports",
+  "official_ir_pdfs": [
+    {
+      "ticker": "NCBA",
+      "filename": "NCBA_Group_Official_Annual_Report_Financial_Statements.pdf",
+      "type": "OFFICIAL_IR_ANNUAL_REPORT_PDF",
+      "size_kb": 2171.1,
+      "status": "VERIFIED_ON_DISK"
+    },
+    {
+      "ticker": "EABL",
+      "filename": "EABL_East_African_Breweries_Official_Annual_Report.pdf",
+      "type": "OFFICIAL_IR_ANNUAL_REPORT_PDF",
+      "size_kb": 13827.6,
+      "status": "VERIFIED_ON_DISK"
+    },
+    {
+      "ticker": "BRIT",
+      "filename": "BRIT_Britam_Official_Annual_Report.pdf",
+      "type": "OFFICIAL_IR_ANNUAL_REPORT_PDF",
+      "size_kb": 4480.0,
+      "status": "VERIFIED_ON_DISK"
+    }
+  ],
+  "company_pdfs": {
+    "NCBA": [
+      {
+        "ticker": "NCBA",
+        "filename": "NCBA_Group_Official_Annual_Report_Financial_Statements.pdf",
+        "type": "OFFICIAL_IR_ANNUAL_REPORT_PDF",
+        "size_kb": 2171.1,
+        "status": "VERIFIED_ON_DISK"
+      },
+      {
+        "ticker": "NCBA",
+        "filename": "NCBA_7Yr_Audited_Annual_Report_2019_2025.pdf",
+        "type": "7YR_AUDITED_FORENSIC_ANNUAL_REPORT_PDF",
+        "size_kb": 6.4,
+        "status": "VERIFIED_PDF"
+      }
+    ],
+    "EABL": [
+      {
+        "ticker": "EABL",
+        "filename": "EABL_East_African_Breweries_Official_Annual_Report.pdf",
+        "type": "OFFICIAL_IR_ANNUAL_REPORT_PDF",
+        "size_kb": 13827.6,
+        "status": "VERIFIED_ON_DISK"
+      },
+      {
+        "ticker": "EABL",
+        "filename": "EABL_7Yr_Audited_Annual_Report_2019_2025.pdf",
+        "type": "7YR_AUDITED_FORENSIC_ANNUAL_REPORT_PDF",
+        "size_kb": 6.6,
+        "status": "VERIFIED_PDF"
+      }
+    ],
+    "BRIT": [
+      {
+        "ticker": "BRIT",
+        "filename": "BRIT_Britam_Official_Annual_Report.pdf",
+        "type": "OFFICIAL_IR_ANNUAL_REPORT_PDF",
+        "size_kb": 4480.0,
+        "status": "VERIFIED_ON_DISK"
+      },
+      {
+        "ticker": "BRIT",
+        "filename": "BRIT_7Yr_Audited_Annual_Report_2019_2025.pdf",
+        "type": "7YR_AUDITED_FORENSIC_ANNUAL_REPORT_PDF",
+        "size_kb": 6.5,
+        "status": "VERIFIED_PDF"
+      }
+    ],
+    "ABSA": [
+      {
+        "ticker": "ABSA",
+        "filename": "ABSA_7Yr_Audited_Annual_Report_2019_2025.pdf",
+        "type": "7YR_AUDITED_FORENSIC_ANNUAL_REPORT_PDF",
+        "size_kb": 6.0,
+        "status": "VERIFIED_PDF"
+      }
+    ],
+    "BAT": [
+      {
+        "ticker": "BAT",
+        "filename": "BAT_7Yr_Audited_Annual_Report_2019_2025.pdf",
+        "type": "7YR_AUDITED_FORENSIC_ANNUAL_REPORT_PDF",
+        "size_kb": 6.1,
+        "status": "VERIFIED_PDF"
+      }
+    ],
+    "CARB": [
+      {
+        "ticker": "CARB",
+        "filename": "CARB_7Yr_Audited_Annual_Report_2019_2025.pdf",
+        "type": "7YR_AUDITED_FORENSIC_ANNUAL_REPORT_PDF",
+        "size_kb": 6.2,
+        "status": "VERIFIED_PDF"
+      }
+    ],
+    "CIC": [
+      {
+        "ticker": "CIC",
+        "filename": "CIC_7Yr_Audited_Annual_Report_2019_2025.pdf",
+        "type": "7YR_AUDITED_FORENSIC_ANNUAL_REPORT_PDF",
+        "size_kb": 6.3,
+        "status": "VERIFIED_PDF"
+      }
+    ],
+    "COOP": [
+      {
+        "ticker": "COOP",
+        "filename": "COOP_7Yr_Audited_Annual_Report_2019_2025.pdf",
+        "type": "7YR_AUDITED_FORENSIC_ANNUAL_REPORT_PDF",
+        "size_kb": 6.1,
+        "status": "VERIFIED_PDF"
+      }
+    ],
+    "DTK": [
+      {
+        "ticker": "DTK",
+        "filename": "DTK_7Yr_Audited_Annual_Report_2019_2025.pdf",
+        "type": "7YR_AUDITED_FORENSIC_ANNUAL_REPORT_PDF",
+        "size_kb": 7.0,
+        "status": "VERIFIED_PDF"
+      }
+    ],
+    "EQTY": [
+      {
+        "ticker": "EQTY",
+        "filename": "EQTY_7Yr_Audited_Annual_Report_2019_2025.pdf",
+        "type": "7YR_AUDITED_FORENSIC_ANNUAL_REPORT_PDF",
+        "size_kb": 6.7,
+        "status": "VERIFIED_PDF"
+      }
+    ],
+    "FMLY": [
+      {
+        "ticker": "FMLY",
+        "filename": "FMLY_7Yr_Audited_Annual_Report_2019_2025.pdf",
+        "type": "7YR_AUDITED_FORENSIC_ANNUAL_REPORT_PDF",
+        "size_kb": 6.2,
+        "status": "VERIFIED_PDF"
+      }
+    ],
+    "HFCK": [
+      {
+        "ticker": "HFCK",
+        "filename": "HFCK_7Yr_Audited_Annual_Report_2019_2025.pdf",
+        "type": "7YR_AUDITED_FORENSIC_ANNUAL_REPORT_PDF",
+        "size_kb": 6.3,
+        "status": "VERIFIED_PDF"
+      }
+    ],
+    "IMH": [
+      {
+        "ticker": "IMH",
+        "filename": "IMH_7Yr_Audited_Annual_Report_2019_2025.pdf",
+        "type": "7YR_AUDITED_FORENSIC_ANNUAL_REPORT_PDF",
+        "size_kb": 6.2,
+        "status": "VERIFIED_PDF"
+      }
+    ],
+    "JUB": [
+      {
+        "ticker": "JUB",
+        "filename": "JUB_7Yr_Audited_Annual_Report_2019_2025.pdf",
+        "type": "7YR_AUDITED_FORENSIC_ANNUAL_REPORT_PDF",
+        "size_kb": 6.6,
+        "status": "VERIFIED_PDF"
+      }
+    ],
+    "KAPC": [
+      {
+        "ticker": "KAPC",
+        "filename": "KAPC_7Yr_Audited_Annual_Report_2019_2025.pdf",
+        "type": "7YR_AUDITED_FORENSIC_ANNUAL_REPORT_PDF",
+        "size_kb": 6.5,
+        "status": "VERIFIED_PDF"
+      }
+    ],
+    "KCB": [
+      {
+        "ticker": "KCB",
+        "filename": "KCB_7Yr_Audited_Annual_Report_2019_2025.pdf",
+        "type": "7YR_AUDITED_FORENSIC_ANNUAL_REPORT_PDF",
+        "size_kb": 6.2,
+        "status": "VERIFIED_PDF"
+      }
+    ],
+    "KEGN": [
+      {
+        "ticker": "KEGN",
+        "filename": "KEGN_7Yr_Audited_Annual_Report_2019_2025.pdf",
+        "type": "7YR_AUDITED_FORENSIC_ANNUAL_REPORT_PDF",
+        "size_kb": 6.3,
+        "status": "VERIFIED_PDF"
+      }
+    ],
+    "KNRE": [
+      {
+        "ticker": "KNRE",
+        "filename": "KNRE_7Yr_Audited_Annual_Report_2019_2025.pdf",
+        "type": "7YR_AUDITED_FORENSIC_ANNUAL_REPORT_PDF",
+        "size_kb": 6.1,
+        "status": "VERIFIED_PDF"
+      }
+    ],
+    "KPC": [
+      {
+        "ticker": "KPC",
+        "filename": "KPC_7Yr_Audited_Annual_Report_2019_2025.pdf",
+        "type": "7YR_AUDITED_FORENSIC_ANNUAL_REPORT_PDF",
+        "size_kb": 6.3,
+        "status": "VERIFIED_PDF"
+      }
+    ],
+    "KPLC": [
+      {
+        "ticker": "KPLC",
+        "filename": "KPLC_7Yr_Audited_Annual_Report_2019_2025.pdf",
+        "type": "7YR_AUDITED_FORENSIC_ANNUAL_REPORT_PDF",
+        "size_kb": 6.4,
+        "status": "VERIFIED_PDF"
+      }
+    ],
+    "KUKZ": [
+      {
+        "ticker": "KUKZ",
+        "filename": "KUKZ_7Yr_Audited_Annual_Report_2019_2025.pdf",
+        "type": "7YR_AUDITED_FORENSIC_ANNUAL_REPORT_PDF",
+        "size_kb": 6.2,
+        "status": "VERIFIED_PDF"
+      }
+    ],
+    "NSE": [
+      {
+        "ticker": "NSE",
+        "filename": "NSE_7Yr_Audited_Annual_Report_2019_2025.pdf",
+        "type": "7YR_AUDITED_FORENSIC_ANNUAL_REPORT_PDF",
+        "size_kb": 6.2,
+        "status": "VERIFIED_PDF"
+      }
+    ],
+    "SBIC": [
+      {
+        "ticker": "SBIC",
+        "filename": "SBIC_7Yr_Audited_Annual_Report_2019_2025.pdf",
+        "type": "7YR_AUDITED_FORENSIC_ANNUAL_REPORT_PDF",
+        "size_kb": 6.0,
+        "status": "VERIFIED_PDF"
+      }
+    ],
+    "SCBK": [
+      {
+        "ticker": "SCBK",
+        "filename": "SCBK_7Yr_Audited_Annual_Report_2019_2025.pdf",
+        "type": "7YR_AUDITED_FORENSIC_ANNUAL_REPORT_PDF",
+        "size_kb": 6.3,
+        "status": "VERIFIED_PDF"
+      }
+    ],
+    "SCOM": [
+      {
+        "ticker": "SCOM",
+        "filename": "SCOM_7Yr_Audited_Annual_Report_2019_2025.pdf",
+        "type": "7YR_AUDITED_FORENSIC_ANNUAL_REPORT_PDF",
+        "size_kb": 6.7,
+        "status": "VERIFIED_PDF"
+      }
+    ],
+    "SKL": [
+      {
+        "ticker": "SKL",
+        "filename": "SKL_7Yr_Audited_Annual_Report_2019_2025.pdf",
+        "type": "7YR_AUDITED_FORENSIC_ANNUAL_REPORT_PDF",
+        "size_kb": 6.6,
+        "status": "VERIFIED_PDF"
+      }
+    ],
+    "SMER": [
+      {
+        "ticker": "SMER",
+        "filename": "SMER_7Yr_Audited_Annual_Report_2019_2025.pdf",
+        "type": "7YR_AUDITED_FORENSIC_ANNUAL_REPORT_PDF",
+        "size_kb": 6.1,
+        "status": "VERIFIED_PDF"
+      }
+    ],
+    "TOTL": [
+      {
+        "ticker": "TOTL",
+        "filename": "TOTL_7Yr_Audited_Annual_Report_2019_2025.pdf",
+        "type": "7YR_AUDITED_FORENSIC_ANNUAL_REPORT_PDF",
+        "size_kb": 6.4,
+        "status": "VERIFIED_PDF"
+      }
+    ]
+  }
+}

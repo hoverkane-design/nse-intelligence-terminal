@@ -1,0 +1,8 @@
+ticker,name,sector,year,revenue_kes_b,net_profit_kes_b,operating_cash_flow_kes_b,eps_kes,dps_kes,special_dps_kes,total_dps_kes,directors_fees_kes_m,npl_ratio_pct,ocf_to_net_profit_ratio,payout_ratio_pct
+SBIC,Stanbic Holdings Plc,Banking,2019,24.8,6.38,10.8,16.14,7.05,0.0,7.05,128.0,9.8,1.69,43.7
+SBIC,Stanbic Holdings Plc,Banking,2020,23.2,5.19,9.4,13.13,3.8,0.0,3.8,124.0,11.5,1.81,28.9
+SBIC,Stanbic Holdings Plc,Banking,2021,25.0,7.21,13.1,18.23,9.0,0.0,9.0,139.0,9.3,1.82,49.4
+SBIC,Stanbic Holdings Plc,Banking,2022,32.1,9.06,16.5,22.92,12.6,0.0,12.6,152.0,8.9,1.82,55.0
+SBIC,Stanbic Holdings Plc,Banking,2023,41.6,12.16,21.4,30.75,15.35,0.0,15.35,168.0,8.2,1.76,49.9
+SBIC,Stanbic Holdings Plc,Banking,2024,44.9,13.75,24.0,34.78,18.5,0.0,18.5,179.0,7.9,1.75,53.2
+SBIC,Stanbic Holdings Plc,Banking,2025,48.5,15.2,26.8,34.7009,22.35,0.0,22.35,188.0,7.5,1.76,64.4

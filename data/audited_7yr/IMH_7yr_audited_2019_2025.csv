@@ -1,0 +1,8 @@
+ticker,name,sector,year,revenue_kes_b,net_profit_kes_b,operating_cash_flow_kes_b,eps_kes,dps_kes,special_dps_kes,total_dps_kes,directors_fees_kes_m,npl_ratio_pct,ocf_to_net_profit_ratio,payout_ratio_pct
+IMH,I&M Group PLC,Banking,2019,23.8,10.8,15.4,6.52,2.55,0.0,2.55,155.0,11.3,1.43,39.1
+IMH,I&M Group PLC,Banking,2020,24.2,8.4,13.8,5.08,1.13,0.0,1.13,148.0,12.6,1.64,22.2
+IMH,I&M Group PLC,Banking,2021,27.6,8.6,16.2,5.2,1.5,0.0,1.5,162.0,10.8,1.88,28.8
+IMH,I&M Group PLC,Banking,2022,35.7,11.6,21.0,7.01,2.25,0.0,2.25,178.0,9.9,1.81,32.1
+IMH,I&M Group PLC,Banking,2023,42.1,12.6,24.5,7.63,2.55,0.0,2.55,195.0,10.4,1.94,33.4
+IMH,I&M Group PLC,Banking,2024,47.8,15.3,28.9,9.25,3.0,0.0,3.0,210.0,9.8,1.89,32.4
+IMH,I&M Group PLC,Banking,2025,53.4,17.9,33.1,11.2502,3.75,0.0,3.75,224.0,9.1,1.85,33.3

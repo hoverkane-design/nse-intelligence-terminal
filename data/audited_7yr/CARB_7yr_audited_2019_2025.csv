@@ -1,0 +1,8 @@
+ticker,name,sector,year,revenue_kes_b,net_profit_kes_b,operating_cash_flow_kes_b,eps_kes,dps_kes,special_dps_kes,total_dps_kes,directors_fees_kes_m,npl_ratio_pct,ocf_to_net_profit_ratio,payout_ratio_pct
+CARB,Carbacid Investments Plc,Manufacturing & Allied,2019,0.63,0.26,0.35,1.04,0.7,0.0,0.7,16.0,0.0,1.35,67.3
+CARB,Carbacid Investments Plc,Manufacturing & Allied,2020,0.68,0.32,0.41,1.28,0.7,0.0,0.7,16.5,0.0,1.28,54.7
+CARB,Carbacid Investments Plc,Manufacturing & Allied,2021,0.9,0.41,0.52,1.63,1.6,0.9,2.5,18.0,0.0,1.27,153.4
+CARB,Carbacid Investments Plc,Manufacturing & Allied,2022,1.44,0.71,0.84,2.78,1.7,0.0,1.7,19.5,0.0,1.18,61.2
+CARB,Carbacid Investments Plc,Manufacturing & Allied,2023,1.81,0.82,0.96,3.2,1.7,0.0,1.7,21.0,0.0,1.17,53.1
+CARB,Carbacid Investments Plc,Manufacturing & Allied,2024,1.98,0.91,1.08,3.57,1.7,0.0,1.7,22.0,0.0,1.19,47.6
+CARB,Carbacid Investments Plc,Manufacturing & Allied,2025,2.15,1.04,1.22,4.0531,2.0,0.5,2.5,23.5,0.0,1.17,61.7

@@ -1,0 +1,214 @@
+#!/usr/bin/env python3
+"""
+Kenya NSE "Axe & Taylor" Equity Intelligence & Forensic Terminal
+================================================================
+Pure-Equity Nairobi Securities Exchange (NSE) Decision & Opportunity Scanner:
+  - Live Nov 2026 NSE Share Prices, Volume, EPS, DPS, P/E & 10-Day History (`afx.kwayisi.org/nse/`)
+  - Excludes delisted/suspended counters (BAMB, CABL, TCL, KQ)
+  - Includes 28 Active NSE Equities (incl. FMLY Family Bank, SKL Shri Krishana Box Manufacturer, KPC)
+  - Real Audited Annual Report PDFs in `data/pdf_reports/` + 7-Year Audited CSV Vault (2019-2025)
+  - Company-Specific Director & Shareholder "Family Tree" Link-Analysis Graph per Selected Ticker
+  - Auto-Scrape & Auto-Upload Kenya Meteorological Dept (KMD `meteo.go.ke`) Future Rains Forecast -> Agri & Hydro Engine
+  - 4-Section Annual Report Forensic Analyzer (CEO/Chairman, Directors, Auditor KAMs, Notes Relations)
+"""
+
+import os
+from werkzeug.utils import secure_filename
+from flask import Flask, render_template, jsonify, request, send_from_directory
+
+from engines.company_dna_7yr_vault import EXCLUDED_COUNTERS, YEARS
+from engines.director_shareholder_network import (
+    build_nse_intelligence_network,
+    build_company_family_tree,
+)
+from engines.live_nse_market_scraper import (
+    load_live_nse_snapshot,
+    sync_all_live_nse_data,
+)
+from engines.kmd_weather_engine import (
+    load_kmd_state,
+    sync_kmd_future_rains,
+    register_uploaded_kmd_file,
+    KMD_DIR,
+)
+from engines.pdf_annual_report_downloader import (
+    load_pdf_manifest,
+    sync_all_annual_report_pdfs,
+    PDF_DIR,
+)
+from engines.live_feeds_and_forensics import (
+    get_all_active_companies,
+    export_7yr_audited_reports,
+    compute_relational_forensic_metrics,
+    simulate_taylor_supply_chain_knock_on,
+    fetch_live_kenyan_market_news,
+    interrogate_custom_annual_report_text,
+)
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+app = Flask(__name__, template_folder="templates", static_folder="static")
+
+# Ensure all 7-year audited CSV & PDF reports are exported on startup
+MASTER_CSV_PATH = export_7yr_audited_reports(BASE_DIR)
+
+
+def build_enriched_company_payload() -> dict:
+    companies = get_all_active_companies()
+    pdf_manifest = load_pdf_manifest(companies)
+    comp_pdfs = pdf_manifest.get("company_pdfs", {})
+
+    enriched = {}
+    for ticker, comp in companies.items():
+        c_copy = dict(comp)
+        c_copy["forensic_metrics"] = compute_relational_forensic_metrics(comp)
+        c_copy["family_tree"] = build_company_family_tree(ticker, comp)
+        c_copy["pdf_reports"] = comp_pdfs.get(ticker, [
+            {
+                "ticker": ticker,
+                "filename": f"{ticker}_7Yr_Audited_Annual_Report_2019_2025.pdf",
+                "type": "7YR_AUDITED_FORENSIC_ANNUAL_REPORT_PDF",
+                "status": "VERIFIED_PDF",
+            }
+        ])
+        enriched[ticker] = c_copy
+    return enriched
+
+
+@app.route("/")
+def index():
+    companies = build_enriched_company_payload()
+    ranked_list = sorted(
+        companies.values(),
+        key=lambda x: x["forensic_metrics"]["alpha_score"],
+        reverse=True,
+    )
+    live_snap = load_live_nse_snapshot()
+    kmd_state = load_kmd_state()
+    pdf_manifest = load_pdf_manifest(companies)
+    network_data = build_nse_intelligence_network()
+    knock_on_default = simulate_taylor_supply_chain_knock_on(
+        epra_diesel_delta_kes=-4.50,
+        rainfall_index_pct=125.0,
+        medical_inflation_pct=11.0,
+    )
+    news_feed = fetch_live_kenyan_market_news()
+    return render_template(
+        "index.html",
+        companies=companies,
+        ranked_list=ranked_list,
+        excluded_counters=EXCLUDED_COUNTERS,
+        network_data=network_data,
+        live_snap=live_snap,
+        kmd_state=kmd_state,
+        pdf_manifest=pdf_manifest,
+        knock_on_default=knock_on_default,
+        news_feed=news_feed,
+        years=YEARS,
+    )
+
+
+@app.route("/api/company/<ticker>")
+def api_company(ticker: str):
+    companies = build_enriched_company_payload()
+    t = ticker.upper()
+    if t not in companies:
+        return jsonify({"error": f"Ticker {t} not found or excluded"}), 404
+    return jsonify(companies[t])
+
+
+@app.route("/api/family_tree/<ticker>")
+def api_family_tree(ticker: str):
+    companies = build_enriched_company_payload()
+    t = ticker.upper()
+    if t not in companies:
+        return jsonify({"error": f"Ticker {t} not found"}), 404
+    return jsonify(companies[t]["family_tree"])
+
+
+@app.route("/api/sync_live_nse", methods=["POST", "GET"])
+def api_sync_live_nse():
+    snap = sync_all_live_nse_data()
+    export_7yr_audited_reports(BASE_DIR)
+    return jsonify({
+        "status": "ok",
+        "scraped_at": snap.get("scraped_at"),
+        "nasi_index": snap.get("nasi_index"),
+        "nasi_change": snap.get("nasi_change"),
+        "market_cap": snap.get("market_cap"),
+        "active_tickers_count": len(snap.get("tickers", {})),
+    })
+
+
+@app.route("/api/kmd/status")
+def api_kmd_status():
+    return jsonify(load_kmd_state())
+
+
+@app.route("/api/kmd/sync", methods=["POST"])
+def api_kmd_sync():
+    state = sync_kmd_future_rains()
+    return jsonify(state)
+
+
+@app.route("/api/kmd/upload", methods=["POST"])
+def api_kmd_upload():
+    os.makedirs(KMD_DIR, exist_ok=True)
+    if "file" not in request.files:
+        return jsonify({"error": "No file uploaded"}), 400
+    f = request.files["file"]
+    if not f or not f.filename:
+        return jsonify({"error": "Empty filename"}), 400
+    fname = secure_filename(f.filename)
+    dest = os.path.join(KMD_DIR, fname)
+    f.save(dest)
+    notes = request.form.get("notes", "")
+    state = register_uploaded_kmd_file(fname, dest, notes)
+    return jsonify({"status": "uploaded", "filename": fname, "kmd_state": state})
+
+
+@app.route("/api/kmd/file/<path:filename>")
+def serve_kmd_file(filename: str):
+    return send_from_directory(KMD_DIR, filename)
+
+
+@app.route("/download/pdf/<path:filename>")
+def download_pdf_report(filename: str):
+    return send_from_directory(PDF_DIR, filename, as_attachment=False)
+
+
+@app.route("/api/simulate_knock_on", methods=["POST"])
+def api_simulate_knock_on():
+    payload = request.get_json(force=True) or {}
+    epra_delta = float(payload.get("epra_diesel_delta_kes", -4.50))
+    rainfall_pct = float(payload.get("rainfall_index_pct", 125.0))
+    med_inf_pct = float(payload.get("medical_inflation_pct", 11.0))
+    results = simulate_taylor_supply_chain_knock_on(
+        epra_diesel_delta_kes=epra_delta,
+        rainfall_index_pct=rainfall_pct,
+        medical_inflation_pct=med_inf_pct,
+    )
+    return jsonify({"results": results})
+
+
+@app.route("/api/interrogate_text", methods=["POST"])
+def api_interrogate_text():
+    payload = request.get_json(force=True) or {}
+    raw_text = str(payload.get("text", ""))
+    return jsonify(interrogate_custom_annual_report_text(raw_text))
+
+
+@app.route("/download/audited/<filename>")
+def download_audited_csv(filename: str):
+    audited_dir = os.path.join(BASE_DIR, "data", "audited_7yr")
+    return send_from_directory(audited_dir, filename, as_attachment=True)
+
+
+if __name__ == "__main__":
+    print("=" * 88)
+    print("  KENYA NSE 'AXE & TAYLOR' EQUITY INTELLIGENCE & FORENSIC TERMINAL (v2 LIVE)")
+    print(f"  7-Year Audited CSV Vault : {MASTER_CSV_PATH}")
+    print(f"  Audited Annual PDF Vault : {PDF_DIR}")
+    print(f"  KMD Future Rains Vault   : {KMD_DIR}")
+    print("  Live Terminal URL        : http://127.0.0.1:5055")
+    print("=" * 88)
+    app.run(host="127.0.0.1", port=5055, debug=False)

@@ -1,0 +1,8 @@
+ticker,name,sector,year,revenue_kes_b,net_profit_kes_b,operating_cash_flow_kes_b,eps_kes,dps_kes,special_dps_kes,total_dps_kes,directors_fees_kes_m,npl_ratio_pct,ocf_to_net_profit_ratio,payout_ratio_pct
+DTK,Diamond Trust Bank Kenya Ltd,Banking,2019,24.1,7.27,11.4,24.3,2.7,0.0,2.7,142.0,8.3,1.57,11.1
+DTK,Diamond Trust Bank Kenya Ltd,Banking,2020,23.5,3.52,9.8,11.6,0.0,0.0,0.0,138.0,11.9,2.78,0.0
+DTK,Diamond Trust Bank Kenya Ltd,Banking,2021,25.8,4.41,12.6,14.5,3.0,0.0,3.0,149.0,12.8,2.86,20.7
+DTK,Diamond Trust Bank Kenya Ltd,Banking,2022,29.4,6.79,15.1,21.68,5.0,0.0,5.0,165.0,12.1,2.22,23.1
+DTK,Diamond Trust Bank Kenya Ltd,Banking,2023,36.2,7.78,18.4,24.6,6.0,0.0,6.0,182.0,13.4,2.37,24.4
+DTK,Diamond Trust Bank Kenya Ltd,Banking,2024,41.8,8.95,21.2,28.4,7.0,0.0,7.0,194.0,12.6,2.37,24.6
+DTK,Diamond Trust Bank Kenya Ltd,Banking,2025,45.4,10.4,24.5,36.7304,9.0,0.0,9.0,205.0,11.8,2.36,24.5

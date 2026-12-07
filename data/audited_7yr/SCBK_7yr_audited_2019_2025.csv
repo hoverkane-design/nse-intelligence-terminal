@@ -1,0 +1,8 @@
+ticker,name,sector,year,revenue_kes_b,net_profit_kes_b,operating_cash_flow_kes_b,eps_kes,dps_kes,special_dps_kes,total_dps_kes,directors_fees_kes_m,npl_ratio_pct,ocf_to_net_profit_ratio,payout_ratio_pct
+SCBK,Standard Chartered Bank Kenya Ltd,Banking,2019,28.7,8.2,14.5,23.4,20.0,0.0,20.0,165.0,13.9,1.77,85.5
+SCBK,Standard Chartered Bank Kenya Ltd,Banking,2020,27.4,5.4,11.2,14.5,10.5,0.0,10.5,158.0,14.6,2.07,72.4
+SCBK,Standard Chartered Bank Kenya Ltd,Banking,2021,29.2,9.0,16.8,23.49,19.0,0.0,19.0,172.0,15.0,1.87,80.9
+SCBK,Standard Chartered Bank Kenya Ltd,Banking,2022,33.9,12.1,21.0,31.47,22.0,0.0,22.0,188.0,13.8,1.74,69.9
+SCBK,Standard Chartered Bank Kenya Ltd,Banking,2023,41.8,13.8,24.6,36.17,29.0,0.0,29.0,204.0,9.7,1.78,80.2
+SCBK,Standard Chartered Bank Kenya Ltd,Banking,2024,49.5,18.4,29.8,48.2,36.0,5.0,41.0,218.0,7.8,1.62,85.1
+SCBK,Standard Chartered Bank Kenya Ltd,Banking,2025,53.2,20.6,32.4,29.0854,31.0,0.0,31.0,229.0,7.1,1.57,106.6
