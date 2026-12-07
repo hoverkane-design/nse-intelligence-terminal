@@ -44,6 +44,17 @@ from engines.live_feeds_and_forensics import (
     fetch_live_kenyan_market_news,
     interrogate_custom_annual_report_text,
 )
+from engines.analyst_workbench import (
+    answer_analyst_question,
+    build_profit_bridge,
+    fetch_company_news,
+    get_debt_lender_profile,
+    parse_borrowings_note,
+)
+from engines.technical_bridge import (
+    get_technical_snapshot,
+    launch_chart_terminal,
+)
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 app = Flask(__name__, template_folder="templates", static_folder="static")
@@ -60,8 +71,19 @@ def build_enriched_company_payload() -> dict:
     enriched = {}
     for ticker, comp in companies.items():
         c_copy = dict(comp)
-        c_copy["forensic_metrics"] = compute_relational_forensic_metrics(comp)
+        fm = compute_relational_forensic_metrics(comp)
+        c_copy["forensic_metrics"] = fm
         c_copy["family_tree"] = build_company_family_tree(ticker, comp)
+        c_copy["profit_bridge"] = build_profit_bridge(ticker, c_copy)
+        c_copy["debt_profile"] = get_debt_lender_profile(ticker, c_copy)
+        tech = get_technical_snapshot(ticker, fundamental_alpha=float(fm.get("alpha_score", 0)))
+        c_copy["technical"] = tech
+        # Keep spot price fresh using latest TradingView NSEKE close from nse_data.db when available
+        if tech.get("tv_close"):
+            c_copy["price_kes"] = tech["tv_close"]
+            c_copy["current_price"] = tech["tv_close"]
+            if tech.get("tv_chg_1d_pct") is not None:
+                c_copy["live_change_pct"] = tech["tv_chg_1d_pct"]
         c_copy["pdf_reports"] = comp_pdfs.get(ticker, [
             {
                 "ticker": ticker,
@@ -195,6 +217,43 @@ def api_interrogate_text():
     payload = request.get_json(force=True) or {}
     raw_text = str(payload.get("text", ""))
     return jsonify(interrogate_custom_annual_report_text(raw_text))
+
+
+@app.route("/api/company_news/<ticker>")
+def api_company_news(ticker: str):
+    companies = build_enriched_company_payload()
+    t = ticker.upper()
+    comp = companies.get(t)
+    if not comp:
+        return jsonify({"ticker": t, "news": []}), 404
+    items = fetch_company_news(t, comp["name"], limit=8)
+    return jsonify({"ticker": t, "name": comp["name"], "news": items})
+
+
+@app.route("/api/analyst/ask", methods=["POST"])
+def api_analyst_ask():
+    payload = request.get_json(force=True) or {}
+    t = str(payload.get("ticker", "SASN")).strip().upper()
+    question = str(payload.get("question", "")).strip()
+    companies = build_enriched_company_payload()
+    comp = companies.get(t)
+    if not comp:
+        return jsonify({"error": f"Ticker {t} not found"}), 404
+    news = fetch_company_news(t, comp["name"], limit=6)
+    answer = answer_analyst_question(t, question, comp, comp.get("technical", {}), news)
+    return jsonify(answer)
+
+
+@app.route("/api/analyst/parse_debt_note", methods=["POST"])
+def api_parse_debt_note():
+    payload = request.get_json(force=True) or {}
+    raw_text = str(payload.get("text", ""))
+    return jsonify(parse_borrowings_note(raw_text))
+
+
+@app.route("/api/launch_chart/<ticker>", methods=["POST"])
+def api_launch_chart(ticker: str):
+    return jsonify(launch_chart_terminal(ticker))
 
 
 @app.route("/download/audited/<filename>")

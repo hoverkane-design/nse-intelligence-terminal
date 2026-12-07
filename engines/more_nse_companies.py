@@ -772,4 +772,407 @@ MORE_NSE_COMPANIES: Dict[str, Dict[str, Any]] = {
             ],
         },
     },
+
+    "SASN": {
+        "ticker": "SASN",
+        "name": "Sasini Plc",
+        "sector": "Agriculture",
+        "price_kes": 16.50,
+        "fair_value_kes": 22.00,
+        "holding_window": "3-6 Months (Agri Export Cycle & KMD Rainfall Turnaround)",
+        "customer_dna": (
+            "Sameer Group (Naushad Merali family) anchored Kenyan agribusiness exporting orthodox/CTC tea, "
+            "specialty coffee, macadamia nuts, and Hass avocados to Europe, Middle East, and Asia. "
+            "Earnings swing sharply on Mombasa Tea Auction prices, KES/USD FX rate, Red Sea freight costs, "
+            "and estate borrowing/interest expenses."
+        ),
+        "revenue_composition": {
+            "nii_pct": 64.0,
+            "nfi_pct": 36.0,
+            "high_margin_segment": "Export Hass Avocados & Macadamia Kernel Processing (36% — High USD Margin)",
+            "high_volume_segment": "Kericho/Nyeri Tea Estates & Kiambu Coffee Mills (64% — Volume & Auction Driven)",
+        },
+        "supply_chain": {
+            "upstream_inputs": ["KMD Highland Rainfall (Kericho/Kiambu)", "Fertilizer & Estate Labor Wages", "Bank Working-Capital Debt"],
+            "downstream_buyers": ["Mombasa Tea Auction (Pakistan/Egypt/UK)", "EU/Middle East Avocado & Macadamia Importers"],
+            "macro_sensitivities": ["KES/USD Exchange Rate", "Red Sea Maritime Freight Rates", "CBK Interest Rates on Working Capital", "Biological Asset Fair-Value Revaluations"],
+        },
+        "audited_7yr": {
+            "years": YEARS,
+            "revenue_kes_b": [3.8, 4.1, 5.2, 7.3, 6.9, 6.2, 6.6],
+            "net_profit_kes_b": [-0.34, 0.01, 0.57, 1.17, 0.54, -0.56, 0.24],
+            "operating_cash_flow_kes_b": [0.18, 0.45, 0.88, 1.42, 0.76, 0.12, 0.68],
+            "eps_kes": [-1.48, 0.05, 2.51, 5.12, 2.38, -2.45, 1.05],
+            "dps_kes": [0.00, 0.50, 1.00, 1.50, 1.00, 0.00, 0.50],
+            "special_dps_kes": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            "directors_fees_kes_m": [28.0, 29.5, 31.0, 34.5, 36.0, 38.2, 39.0],
+            "npl_ratio_pct": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        },
+        "catalyst_calendar": {
+            "next_event": "FY Results & Macadamia/Avocado Export Margin Recovery + Dividend Resumption",
+            "expected_window": "3-6 Months (Post-Harvest Season)",
+            "book_closure_est": "February / March Window",
+            "ex_div_drop_avg_pct": -5.5,
+            "ex_div_recovery_days": 21,
+            "dividend_raise_prob_pct": 62,
+        },
+        "forensic_annual_report": {
+            "ceo_chairman_statement": {
+                "stated_narrative": "Management blames global macadamia glut, Red Sea shipping surcharges, stronger KES reducing USD export proceeds, and elevated finance costs on working-capital borrowings.",
+                "promise_vs_delivery": "Avocado & macadamia diversification reduced pure tea reliance, but capex borrowing + biological asset valuation swings pushed FY2024 into a sharp net loss (-KES 560M).",
+                "truth_score": 76,
+                "skeptical_verdict": "DEEP ASSET VALUE + CYCLICAL SQUEEZE: Trades at ~0.28x Book Value (massive Kiambu/Kericho freehold land bank), but near-term profit is hypersensitive to Finance Costs (Note 10), Tea Auction prices, and FX translation.",
+            },
+            "directors_section": {
+                "key_principals": ["Legend Investments / Sameer Group (65.4%)", "Dr. James McFie (Chair)", "Martin Ochien'g (Group MD)"],
+                "insider_signal": "Sameer Group holds 65.4% tightly — low free float means price gaps fast once earnings swing back from loss to profit.",
+            },
+            "auditor_kams": {
+                "auditor": "Deloitte & Touche Kenya",
+                "opinion": "Unqualified (Clean)",
+                "key_audit_matters": [
+                    "KAM 1 (Note 16 - Biological Assets Valuation under IAS 41): Management assumptions on future tea/macadamia/avocado yields and discount rates heavily swing reported profit.",
+                    "KAM 2 (Note 25 - Borrowings & Working Capital Covenants): Higher floating interest costs compressed interest coverage during the 2024 profit dip.",
+                ],
+            },
+            "notes_cross_relations": [
+                {
+                    "relation": "FY2024 Profit Drop (-KES 1.10B YoY swing) vs. Note 10 Finance Costs (+62%) & Note 16 IAS 41 Fair-Value Loss",
+                    "finding": "Headline loss was driven by a triple hit: stronger KES cutting export revenue, higher bank interest expenses on working capital/capex debt, and non-cash biological asset write-downs.",
+                    "edge_type": "CYCLICAL_TURNAROUND_WATCH",
+                },
+                {
+                    "relation": "Note 14 Freehold Land & Bearer Plants (KES 13.5B+) vs. Market Cap (~KES 3.8B)",
+                    "finding": "Trades at a >70% discount to Net Asset Value — huge margin of safety if operating cash flow covers interest costs.",
+                    "edge_type": "DEEP_NAV_DISCOUNT",
+                },
+            ],
+        },
+    },
+
+    "CTUM": {
+        "ticker": "CTUM",
+        "name": "Centum Investment Company Plc",
+        "sector": "Investment",
+        "price_kes": 12.50,
+        "fair_value_kes": 18.00,
+        "holding_window": "3-6 Months (NAV Discount Closure & Asset Monetization)",
+        "customer_dna": (
+            "East Africa's largest listed private equity & real estate investment holding company "
+            "(Two Rivers Development, Vipingo Ridge, Sidian Bank exit proceeds, marketable securities)."
+        ),
+        "revenue_composition": {
+            "nii_pct": 52.0,
+            "nfi_pct": 48.0,
+            "high_margin_segment": "Real Estate Land & Residential Monetization (Vipingo / Two Rivers)",
+            "high_volume_segment": "Marketable Securities, Private Equity Dividends & Interest Income",
+        },
+        "supply_chain": {
+            "upstream_inputs": ["Asset Sale Cash Proceeds", "Long-Term Project Debt & Equity Bonds"],
+            "downstream_buyers": ["Residential Homebuyers (Vipingo/Two Rivers)", "Institutional PE Buyers"],
+            "macro_sensitivities": ["Kenyan Interest Rates & Debt Servicing", "Real Estate Absorption Speed"],
+        },
+        "audited_7yr": {
+            "years": YEARS,
+            "revenue_kes_b": [12.1, 14.4, 9.8, 11.2, 10.6, 12.9, 13.8],
+            "net_profit_kes_b": [4.10, 4.60, -1.37, -1.35, -7.28, 2.61, 3.10],
+            "operating_cash_flow_kes_b": [2.8, 3.1, 1.4, 1.9, 1.1, 3.4, 4.2],
+            "eps_kes": [6.15, 6.91, -2.06, -2.03, -10.94, 3.92, 4.66],
+            "dps_kes": [1.20, 1.20, 0.33, 0.59, 0.60, 0.60, 0.80],
+            "special_dps_kes": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            "directors_fees_kes_m": [62.0, 58.0, 54.0, 52.0, 49.0, 51.0, 54.0],
+            "npl_ratio_pct": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        },
+        "catalyst_calendar": {
+            "next_event": "Share Buyback Execution & Two Rivers SEZ Land Monetization",
+            "expected_window": "3-6 Months",
+            "book_closure_est": "October Window",
+            "ex_div_drop_avg_pct": -4.2,
+            "ex_div_recovery_days": 18,
+            "dividend_raise_prob_pct": 70,
+        },
+        "forensic_annual_report": {
+            "ceo_chairman_statement": {
+                "stated_narrative": "Dr. James Mworia highlights zero holding-company debt after retiring the KES 4B corporate bond and returning to profitability via Two Rivers & Vipingo completions.",
+                "promise_vs_delivery": "Paid down holding-company debt as promised; subsidiary project debt at Two Rivers remains the key item to monitor.",
+                "truth_score": 81,
+                "skeptical_verdict": "NAV DISCOUNT PLAY (~0.22x P/B): Holding-company balance sheet is de-risked, but watch consolidated subsidiary finance costs.",
+            },
+            "directors_section": {
+                "key_principals": ["Chris Kirubi Estate (31.0%)", "ICDC / KDC (23.0%)", "Dr. James Mworia (CEO)"],
+                "insider_signal": "Active share buyback below KES 10-12 signals management views NAV (KES 55+) as deeply undervalued.",
+            },
+            "auditor_kams": {
+                "auditor": "PwC Kenya",
+                "opinion": "Unqualified (Clean)",
+                "key_audit_matters": [
+                    "KAM 1 (Note 19 - Valuation of Investment Properties at Two Rivers & Vipingo).",
+                    "KAM 2 (Note 28 - Subsidiary Borrowings & Zero-Coupon Bond Refinancing).",
+                ],
+            },
+            "notes_cross_relations": [
+                {
+                    "relation": "FY2023 Loss (-KES 7.28B) vs. FY2024 Profit (+KES 2.61B) & Subsidiary Finance Cost Drop",
+                    "finding": "Debt restructuring at Two Rivers and Sidian Bank exit cut consolidated interest drag dramatically.",
+                    "edge_type": "DELEVERAGING_TURNAROUND",
+                },
+            ],
+        },
+    },
+
+    "WTK": {
+        "ticker": "WTK",
+        "name": "Williamson Tea Kenya Plc",
+        "sector": "Agriculture",
+        "price_kes": 220.00,
+        "fair_value_kes": 280.00,
+        "holding_window": "2-4 Months (High Dividend Yield Harvest Play)",
+        "customer_dna": "Magor family / Ngong Tea Holdings controlled premium Kenyan tea producer with Changoi, Tinderet, Kaimosi, and Kapchorua sister estates.",
+        "revenue_composition": {
+            "nii_pct": 88.0,
+            "nfi_pct": 12.0,
+            "high_margin_segment": "Premium CTC & Orthodox Export Tea (88%)",
+            "high_volume_segment": "Property Rental & Generator/Solar Power Subsidiaries (12%)",
+        },
+        "supply_chain": {
+            "upstream_inputs": ["KMD Rift Valley Rainfall", "Tea Plucking Labor & Solar Microgrids"],
+            "downstream_buyers": ["UK/EU Premium Tea Blenders", "Mombasa Tea Auction"],
+            "macro_sensitivities": ["Tea Auction USD Prices", "KES/USD FX Rate", "Biological Asset Revaluation"],
+        },
+        "audited_7yr": {
+            "years": YEARS,
+            "revenue_kes_b": [3.3, 2.9, 3.1, 4.1, 4.4, 4.0, 4.3],
+            "net_profit_kes_b": [-0.15, 0.14, -0.14, 0.54, 0.72, 0.49, 0.58],
+            "operating_cash_flow_kes_b": [0.22, 0.41, 0.25, 0.78, 0.95, 0.68, 0.82],
+            "eps_kes": [-8.50, 7.90, -8.10, 30.80, 41.10, 28.00, 33.10],
+            "dps_kes": [20.0, 10.0, 10.0, 20.0, 30.0, 25.0, 25.0],
+            "special_dps_kes": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            "directors_fees_kes_m": [22.0, 21.0, 22.5, 25.0, 27.0, 28.5, 29.0],
+            "npl_ratio_pct": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        },
+        "catalyst_calendar": {
+            "next_event": "Annual High-Yield Dividend Declaration (KES 20-30/sh)",
+            "expected_window": "June / July Window",
+            "book_closure_est": "August",
+            "ex_div_drop_avg_pct": -9.5,
+            "ex_div_recovery_days": 30,
+            "dividend_raise_prob_pct": 72,
+        },
+        "forensic_annual_report": {
+            "ceo_chairman_statement": {
+                "stated_narrative": "Highlights debt-light balance sheet, solar power cost savings, and disciplined cash returns to shareholders despite tea auction oversupply.",
+                "promise_vs_delivery": "Consistently pays double-digit dividend yields backed by strong net cash reserves.",
+                "truth_score": 86,
+                "skeptical_verdict": "NET-CASH DIVIDEND MACHINE: Minimal bank debt keeps interest risk near zero compared to leveraged agri peers.",
+            },
+            "directors_section": {
+                "key_principals": ["Ngong Tea Holdings (51.5%)", "Philip Magor", "Alan Carmichael"],
+                "insider_signal": "Foreign controlling parent favors generous annual cash dividends.",
+            },
+            "auditor_kams": {
+                "auditor": "Deloitte Kenya",
+                "opinion": "Unqualified (Clean)",
+                "key_audit_matters": ["KAM 1 (IAS 41 Biological Assets Valuation)."],
+            },
+            "notes_cross_relations": [
+                {
+                    "relation": "Note 21 Cash & Short-Term Deposits (KES 1.8B+) vs. Minimal Debt",
+                    "finding": "Net-cash balance sheet insulates dividends even in weak tea-price years.",
+                    "edge_type": "BULLISH_CASH_ENGINE",
+                },
+            ],
+        },
+    },
+
+    "LBTY": {
+        "ticker": "LBTY",
+        "name": "Liberty Kenya Holdings Ltd",
+        "sector": "Insurance",
+        "price_kes": 9.80,
+        "fair_value_kes": 13.50,
+        "holding_window": "3-6 Weeks (Undervalued Life & General Insurance Re-rating)",
+        "customer_dna": "Standard Bank / Liberty Group SA controlled insurer operating Heritage Insurance (General) and Liberty Life Assurance.",
+        "revenue_composition": {
+            "nii_pct": 58.0,
+            "nfi_pct": 42.0,
+            "high_margin_segment": "Liberty Life Corporate Pensions & Sovereign Bond Float (58%)",
+            "high_volume_segment": "Heritage General & Medical Insurance Underwriting (42%)",
+        },
+        "supply_chain": {
+            "upstream_inputs": ["Standard Bank / Stanbic Bancassurance Channel", "Kenya Treasury Bond Yields"],
+            "downstream_buyers": ["Corporate Group Life & Pension Schemes", "Affluent Motor/Medical Clients"],
+            "macro_sensitivities": ["Medical Claims Inflation (11%+)", "Kenya Bond Yield Mark-to-Market"],
+        },
+        "audited_7yr": {
+            "years": YEARS,
+            "revenue_kes_b": [10.4, 10.9, 11.3, 12.1, 13.0, 14.2, 15.1],
+            "net_profit_kes_b": [0.71, 0.67, 0.08, 0.34, 0.66, 1.05, 1.28],
+            "operating_cash_flow_kes_b": [1.2, 1.1, 0.6, 0.9, 1.4, 1.9, 2.2],
+            "eps_kes": [1.32, 1.25, 0.15, 0.63, 1.23, 1.96, 2.39],
+            "dps_kes": [0.50, 0.00, 0.00, 0.00, 0.37, 0.70, 0.90],
+            "special_dps_kes": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            "directors_fees_kes_m": [42.0, 40.0, 39.0, 41.0, 44.0, 46.0, 48.0],
+            "npl_ratio_pct": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        },
+        "catalyst_calendar": {
+            "next_event": "IFRS 17 Profit Expansion & Dividend Step-Up",
+            "expected_window": "April / May Window",
+            "book_closure_est": "May",
+            "ex_div_drop_avg_pct": -5.0,
+            "ex_div_recovery_days": 15,
+            "dividend_raise_prob_pct": 80,
+        },
+        "forensic_annual_report": {
+            "ceo_chairman_statement": {
+                "stated_narrative": "Emphasizes disciplined underwriting at Heritage and higher investment income from Kenya Treasury yields.",
+                "promise_vs_delivery": "Resumed dividends cleanly after IFRS 17 transition and growing EPS steadily.",
+                "truth_score": 84,
+                "skeptical_verdict": "CLEAN INSURER RE-RATING: Zero corporate debt drag + Stanbic bancassurance distribution edge.",
+            },
+            "directors_section": {
+                "key_principals": ["Liberty Holdings SA / Standard Bank (73.5%)", "Kieran Godden (CEO)"],
+                "insider_signal": "Strong SA institutional parent governance.",
+            },
+            "auditor_kams": {
+                "auditor": "KPMG Kenya",
+                "opinion": "Unqualified (Clean)",
+                "key_audit_matters": ["KAM 1 (IFRS 17 Actuarial Insurance Contract Liabilities)."],
+            },
+            "notes_cross_relations": [
+                {
+                    "relation": "Investment Float Income (+28%) vs. Zero Long-Term Bank Debt",
+                    "finding": "High CBR benefits Liberty's bond portfolio without an offsetting interest-expense hit.",
+                    "edge_type": "BULLISH_FLOAT_TAILWIND",
+                },
+            ],
+        },
+    },
+
+    "BKG": {
+        "ticker": "BKG",
+        "name": "BK Group Plc",
+        "sector": "Banking",
+        "price_kes": 58.00,
+        "fair_value_kes": 74.00,
+        "holding_window": "1-3 Months (Rwanda High-ROE Cross-Listing Play)",
+        "customer_dna": "Rwanda's #1 dominant commercial bank (Bank of Kigali) cross-listed on NSE Kenya with >35% market share in Rwanda and high ROE (~22%).",
+        "revenue_composition": {
+            "nii_pct": 71.0,
+            "nfi_pct": 29.0,
+            "high_margin_segment": "Rwanda Corporate, SME & Sovereign Lending (71% NII)",
+            "high_volume_segment": "Digital Payments, Insurance & BK Capital (29% NFI)",
+        },
+        "supply_chain": {
+            "upstream_inputs": ["Rwanda Low-Cost Deposits", "DFI Long-Term Credit Lines (IFC/AfDB/EIB)"],
+            "downstream_buyers": ["Rwandan Corporates, Infrastructure & Retail Borrowers"],
+            "macro_sensitivities": ["RWF/KES Exchange Rate", "Rwanda GDP Growth (>7%)"],
+        },
+        "audited_7yr": {
+            "years": YEARS,
+            "revenue_kes_b": [13.2, 14.5, 16.8, 19.4, 22.8, 25.4, 28.1],
+            "net_profit_kes_b": [3.9, 4.1, 5.4, 6.5, 7.9, 9.1, 10.4],
+            "operating_cash_flow_kes_b": [5.8, 6.2, 7.9, 9.4, 11.2, 12.8, 14.5],
+            "eps_kes": [4.30, 4.55, 5.95, 7.15, 8.70, 10.05, 11.50],
+            "dps_kes": [1.50, 1.60, 2.80, 3.20, 3.60, 4.10, 4.60],
+            "special_dps_kes": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            "directors_fees_kes_m": [48.0, 49.0, 52.0, 56.0, 61.0, 65.0, 68.0],
+            "npl_ratio_pct": [5.7, 6.7, 5.3, 2.6, 3.8, 3.6, 3.4],
+        },
+        "catalyst_calendar": {
+            "next_event": "Annual 50% Payout Dividend Declaration",
+            "expected_window": "March / April Window",
+            "book_closure_est": "May",
+            "ex_div_drop_avg_pct": -5.5,
+            "ex_div_recovery_days": 14,
+            "dividend_raise_prob_pct": 86,
+        },
+        "forensic_annual_report": {
+            "ceo_chairman_statement": {
+                "stated_narrative": "Beata Habyarimana emphasizes industry-low 3.4% NPL ratio and rapid digital fee expansion across Rwanda.",
+                "promise_vs_delivery": "Consistently compounds ROE >20% with disciplined credit quality.",
+                "truth_score": 90,
+                "skeptical_verdict": "HIGH-QUALITY REGIONAL COMPOUNDER: Far cleaner NPL ratio (3.4%) than Kenyan peers (~12-16%).",
+            },
+            "directors_section": {
+                "key_principals": ["Rwanda Social Security Board (34.3%)", "Government of Rwanda (29.5%)", "Beata Habyarimana (CEO)"],
+                "insider_signal": "Rwanda sovereign + pension anchor mandates 50% dividend payout.",
+            },
+            "auditor_kams": {
+                "auditor": "PwC Rwanda",
+                "opinion": "Unqualified (Clean)",
+                "key_audit_matters": ["KAM 1 (IFRS 9 Corporate Loan ECL Staging)."],
+            },
+            "notes_cross_relations": [
+                {
+                    "relation": "NPL Ratio (3.4%) vs. Kenyan Banking Peer Average (14.5%)",
+                    "finding": "Superior asset quality minimizes earnings shock from sudden impairment spikes.",
+                    "edge_type": "BULLISH_QUALITY_COMPOUNDER",
+                },
+            ],
+        },
+    },
+
+    "NMG": {
+        "ticker": "NMG",
+        "name": "Nation Media Group Plc",
+        "sector": "Commercial & Services",
+        "price_kes": 15.00,
+        "fair_value_kes": 19.50,
+        "holding_window": "2-4 Months (Digital Pivot & Cost Restructuring)",
+        "customer_dna": "AKFED-backed East Africa media flagship (Daily Nation, Business Daily, NTV, Nation.Africa digital paywall).",
+        "revenue_composition": {
+            "nii_pct": 62.0,
+            "nfi_pct": 38.0,
+            "high_margin_segment": "Digital Paywall, Events & Business Daily Corporate Ads (38%)",
+            "high_volume_segment": "Legacy Print Circulation & Broadcast TV Advertising (62%)",
+        },
+        "supply_chain": {
+            "upstream_inputs": ["Imported Newsprint Paper (USD)", "Journalist & Broadcast Payroll"],
+            "downstream_buyers": ["Kenyan Government & Corporate Advertisers", "Digital Subscribers"],
+            "macro_sensitivities": ["GoK Advertising Spend & Arrears", "Print-to-Digital Secular Decline"],
+        },
+        "audited_7yr": {
+            "years": YEARS,
+            "revenue_kes_b": [9.0, 6.8, 7.6, 7.3, 7.1, 6.4, 6.6],
+            "net_profit_kes_b": [0.85, 0.05, 0.49, 0.32, -0.21, -0.38, 0.12],
+            "operating_cash_flow_kes_b": [1.3, 0.6, 0.9, 0.7, 0.3, 0.2, 0.55],
+            "eps_kes": [4.50, 0.25, 2.58, 1.68, -1.10, -2.00, 0.63],
+            "dps_kes": [1.50, 0.00, 1.50, 1.50, 0.00, 0.00, 0.50],
+            "special_dps_kes": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            "directors_fees_kes_m": [48.0, 44.0, 46.0, 47.0, 46.0, 44.0, 42.0],
+            "npl_ratio_pct": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        },
+        "catalyst_calendar": {
+            "next_event": "Cost-Cutting Breakeven & Treasury Receivable Collections",
+            "expected_window": "Next Earnings Release",
+            "book_closure_est": "May",
+            "ex_div_drop_avg_pct": -5.0,
+            "ex_div_recovery_days": 25,
+            "dividend_raise_prob_pct": 40,
+        },
+        "forensic_annual_report": {
+            "ceo_chairman_statement": {
+                "stated_narrative": "Focuses on digital subscription transformation and headcount rationalization to offset declining print ad revenue.",
+                "promise_vs_delivery": "Print revenue eroded faster than digital paywall scaled, driving FY2023-2024 operating losses.",
+                "truth_score": 74,
+                "skeptical_verdict": "SECULAR HEADWIND + CASH BUFFER: Minimal bank debt protects solvency, but watch receivable write-offs from government advertising arrears.",
+            },
+            "directors_section": {
+                "key_principals": ["AKFED (54.1%)", "Dr. Wilfred Kiboro (Chair)"],
+                "insider_signal": "Previously executed aggressive share buybacks; AKFED provides long-term stability.",
+            },
+            "auditor_kams": {
+                "auditor": "PwC Kenya",
+                "opinion": "Unqualified (Clean)",
+                "key_audit_matters": ["KAM 1 (Impairment of Press Equipment & Government Trade Receivables)."],
+            },
+            "notes_cross_relations": [
+                {
+                    "relation": "Revenue Decline (-18% over 3 yrs) vs. Note 17 Trade Receivable Provisions",
+                    "finding": "Profit dropped due to structural print-ad contraction plus delayed GoK ad payments triggering ECL write-offs.",
+                    "edge_type": "STRUCTURAL_VALUE_TRAP_WATCH",
+                },
+            ],
+        },
+    },
 }

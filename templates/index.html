@@ -309,11 +309,21 @@
         <span>Live NSE Scanner ({{ ranked_list|length }} Equities)</span>
         <a class="dl-link" href="/download/audited/master_nse_7yr_audited_2019_2025.csv">Master 7Yr CSV</a>
       </div>
+      <input id="sidebar-search" type="text" placeholder="Filter ticker or company (e.g. SASN, SCOM, COOP)..."
+             oninput="filterSidebar(this.value)"
+             style="width:100%; padding:6px 8px; margin-bottom:8px; background:#080b11; color:#e2e8f0; border:1px solid var(--border); border-radius:4px; font-family:inherit; font-size:12px;" />
       {% for c in ranked_list %}
-      <div class="stock-row {% if loop.first %}active{% endif %}" id="row-{{ c.ticker }}" onclick="selectCompany('{{ c.ticker }}', this)">
+      <div class="stock-row {% if loop.first %}active{% endif %}" id="row-{{ c.ticker }}" data-search="{{ c.ticker }} {{ c.name }} {{ c.sector }}" onclick="selectCompany('{{ c.ticker }}', this)">
         <div class="stock-top">
-          <span><span class="ticker-badge">{{ c.ticker }}</span> — {{ c.name[:21] }}</span>
-          <span class="alpha-pill">EDGE {{ c.forensic_metrics.alpha_score }}/99</span>
+          <span><span class="ticker-badge">{{ c.ticker }}</span> — {{ c.name[:19] }}</span>
+          <span style="display:flex; gap:4px; align-items:center;">
+            {% if c.technical and c.technical.signal and c.technical.signal != '--' %}
+              <span style="font-size:10px; font-weight:700; padding:1px 5px; border-radius:3px; background:{% if 'BUY' in c.technical.signal %}rgba(16,185,129,0.22);color:var(--green);border:1px solid var(--green){% else %}rgba(239,68,68,0.22);color:var(--red);border:1px solid var(--red){% endif %};">
+                {{ c.technical.signal }}
+              </span>
+            {% endif %}
+            <span class="alpha-pill">EDGE {{ c.forensic_metrics.alpha_score }}</span>
+          </span>
         </div>
         <div class="stock-meta">
           <span>
@@ -335,15 +345,86 @@
     <!-- MAIN WORKSPACE -->
     <div class="main-view">
       <div class="tabs">
-        <button class="tab-btn active" onclick="openTab('tab-dna', this)">1. Live NSE Price, DNA, SPLC & 7-Yr Audited PDF</button>
-        <button class="tab-btn" onclick="openTab('tab-network', this)">2. Company-Specific Director & Shareholder "Family Tree"</button>
-        <button class="tab-btn" onclick="openTab('tab-forensics', this)">3. 4-Section Annual Report Forensic Analyzer + PDF Vault</button>
-        <button class="tab-btn" onclick="openTab('tab-taylor', this)">4. KMD Future Rains Auto-Upload + EPRA & 11% Health Simulator</button>
-        <button class="tab-btn" onclick="openTab('tab-news', this)">5. KenyanWallStreet / BusinessDaily / Faida IB + Report Paste</button>
+        <button class="tab-btn active" onclick="openTab('tab-analyst', this)">0. Analyst Workbench (Ask "Why?", Debt Lenders & Live News)</button>
+        <button class="tab-btn" onclick="openTab('tab-dna', this)">1. Price, DNA, SPLC & 7-Yr Audited</button>
+        <button class="tab-btn" onclick="openTab('tab-network', this)">2. Director & Shareholder Family Tree</button>
+        <button class="tab-btn" onclick="openTab('tab-forensics', this)">3. Annual Report Forensics + PDFs</button>
+        <button class="tab-btn" onclick="openTab('tab-taylor', this)">4. KMD Rains + EPRA Simulator</button>
+        <button class="tab-btn" onclick="openTab('tab-news', this)">5. Market Wire + Report Paste</button>
+      </div>
+
+      <!-- TAB 0: BUY-SIDE FINANCIAL ANALYST WORKBENCH -->
+      <div id="tab-analyst" class="tab-pane active">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <div>
+            <h2 id="aw-header" style="color:var(--amber); font-size:17px;"></h2>
+            <div id="aw-confluence-strip" style="margin-top:4px; font-size:11px;"></div>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <button class="btn btn-cyan" onclick="launchDesktopChart()">📈 Open Live Technical Chart</button>
+            <button class="btn" onclick="loadCompanyNews(CURRENT_TICKER, true)">⟳ Refresh Company News</button>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE "ASK THE FINANCIAL ANALYST" BOX -->
+        <div class="card" style="border-color:var(--amber);">
+          <h3 style="margin-bottom:6px;">Ask the Financial Analyst — Instant Company Interrogation (<span id="aw-ask-ticker"></span>)</h3>
+          <div style="display:flex; gap:8px; margin-bottom:8px;">
+            <input id="aw-question-input" type="text" placeholder="Ask anything: e.g. Why did profit drop? Who are the lenders and how much debt? Is the dividend safe?"
+                   onkeydown="if(event.key==='Enter') askAnalyst()"
+                   style="flex:1; padding:8px 10px; background:#080b11; color:#fff; border:1px solid var(--border); border-radius:4px; font-family:inherit;" />
+            <button class="btn" onclick="askAnalyst()">Ask Analyst</button>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px;">
+            <button class="tab-btn" style="padding:4px 9px; font-size:11px;" onclick="quickAsk('Why did profit drop or move?')">Why did profit drop?</button>
+            <button class="tab-btn" style="padding:4px 9px; font-size:11px;" onclick="quickAsk('Who are the lenders and how much debt do they owe?')">Who are the lenders &amp; debt?</button>
+            <button class="tab-btn" style="padding:4px 9px; font-size:11px;" onclick="quickAsk('Is the dividend safe?')">Is the dividend safe?</button>
+            <button class="tab-btn" style="padding:4px 9px; font-size:11px;" onclick="quickAsk('What is the latest news and catalyst?')">Latest news &amp; catalysts</button>
+            <button class="tab-btn" style="padding:4px 9px; font-size:11px;" onclick="quickAsk('Should I buy or sell now combining fundamentals and technicals?')">Buy / Sell Confluence</button>
+          </div>
+          <div id="aw-qa-output" style="background:#080b11; border:1px solid var(--border); border-left:3px solid var(--cyan); border-radius:4px; padding:10px 12px;"></div>
+        </div>
+
+        <div class="grid-2">
+          <!-- LEFT: CAUSAL PROFIT ATTRIBUTION BRIDGE -->
+          <div class="card">
+            <h3 style="color:var(--cyan);">Causal Profit Attribution Bridge ("Why Did Profit Move?")</h3>
+            <p id="aw-profit-headline" style="font-weight:700; color:#fff; margin-bottom:6px;"></p>
+            <p id="aw-profit-drop-note" style="color:var(--amber); font-size:11px; margin-bottom:8px;"></p>
+            <table id="aw-waterfall-table" style="width:100%; border-collapse:collapse; margin-bottom:10px;"></table>
+            <div style="font-size:11px; color:var(--muted); margin-bottom:4px;"><strong>KEY CAUSAL DRIVERS &amp; NOTE CITATIONS:</strong></div>
+            <ul id="aw-profit-drivers" style="margin-left:16px; font-size:12px;"></ul>
+          </div>
+
+          <!-- RIGHT: DEBT & LENDER X-RAY -->
+          <div class="card">
+            <h3 style="color:var(--red);">Debt &amp; Lender X-Ray (Who Lent How Much &amp; At What Rate)</h3>
+            <div id="aw-debt-kpis" style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px;"></div>
+            <div id="aw-debt-verdict" style="background:#080b11; border-left:3px solid var(--amber); padding:7px 9px; font-size:11.5px; margin-bottom:8px;"></div>
+            <div style="max-height:210px; overflow-y:auto;">
+              <table id="aw-lenders-table" style="width:100%; border-collapse:collapse; font-size:11.5px;"></table>
+            </div>
+            <details style="margin-top:8px;">
+              <summary style="cursor:pointer; color:var(--cyan); font-size:11px;">+ Paste Borrowings Note from Official Annual Report PDF to Auto-Extract Lenders</summary>
+              <textarea id="aw-debt-paste" rows="3" placeholder="Paste Note 25 / Borrowings text from an NSE Annual Report PDF..." style="width:100%; margin-top:6px; background:#080b11; color:#e2e8f0; border:1px solid var(--border); padding:6px; font-family:inherit; font-size:11px;"></textarea>
+              <button class="btn btn-cyan" style="margin-top:5px;" onclick="parseDebtNote()">Extract Lenders &amp; Rates</button>
+              <div id="aw-debt-parse-out" style="margin-top:6px; font-size:11px;"></div>
+            </details>
+          </div>
+        </div>
+
+        <!-- BOTTOM: LIVE COMPANY-SPECIFIC NEWS FEED -->
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <h3>Live Company-Specific News Wire (<span id="aw-news-ticker"></span>)</h3>
+            <span style="font-size:11px; color:var(--muted);">Filtered live from Kenya business &amp; NSE feeds</span>
+          </div>
+          <div id="aw-company-news" style="display:grid; grid-template-columns:1fr 1fr; gap:8px;"></div>
+        </div>
       </div>
 
       <!-- TAB 1: LIVE NSE PRICE, COMPANY DNA, SPLC & 7-YR AUDITED NUMBERS -->
-      <div id="tab-dna" class="tab-pane active">
+      <div id="tab-dna" class="tab-pane">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
           <h2 id="comp-header" style="color:var(--amber); font-size:17px;"></h2>
           <div id="comp-pdf-buttons"></div>
@@ -790,8 +871,177 @@
         </div>
       `).join('');
 
-      // Always update the Company-Specific Family Tree for the selected ticker!
+      // Always update the Company-Specific Family Tree AND Buy-Side Analyst Workbench!
       renderCompanyFamilyTree(ticker);
+      renderAnalystWorkbench(ticker);
+    }
+
+    function filterSidebar(q) {
+      const term = (q || '').trim().toLowerCase();
+      document.querySelectorAll('.stock-row').forEach(el => {
+        const hay = (el.getAttribute('data-search') || '').toLowerCase();
+        el.style.display = (!term || hay.includes(term)) ? '' : 'none';
+      });
+    }
+
+    function renderAnalystWorkbench(ticker) {
+      const c = COMPANIES[ticker];
+      if (!c) return;
+      document.getElementById('aw-header').innerText = `${c.ticker} — ${c.name} (${c.sector}) | Spot: KES ${c.price_kes.toFixed(2)}`;
+      document.getElementById('aw-ask-ticker').innerText = c.ticker;
+      document.getElementById('aw-news-ticker').innerText = `${c.ticker} — ${c.name}`;
+
+      // Technical Confluence + 5-TF Structure Strip
+      const t = c.technical || {};
+      const tfMap = t.tf_states || {};
+      const tfBadges = ['1W', '1D', '4H', '2H', '1H'].map(code => {
+        const st = tfMap[code];
+        if (!st) return `<span class="tag">${code}: --</span>`;
+        const col = st.structure === 'BULLISH' ? 'green' : (st.structure === 'BEARISH' ? 'red' : '');
+        return `<span class="tag ${col}">${code}: ${st.structure}${st.pullback ? ' (PB)' : ''}</span>`;
+      }).join(' ');
+      const sigColor = (t.signal || '').includes('BUY') ? 'green' : ((t.signal || '').includes('SELL') ? 'red' : 'amber');
+      document.getElementById('aw-confluence-strip').innerHTML =
+        `<span class="tag ${sigColor}">CONFLUENCE: ${t.confluence || 'N/A'}</span> ` +
+        `<span class="tag cyan">5-TF Tech Score: ${(t.score || 0) >= 0 ? '+' : ''}${t.score || 0}/8.0 (${t.signal || '--'})</span> ` +
+        (t.rsi_14 ? `<span class="tag purple">RSI(14): ${t.rsi_14}</span> ` : '') +
+        tfBadges;
+
+      // Profit Attribution Bridge
+      const pb = c.profit_bridge || {};
+      document.getElementById('aw-profit-headline').innerText = pb.headline || 'N/A';
+      document.getElementById('aw-profit-drop-note').innerText = pb.drop_year_note || '';
+      const wfRows = (pb.waterfall || []).map(w => `
+        <tr style="border-bottom:1px solid var(--border);">
+          <td style="padding:5px 4px;">${w.step}</td>
+          <td style="padding:5px 4px; text-align:right; font-weight:700; color:${w.value_b >= 0 ? 'var(--green)' : 'var(--red)'};">KES ${w.value_b >= 0 ? '+' : ''}${w.value_b}B</td>
+          <td style="padding:5px 4px; color:var(--muted); font-size:11px;">${w.note}</td>
+        </tr>
+      `).join('');
+      document.getElementById('aw-waterfall-table').innerHTML =
+        `<thead><tr style="border-bottom:1px solid var(--border); color:var(--muted);"><th style="text-align:left; padding:4px;">Profit Bridge Component</th><th style="text-align:right; padding:4px;">Impact</th><th style="text-align:left; padding:4px;">Driver Detail</th></tr></thead><tbody>${wfRows}</tbody>`;
+      document.getElementById('aw-profit-drivers').innerHTML = (pb.drivers || []).map(d => `<li style="margin-bottom:5px;">${d}</li>`).join('');
+
+      // Debt & Lender X-Ray
+      const dp = c.debt_profile || {};
+      document.getElementById('aw-debt-kpis').innerHTML = `
+        <span class="tag ${dp.total_debt_kes_m > 0 ? 'red' : 'green'}">Total Debt: KES ${(dp.total_debt_kes_m || 0).toLocaleString()}M</span>
+        <span class="tag green">Cash: KES ${(dp.cash_kes_m || 0).toLocaleString()}M</span>
+        <span class="tag amber">Interest/Yr: KES ${(dp.annual_interest_kes_m || 0).toLocaleString()}M (${dp.interest_yoy_change_pct >= 0 ? '+' : ''}${dp.interest_yoy_change_pct || 0}% YoY)</span>
+        <span class="tag cyan">Interest Cov: ${dp.interest_coverage_x || 'N/A'}x</span>
+        <span class="tag purple">FX Debt: ${dp.fx_debt_pct || 0}%</span>
+      `;
+      document.getElementById('aw-debt-verdict').innerText = dp.credit_verdict || '';
+      const lRows = (dp.lenders || []).map(ld => `
+        <tr style="border-bottom:1px solid var(--border);">
+          <td style="padding:5px 4px; font-weight:700; color:var(--amber);">${ld.lender}</td>
+          <td style="padding:5px 4px; text-align:right;">KES ${(ld.amount_kes_m || 0).toLocaleString()}M <span style="color:var(--muted);">(${ld.currency})</span></td>
+          <td style="padding:5px 4px; color:var(--cyan);">${ld.rate}</td>
+          <td style="padding:5px 4px;">${ld.maturity}</td>
+        </tr>
+        <tr style="border-bottom:1px solid #1a2234;">
+          <td colspan="4" style="padding:2px 4px 6px; color:var(--muted); font-size:10.5px;">${ld.facility} • Security: ${ld.security}</td>
+        </tr>
+      `).join('');
+      document.getElementById('aw-lenders-table').innerHTML =
+        `<thead><tr style="border-bottom:1px solid var(--border); color:var(--muted);"><th style="text-align:left; padding:4px;">Lender</th><th style="text-align:right; padding:4px;">Principal</th><th style="text-align:left; padding:4px;">Rate</th><th style="text-align:left; padding:4px;">Maturity</th></tr></thead><tbody>${lRows}</tbody>`;
+
+      // Default analyst summary in Q&A box + fetch live company-specific news
+      document.getElementById('aw-qa-output').innerHTML =
+        `<div style="color:var(--amber); font-weight:700; margin-bottom:4px;">ANALYST QUICK BRIEF — ${c.ticker}</div>` +
+        `<div style="margin-bottom:4px;"><strong>Profit:</strong> ${pb.headline || ''}</div>` +
+        `<div><strong>Debt:</strong> ${dp.credit_verdict || ''}</div>` +
+        `<div style="margin-top:5px; color:var(--muted); font-size:11px;">Click any prompt button above or type your own question (e.g. "Why did profit drop?" or "Who are the lenders?").</div>`;
+
+      loadCompanyNews(ticker, false);
+    }
+
+    async function loadCompanyNews(ticker, force) {
+      const box = document.getElementById('aw-company-news');
+      box.innerHTML = `<div style="color:var(--muted);">Fetching live Kenya news for ${ticker}...</div>`;
+      try {
+        const resp = await fetch(`/api/company_news/${ticker}`);
+        const data = await resp.json();
+        const items = data.news || [];
+        if (!items.length) {
+          box.innerHTML = `<div style="color:var(--muted);">No live RSS headlines matched ${ticker} right now.</div>`;
+          return;
+        }
+        box.innerHTML = items.map(n => {
+          const sCol = n.sentiment === 'BULLISH' ? 'green' : (n.sentiment === 'BEARISH' ? 'red' : '');
+          return `
+            <div style="background:#080b11; border:1px solid var(--border); border-radius:4px; padding:8px 10px;">
+              <div style="display:flex; justify-content:space-between; gap:6px; margin-bottom:4px;">
+                <span class="tag ${sCol}" style="font-size:10px;">${n.sentiment}</span>
+                <span style="font-size:10px; color:var(--muted);">${n.source} • ${n.published}</span>
+              </div>
+              <a href="${n.link}" target="_blank" style="color:#e2e8f0; text-decoration:none; font-size:12px; font-weight:600;">${n.title}</a>
+            </div>
+          `;
+        }).join('');
+      } catch (e) {
+        box.innerHTML = `<div style="color:var(--red);">Could not load live news (${e}).</div>`;
+      }
+    }
+
+    function quickAsk(q) {
+      document.getElementById('aw-question-input').value = q;
+      askAnalyst();
+    }
+
+    async function askAnalyst() {
+      const q = document.getElementById('aw-question-input').value.trim() || 'Give me an executive summary';
+      const out = document.getElementById('aw-qa-output');
+      out.innerHTML = `<span style="color:var(--cyan);">Analyzing ${CURRENT_TICKER}...</span>`;
+      try {
+        const resp = await fetch('/api/analyst/ask', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ticker: CURRENT_TICKER, question: q })
+        });
+        const ans = await resp.json();
+        out.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <strong style="color:var(--amber);">[${ans.category || 'ANALYST'}] ${ans.title || ''}</strong>
+          </div>
+          <div style="color:var(--cyan); font-weight:700; margin-bottom:6px;">${ans.verdict || ''}</div>
+          <ul style="margin-left:18px; line-height:1.55;">
+            ${(ans.bullets || []).map(b => `<li style="margin-bottom:4px;">${b}</li>`).join('')}
+          </ul>
+        `;
+      } catch (e) {
+        out.innerHTML = `<span style="color:var(--red);">Analyst query error: ${e}</span>`;
+      }
+    }
+
+    async function parseDebtNote() {
+      const txt = document.getElementById('aw-debt-paste').value;
+      const out = document.getElementById('aw-debt-parse-out');
+      const resp = await fetch('/api/analyst/parse_debt_note', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text: txt })
+      });
+      const r = await resp.json();
+      out.innerHTML = `
+        <div style="color:var(--green); font-weight:700;">${r.summary}</div>
+        <div><strong>Lenders:</strong> ${(r.detected_lenders || []).join(', ') || 'None detected'}</div>
+        <div><strong>Amounts:</strong> ${(r.amounts || []).join(' | ') || 'None'}</div>
+        <div><strong>Rates:</strong> ${(r.rates || []).join(' | ') || 'None'} | <strong>Maturities:</strong> ${(r.maturities || []).join(', ') || 'None'}</div>
+        ${(r.covenant_flags && r.covenant_flags.length) ? `<div style="color:var(--red);"><strong>Risk Flags:</strong> ${r.covenant_flags.join(', ')}</div>` : ''}
+      `;
+    }
+
+    async function launchDesktopChart() {
+      try {
+        const resp = await fetch(`/api/launch_chart/${CURRENT_TICKER}`, { method: 'POST' });
+        const d = await resp.json();
+        if (d.status !== 'launched') {
+          alert(d.message || 'Could not launch chart terminal');
+        }
+      } catch (e) {
+        alert('Chart launch error: ' + e);
+      }
     }
 
     function renderCompanyFamilyTree(ticker) {

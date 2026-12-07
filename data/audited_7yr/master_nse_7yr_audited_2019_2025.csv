@@ -13,6 +13,13 @@ BAT,B.A.T Kenya Plc,Manufacturing & Allied,2022,27.4,6.89,8.2,68.92,57.0,0.0,57.
 BAT,B.A.T Kenya Plc,Manufacturing & Allied,2023,25.6,5.57,6.4,55.68,50.0,0.0,50.0,118.0,0.0,1.15,89.8
 BAT,B.A.T Kenya Plc,Manufacturing & Allied,2024,24.8,4.92,6.1,49.2,45.0,0.0,45.0,122.0,0.0,1.24,91.5
 BAT,B.A.T Kenya Plc,Manufacturing & Allied,2025,27.2,6.15,7.6,52.4562,70.0,0.0,70.0,126.0,0.0,1.24,133.4
+BKG,BK Group Plc,Banking,2019,13.2,3.9,5.8,4.3,1.5,0.0,1.5,48.0,5.7,1.49,34.9
+BKG,BK Group Plc,Banking,2020,14.5,4.1,6.2,4.55,1.6,0.0,1.6,49.0,6.7,1.51,35.2
+BKG,BK Group Plc,Banking,2021,16.8,5.4,7.9,5.95,2.8,0.0,2.8,52.0,5.3,1.46,47.1
+BKG,BK Group Plc,Banking,2022,19.4,6.5,9.4,7.15,3.2,0.0,3.2,56.0,2.6,1.45,44.8
+BKG,BK Group Plc,Banking,2023,22.8,7.9,11.2,8.7,3.6,0.0,3.6,61.0,3.8,1.42,41.4
+BKG,BK Group Plc,Banking,2024,25.4,9.1,12.8,10.05,4.1,0.0,4.1,65.0,3.6,1.41,40.8
+BKG,BK Group Plc,Banking,2025,28.1,10.4,14.5,120.2151,53.04,0.0,53.04,68.0,3.4,1.39,44.1
 BRIT,Britam Holdings Plc,Insurance,2019,28.1,3.54,5.2,1.41,0.25,0.0,0.25,145.0,0.0,1.47,17.7
 BRIT,Britam Holdings Plc,Insurance,2020,28.9,-9.11,-2.1,-3.61,0.0,0.0,0.0,132.0,0.0,0.23,0.0
 BRIT,Britam Holdings Plc,Insurance,2021,32.4,0.07,3.8,0.03,0.0,0.0,0.0,128.0,0.0,54.29,0.0
@@ -41,6 +48,13 @@ COOP,The Co-operative Bank of Kenya Ltd,Banking,2022,71.3,22.0,34.2,3.75,1.5,0.0
 COOP,The Co-operative Bank of Kenya Ltd,Banking,2023,71.7,23.2,36.8,3.95,1.5,0.0,1.5,315.0,15.8,1.59,38.0
 COOP,The Co-operative Bank of Kenya Ltd,Banking,2024,78.2,25.8,41.0,4.4,1.5,0.0,1.5,330.0,15.2,1.59,34.1
 COOP,The Co-operative Bank of Kenya Ltd,Banking,2025,84.0,28.1,44.5,5.29,3.0,0.0,3.0,348.0,14.4,1.58,56.7
+CTUM,Centum Investment Company Plc,Investment,2019,12.1,4.1,2.8,6.15,1.2,0.0,1.2,62.0,0.0,0.68,19.5
+CTUM,Centum Investment Company Plc,Investment,2020,14.4,4.6,3.1,6.91,1.2,0.0,1.2,58.0,0.0,0.67,17.4
+CTUM,Centum Investment Company Plc,Investment,2021,9.8,-1.37,1.4,-2.06,0.33,0.0,0.33,54.0,0.0,-1.02,0.0
+CTUM,Centum Investment Company Plc,Investment,2022,11.2,-1.35,1.9,-2.03,0.59,0.0,0.59,52.0,0.0,-1.41,0.0
+CTUM,Centum Investment Company Plc,Investment,2023,10.6,-7.28,1.1,-10.94,0.6,0.0,0.6,49.0,0.0,-0.15,0.0
+CTUM,Centum Investment Company Plc,Investment,2024,12.9,2.61,3.4,3.92,0.6,0.0,0.6,51.0,0.0,1.3,15.3
+CTUM,Centum Investment Company Plc,Investment,2025,13.8,3.1,4.2,2.0791,0.32,0.0,0.32,54.0,0.0,1.35,15.4
 DTK,Diamond Trust Bank Kenya Ltd,Banking,2019,24.1,7.27,11.4,24.3,2.7,0.0,2.7,142.0,8.3,1.57,11.1
 DTK,Diamond Trust Bank Kenya Ltd,Banking,2020,23.5,3.52,9.8,11.6,0.0,0.0,0.0,138.0,11.9,2.78,0.0
 DTK,Diamond Trust Bank Kenya Ltd,Banking,2021,25.8,4.41,12.6,14.5,3.0,0.0,3.0,149.0,12.8,2.86,20.7
@@ -139,6 +153,13 @@ KUKZ,Kakuzi Plc,Agriculture,2022,4.43,0.85,1.15,43.15,24.0,0.0,24.0,39.0,0.0,1.3
 KUKZ,Kakuzi Plc,Agriculture,2023,5.4,0.45,0.82,23.14,24.0,0.0,24.0,42.0,0.0,1.82,103.7
 KUKZ,Kakuzi Plc,Agriculture,2024,4.85,0.38,0.74,19.4,24.0,0.0,24.0,44.0,0.0,1.95,123.7
 KUKZ,Kakuzi Plc,Agriculture,2025,5.75,0.78,1.18,19.7741,16.0,0.0,16.0,46.0,0.0,1.51,80.9
+LBTY,Liberty Kenya Holdings Ltd,Insurance,2019,10.4,0.71,1.2,1.32,0.5,0.0,0.5,42.0,0.0,1.69,37.9
+LBTY,Liberty Kenya Holdings Ltd,Insurance,2020,10.9,0.67,1.1,1.25,0.0,0.0,0.0,40.0,0.0,1.64,0.0
+LBTY,Liberty Kenya Holdings Ltd,Insurance,2021,11.3,0.08,0.6,0.15,0.0,0.0,0.0,39.0,0.0,7.5,0.0
+LBTY,Liberty Kenya Holdings Ltd,Insurance,2022,12.1,0.34,0.9,0.63,0.0,0.0,0.0,41.0,0.0,2.65,0.0
+LBTY,Liberty Kenya Holdings Ltd,Insurance,2023,13.0,0.66,1.4,1.23,0.37,0.0,0.37,44.0,0.0,2.12,30.1
+LBTY,Liberty Kenya Holdings Ltd,Insurance,2024,14.2,1.05,1.9,1.96,0.7,0.0,0.7,46.0,0.0,1.81,35.7
+LBTY,Liberty Kenya Holdings Ltd,Insurance,2025,15.1,1.28,2.2,1.1723,0.5,0.0,0.5,48.0,0.0,1.72,42.7
 NCBA,NCBA Group PLC,Banking,2019,33.7,7.8,14.2,5.2,1.75,0.0,1.75,210.0,12.1,1.82,33.7
 NCBA,NCBA Group PLC,Banking,2020,46.4,4.6,16.5,2.77,1.5,0.0,1.5,225.0,13.8,3.59,54.2
 NCBA,NCBA Group PLC,Banking,2021,49.2,10.2,22.8,6.21,3.0,0.0,3.0,260.0,15.5,2.24,48.3
@@ -146,6 +167,13 @@ NCBA,NCBA Group PLC,Banking,2022,60.9,13.8,28.4,8.36,4.25,0.0,4.25,310.0,13.4,2.
 NCBA,NCBA Group PLC,Banking,2023,63.7,21.5,33.1,13.02,4.75,0.0,4.75,345.0,12.2,1.54,36.5
 NCBA,NCBA Group PLC,Banking,2024,68.4,22.9,36.0,13.9,5.25,0.0,5.25,368.0,11.9,1.57,37.8
 NCBA,NCBA Group PLC,Banking,2025,73.1,25.4,39.8,14.4957,7.1,0.0,7.1,385.0,11.2,1.57,49.0
+NMG,Nation Media Group Plc,Commercial & Services,2019,9.0,0.85,1.3,4.5,1.5,0.0,1.5,48.0,0.0,1.53,33.3
+NMG,Nation Media Group Plc,Commercial & Services,2020,6.8,0.05,0.6,0.25,0.0,0.0,0.0,44.0,0.0,12.0,0.0
+NMG,Nation Media Group Plc,Commercial & Services,2021,7.6,0.49,0.9,2.58,1.5,0.0,1.5,46.0,0.0,1.84,58.1
+NMG,Nation Media Group Plc,Commercial & Services,2022,7.3,0.32,0.7,1.68,1.5,0.0,1.5,47.0,0.0,2.19,89.3
+NMG,Nation Media Group Plc,Commercial & Services,2023,7.1,-0.21,0.3,-1.1,0.0,0.0,0.0,46.0,0.0,-1.43,0.0
+NMG,Nation Media Group Plc,Commercial & Services,2024,6.4,-0.38,0.2,-2.0,0.0,0.0,0.0,44.0,0.0,-0.53,0.0
+NMG,Nation Media Group Plc,Commercial & Services,2025,6.6,0.12,0.55,0.63,0.5,0.0,0.5,42.0,0.0,4.58,79.4
 NSE,Nairobi Securities Exchange Plc,Investment & Exchange Services,2019,0.71,0.08,0.19,0.31,0.08,0.0,0.08,28.0,0.0,2.38,25.8
 NSE,Nairobi Securities Exchange Plc,Investment & Exchange Services,2020,0.67,0.17,0.26,0.64,0.53,0.0,0.53,26.0,0.0,1.53,82.8
 NSE,Nairobi Securities Exchange Plc,Investment & Exchange Services,2021,0.68,0.13,0.22,0.51,0.4,0.5,0.9,27.0,0.0,1.69,176.5
@@ -153,6 +181,13 @@ NSE,Nairobi Securities Exchange Plc,Investment & Exchange Services,2022,0.62,0.0
 NSE,Nairobi Securities Exchange Plc,Investment & Exchange Services,2023,0.65,0.02,0.14,0.07,0.16,0.0,0.16,26.0,0.0,7.0,228.6
 NSE,Nairobi Securities Exchange Plc,Investment & Exchange Services,2024,0.82,0.18,0.31,0.69,0.45,0.0,0.45,29.0,0.0,1.72,65.2
 NSE,Nairobi Securities Exchange Plc,Investment & Exchange Services,2025,1.05,0.34,0.48,1.0435,0.73,0.0,0.73,32.0,0.0,1.41,70.0
+SASN,Sasini Plc,Agriculture,2019,3.8,-0.34,0.18,-1.48,0.0,0.0,0.0,28.0,0.0,-0.53,0.0
+SASN,Sasini Plc,Agriculture,2020,4.1,0.01,0.45,0.05,0.5,0.0,0.5,29.5,0.0,0.0,1000.0
+SASN,Sasini Plc,Agriculture,2021,5.2,0.57,0.88,2.51,1.0,0.0,1.0,31.0,0.0,1.54,39.8
+SASN,Sasini Plc,Agriculture,2022,7.3,1.17,1.42,5.12,1.5,0.0,1.5,34.5,0.0,1.21,29.3
+SASN,Sasini Plc,Agriculture,2023,6.9,0.54,0.76,2.38,1.0,0.0,1.0,36.0,0.0,1.41,42.0
+SASN,Sasini Plc,Agriculture,2024,6.2,-0.56,0.12,-2.45,0.0,0.0,0.0,38.2,0.0,-0.21,0.0
+SASN,Sasini Plc,Agriculture,2025,6.6,0.24,0.68,0.5423,0.5,0.0,0.5,39.0,0.0,2.83,92.2
 SBIC,Stanbic Holdings Plc,Banking,2019,24.8,6.38,10.8,16.14,7.05,0.0,7.05,128.0,9.8,1.69,43.7
 SBIC,Stanbic Holdings Plc,Banking,2020,23.2,5.19,9.4,13.13,3.8,0.0,3.8,124.0,11.5,1.81,28.9
 SBIC,Stanbic Holdings Plc,Banking,2021,25.0,7.21,13.1,18.23,9.0,0.0,9.0,139.0,9.3,1.82,49.4
@@ -195,3 +230,10 @@ TOTL,TotalEnergies Marketing Kenya Plc,Energy & Petroleum,2022,134.2,2.45,3.9,3.
 TOTL,TotalEnergies Marketing Kenya Plc,Energy & Petroleum,2023,148.6,3.01,6.1,4.78,1.92,0.0,1.92,52.0,0.0,2.03,40.2
 TOTL,TotalEnergies Marketing Kenya Plc,Energy & Petroleum,2024,154.0,3.28,6.8,5.21,1.92,0.0,1.92,55.0,0.0,2.07,36.9
 TOTL,TotalEnergies Marketing Kenya Plc,Energy & Petroleum,2025,158.5,3.65,7.4,5.8,2.2,0.0,2.2,58.0,0.0,2.03,37.9
+WTK,Williamson Tea Kenya Plc,Agriculture,2019,3.3,-0.15,0.22,-8.5,20.0,0.0,20.0,22.0,0.0,-1.47,0.0
+WTK,Williamson Tea Kenya Plc,Agriculture,2020,2.9,0.14,0.41,7.9,10.0,0.0,10.0,21.0,0.0,2.93,126.6
+WTK,Williamson Tea Kenya Plc,Agriculture,2021,3.1,-0.14,0.25,-8.1,10.0,0.0,10.0,22.5,0.0,-1.79,0.0
+WTK,Williamson Tea Kenya Plc,Agriculture,2022,4.1,0.54,0.78,30.8,20.0,0.0,20.0,25.0,0.0,1.44,64.9
+WTK,Williamson Tea Kenya Plc,Agriculture,2023,4.4,0.72,0.95,41.1,30.0,0.0,30.0,27.0,0.0,1.32,73.0
+WTK,Williamson Tea Kenya Plc,Agriculture,2024,4.0,0.49,0.68,28.0,25.0,0.0,25.0,28.5,0.0,1.39,89.3
+WTK,Williamson Tea Kenya Plc,Agriculture,2025,4.3,0.58,0.82,33.1,25.0,0.0,25.0,29.0,0.0,1.41,75.5

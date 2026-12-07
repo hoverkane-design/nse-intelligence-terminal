@@ -19,16 +19,17 @@ BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PDF_DIR = os.path.join(BASE_DIR, "data", "pdf_reports")
 PDF_MANIFEST_FILE = os.path.join(PDF_DIR, "pdf_reports_manifest.json")
 
-# Official corporate IR PDF URLs (including verified redirect endpoints to official corporate PDFs)
+# Permanent direct official corporate Investor Relations URLs (replaces expiring redirect links)
 CORPORATE_IR_PDF_URLS = [
-    ("SCOM", "SCOM_Safaricom_Official_Annual_Report.pdf", "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGVGoMIDOFYNOwdNteCGVV8Mrx7PmQzbFkHlcAK5vuBgVLAOhehEUpasMJ87ESp64Odu2ut89Ip3GFk9OzbceZTSZREw5csefzRrEwUNLxATJnmK2Vo4y8BuRSA5MOCM7RruYA="),
-    ("KCB", "KCB_Group_Official_Audited_Financial_Statements.pdf", "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFLvWklkdSs3DGZIunBiFPL_qiMtwH4sRGF683K1eZZl30H8KSVnBAYSIbwANTizsyHo5ZtJnbvLEAKT3H_pA1z_k0YSCzWwRz66Vp3bcVzozDkQLGT0eNKScvDPCpr"),
-    ("NCBA", "NCBA_Group_Official_Annual_Report_Financial_Statements.pdf", "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFXqGuefQCzmu6DRvwa0w3KIw4DZF5qrF-Gl7kJF3n2NQHSY5QCXWGiZ07f4APccVcYZjOgyLzkVzOXoJlBGxm84Ru8y41tHTrNP44H96UtfyNZ4czz1BOGPJEXKYPmaG3RanClouOeS1OI12I5jttu_UAgNPhr7-jRgI3Ju5I-z9R6trprB5JQeYuMcHLGGnpCmHgvHfm5WWh6GJPz3jMTesE="),
-    ("EQTY", "EQTY_Equity_Group_Official_Annual_Report.pdf", "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH2BV7bHOL9iQu59LI6tnRAWhdBJCBDsLuPjmd16pcLCJNcXIYmcezu4cW7ZE5FmdLMlN7bk_jlNLfVZRCaAY9kQE3xqWU-rGldR_s5H9qq075v3e5Q1FEwzQyTZOXl2bXvkYipy3jSyMLf6u0JtzQL9hGizVZ9qfgxyYcQdJvvlRCeMj3pnu4l3sJrr1fUoIFu1ARDQXfx2qlzRO0o77kYN6tGh5H4NYUMi8CadeYPILkHIlpfMAv9KaOlXzrl86Zx30n-fwuEHJ03S75C7Np2IMkq0IeERdYU8hU="),
-    ("EABL", "EABL_East_African_Breweries_Official_Annual_Report.pdf", "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEH_hWbCxZUGay2syGUIb-oWXHasEOBVvZWf1wfHIJRwVboOzdUIdW8jjC2bodQsOCFB2wRS2SqvCBj2zmGmYWAJnnGDlgNYiB-6MlvSW5vCbluBxIVjq1EA3jiRRCth57rQphN34_2w8cJK7vrvSXMiRmzTv8nBpT5PZuTnD088bWGCMqOAmAQbR28xT94YCE0nwhb-1GtvVUHAtIk-dyYoruHSg_gikKnDN8QuTscYNFs-6o7G6g="),
-    ("KEGN", "KEGN_KenGen_Official_Annual_Report.pdf", "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGJyfYeehXT78kpy_WB74OLmOumujQxeres3ff-JlNapnpPAosIVyBn2A4bvZ6zt7NavsPL0Y1v6TnF3SyATFSZgGj_x73i4QG8tzlZeYFVQRHLkTF-RhzmQJmp2hQ1UorwPrl6PJQ0PvgrwTzfpPyObI-M0UxsIKhZhOsOPUzaWqOVhbVAgsizt--o4Q0P3Z9q"),
-    ("KUKZ", "KUKZ_Kakuzi_Official_Annual_Report.pdf", "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHycSdFL0lKIcVAkzKAyrgU7TQRVCJ4-XhdywTsnpDqojNsUvK9a3g_YSJyMbBAlSo7caESKqUTwJoIZvz2iwvVchDVCcwIEc5oXmZC4vSHK2l81fxeuQs1rC6BUZwn"),
-    ("BRIT", "BRIT_Britam_Official_Annual_Report.pdf", "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHRACL0i49Pi66VFWmhtsgLOTMSvADsRxgW8QoBJ0Y-m1Y4DxMW_1V2gH2i6L7IAN3KsbkqgR5XeDT5YbzNZDsaLFrULVWKDzjr9mQGwe9pRn761gJLSUEgUU__hS5TM3llcnrItGaM7PONtVDX7q3L38aUcEMTzdgqBqXFlCI="),
+    ("SCOM", "SCOM_Safaricom_Official_Annual_Report.pdf", "https://www.safaricom.co.ke/investor-relations/financials/reports/annual-reports"),
+    ("KCB", "KCB_Group_Official_Audited_Financial_Statements.pdf", "https://kcbgroup.com/investors/financial-results/"),
+    ("NCBA", "NCBA_Group_Official_Annual_Report_Financial_Statements.pdf", "https://ke.ncbagroup.com/investor-relations/"),
+    ("EQTY", "EQTY_Equity_Group_Official_Annual_Report.pdf", "https://equitygroupholdings.com/investor-relations/"),
+    ("EABL", "EABL_East_African_Breweries_Official_Annual_Report.pdf", "https://www.eabl.com/investors/financial-results"),
+    ("KEGN", "KEGN_KenGen_Official_Annual_Report.pdf", "https://www.kengen.co.ke/index.php/investors/reports.html"),
+    ("KUKZ", "KUKZ_Kakuzi_Official_Annual_Report.pdf", "https://www.kakuzi.co.ke/investor-relations/"),
+    ("BRIT", "BRIT_Britam_Official_Annual_Report.pdf", "https://ke.britam.com/about-us/investor-relations"),
+    ("SASN", "SASN_Sasini_Official_Annual_Report.pdf", "https://www.sasini.co.ke/investor-relations/"),
 ]
 
 
