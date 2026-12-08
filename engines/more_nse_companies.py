@@ -2,7 +2,8 @@
 """
 Additional Active NSE Companies (2019-2025 Audited 7-Year Financials & Forensic Profiles)
 =========================================================================================
-Covers: ABSA, HFCK, CIC, KNRE, KPLC, CARB, UNGA, CRWN, PORT, CGEN, SMER, CTUM, NSE, SASN, WTK
+Covers: ABSA, BKG, BOC, CARB, CGEN, CIC, CRWN, CTUM, FMLY, HFCK, KNRE, KPC, KPLC,
+        LBTY, NMG, NSE, PORT, SASN, SGL, SKL, SMER, TPSE, UNGA, WTK
 """
 
 from typing import Dict, Any
@@ -1171,6 +1172,481 @@ MORE_NSE_COMPANIES: Dict[str, Dict[str, Any]] = {
                     "relation": "Revenue Decline (-18% over 3 yrs) vs. Note 17 Trade Receivable Provisions",
                     "finding": "Profit dropped due to structural print-ad contraction plus delayed GoK ad payments triggering ECL write-offs.",
                     "edge_type": "STRUCTURAL_VALUE_TRAP_WATCH",
+                },
+            ],
+        },
+    },
+
+    "BOC": {
+        "ticker": "BOC",
+        "name": "BOC Kenya Plc",
+        "sector": "Manufacturing & Allied",
+        "price_kes": 175.00,
+        "fair_value_kes": 215.00,
+        "holding_window": "3-6 Weeks (High-Yield Net-Cash Industrial Compounder)",
+        "customer_dna": (
+            "Linde plc subsidiary supplying medical oxygen, industrial gases (nitrogen, argon, dissolved acetylene), "
+            "and welding equipment to Kenyan hospitals, manufacturers, and hospitality clients."
+        ),
+        "revenue_composition": {
+            "nii_pct": 68.0,
+            "nfi_pct": 32.0,
+            "high_margin_segment": "Medical Oxygen Bulk Cryogenic Tanks & Specialty Gases (68%)",
+            "high_volume_segment": "Industrial Welding Gases, Cylinder Rentals & Equipment (32%)",
+        },
+        "supply_chain": {
+            "upstream_inputs": ["Grid Electricity (Air Separation Unit)", "Imported Cryogenic Cylinders & Linde Technical Support"],
+            "downstream_buyers": ["Kenyan Public & Private Hospitals", "Steel & Beverage Manufacturers"],
+            "macro_sensitivities": ["County Hospital Receivable Collections", "KPLC Power Tariffs"],
+        },
+        "audited_7yr": {
+            "years": YEARS,
+            "revenue_kes_b": [0.98, 1.10, 1.38, 1.36, 1.24, 1.20, 1.43],
+            "net_profit_kes_b": [0.06, 0.10, 0.11, 0.15, 0.20, 0.21, 0.31],
+            "operating_cash_flow_kes_b": [0.18, 0.21, 0.25, 0.26, 0.29, 0.32, 0.41],
+            "eps_kes": [2.86, 5.21, 5.55, 7.62, 10.14, 10.84, 16.08],
+            "dps_kes": [2.35, 4.15, 4.40, 6.05, 6.05, 8.65, 12.85],
+            "special_dps_kes": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            "directors_fees_kes_m": [16.0, 17.0, 18.0, 19.0, 21.0, 22.5, 24.0],
+            "npl_ratio_pct": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        },
+        "catalyst_calendar": {
+            "next_event": "FY2025 Final Dividend Payout (KES 12.85/sh) & Carbacid Takeover Watch",
+            "expected_window": "3-5 Weeks Pre-Book Closure",
+            "book_closure_est": "May / June",
+            "ex_div_drop_avg_pct": -6.5,
+            "ex_div_recovery_days": 18,
+            "dividend_raise_prob_pct": 88,
+        },
+        "forensic_annual_report": {
+            "ceo_chairman_statement": {
+                "stated_narrative": "Highlights record FY2025 profit of KES 314M (+48% YoY) on KES 1.43B revenue with virtually zero debt.",
+                "promise_vs_delivery": "Expanded gross margins to 47.6% while recovering prior trade receivable impairments (+KES 33M credit).",
+                "truth_score": 91,
+                "skeptical_verdict": "FORTRESS NET-CASH DIVIDEND MACHINE: Finance costs were under KES 1M in FY2025 while holding a substantial Carbacid equity stake (FVOCI +KES 107M) and paying >75% of earnings in cash dividends.",
+            },
+            "directors_section": {
+                "key_principals": ["BOC Holdings / Linde plc (65.4%)", "Ngugi Kiuna / S. Maina (Board)", "Marion Mwangi (MD)"],
+                "insider_signal": "Long-running Carbacid Investments takeover bid underscores strategic floor value of BOC's gas franchise and investment portfolio.",
+            },
+            "auditor_kams": {
+                "auditor": "PwC Kenya",
+                "opinion": "Unqualified (Clean)",
+                "key_audit_matters": ["KAM 1 (Expected Credit Losses on County Hospital & Public Sector Receivables)."],
+            },
+            "notes_cross_relations": [
+                {
+                    "relation": "Note 8(b) Finance Costs (KES 0.98M) vs. Note 16 FVOCI Equity Investments",
+                    "finding": "Debt-free balance sheet plus Carbacid shareholdings generate steady dividend income and capital appreciation.",
+                    "edge_type": "BULLISH_QUALITY_COMPOUNDER",
+                },
+            ],
+        },
+    },
+
+    "UNGA": {
+        "ticker": "UNGA",
+        "name": "Unga Group Plc",
+        "sector": "Manufacturing & Allied",
+        "price_kes": 34.00,
+        "fair_value_kes": 44.00,
+        "holding_window": "1-3 Months (Post-Turnaround Margin Recovery)",
+        "customer_dna": (
+            "East Africa's legacy human nutrition (Exe, Jogoo, Famila) and animal feeds (Unga Farm Care) miller, "
+            "backed by strategic partner Seaboard Corporation (USA)."
+        ),
+        "revenue_composition": {
+            "nii_pct": 64.0,
+            "nfi_pct": 36.0,
+            "high_margin_segment": "Animal Nutrition, Aquaculture Feeds & Fortified Porridges (36%)",
+            "high_volume_segment": "Human Nutrition Wheat & Maize Milling — Exe & Jogoo (64%)",
+        },
+        "supply_chain": {
+            "upstream_inputs": ["Imported Black Sea/Global Wheat (USD)", "Local Maize & Soybeans", "USD Working Capital Facilities"],
+            "downstream_buyers": ["Kenyan & Ugandan Supermarkets", "Commercial Dairy, Poultry & Fish Farmers"],
+            "macro_sensitivities": ["KES/USD Exchange Rate on Wheat Imports", "Rainfall & Domestic Maize Harvest"],
+        },
+        "audited_7yr": {
+            "years": YEARS,
+            "revenue_kes_b": [17.9, 18.3, 17.8, 22.9, 24.4, 23.6, 26.1],
+            "net_profit_kes_b": [0.54, 0.07, 0.29, 0.31, -0.96, -0.67, 0.22],
+            "operating_cash_flow_kes_b": [0.85, 0.55, 0.72, 0.68, -0.35, 0.42, 1.35],
+            "eps_kes": [4.54, 0.45, 2.34, 2.38, -8.52, -5.89, 2.93],
+            "dps_kes": [0.50, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00],
+            "special_dps_kes": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            "directors_fees_kes_m": [24.0, 23.0, 24.5, 26.0, 25.0, 26.0, 28.0],
+            "npl_ratio_pct": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        },
+        "catalyst_calendar": {
+            "next_event": "FY2026 Audited Earnings Momentum (Revenue KES 30.45B, PAT KES 405M) & Dividend Resumption Watch",
+            "expected_window": "1-2 Months Post-FY26 Release",
+            "book_closure_est": "November / December",
+            "ex_div_drop_avg_pct": -4.0,
+            "ex_div_recovery_days": 20,
+            "dividend_raise_prob_pct": 60,
+        },
+        "forensic_annual_report": {
+            "ceo_chairman_statement": {
+                "stated_narrative": "Highlights decisive turnaround from FY23-FY24 losses to KES 222M PAT in FY25 and KES 405M PAT in FY26 on KES 30.45B revenue.",
+                "promise_vs_delivery": "Strong KES stabilization and lower finance costs (down from KES 395M to KES 261M in FY26) restored positive margins.",
+                "truth_score": 82,
+                "skeptical_verdict": "THIN-MARGIN VOLUME TURNAROUND: Gross margins sit near 9.3%, so FX stability and wheat procurement discipline are everything. Watch working-capital borrowings in Note 24.",
+            },
+            "directors_section": {
+                "key_principals": ["Victus Limited (50.9%)", "Seaboard Corporation (35% operating JV partner)", "Joseph Choge (MD)"],
+                "insider_signal": "Seaboard's grain-trading supply chain provides critical credit lines during global wheat price spikes.",
+            },
+            "auditor_kams": {
+                "auditor": "PwC Kenya",
+                "opinion": "Unqualified (Clean)",
+                "key_audit_matters": ["KAM 1 (Inventory Valuation & Biological/Grain Hedging; Carrying Value of Milling Plants)."],
+            },
+            "notes_cross_relations": [
+                {
+                    "relation": "Note 10 Finance Costs Drop (-34% YoY in FY26) vs. Profit Before Tax Doubling",
+                    "finding": "Debt paydown and stable KES converted thin 9.3% gross margins into an 82% net profit surge in FY2026.",
+                    "edge_type": "TURNAROUND_CATALYST",
+                },
+            ],
+        },
+    },
+
+    "CRWN": {
+        "ticker": "CRWN",
+        "name": "Crown Paints Kenya Plc",
+        "sector": "Construction & Allied",
+        "price_kes": 60.50,
+        "fair_value_kes": 76.00,
+        "holding_window": "3-6 Weeks (High-Growth Construction & Dividend Compounder)",
+        "customer_dna": (
+            "Kenya's dominant decorative, automotive, and industrial paint manufacturer with ~60% market share "
+            "and regional subsidiaries across Uganda, Tanzania, and Rwanda."
+        ),
+        "revenue_composition": {
+            "nii_pct": 72.0,
+            "nfi_pct": 28.0,
+            "high_margin_segment": "Premium Decorative Emulsions, Textured Coatings & Automotive Paints (72%)",
+            "high_volume_segment": "Economy Building Paints & Regional Subsidiaries (Uganda/Tanzania/Rwanda, 28%)",
+        },
+        "supply_chain": {
+            "upstream_inputs": ["Imported Resins, Titanium Dioxide & Pigments (USD)", "Packaging Cans"],
+            "downstream_buyers": ["Kenyan Real Estate Developers", "Retail Hardware Stores & Contractors"],
+            "macro_sensitivities": ["Petrochemical Input Costs & KES/USD", "Regional Construction Activity"],
+        },
+        "audited_7yr": {
+            "years": YEARS,
+            "revenue_kes_b": [8.58, 9.28, 10.67, 11.88, 12.15, 13.45, 15.99],
+            "net_profit_kes_b": [0.32, 0.60, 0.73, 0.82, -0.03, 0.54, 0.95],
+            "operating_cash_flow_kes_b": [0.95, 1.35, 1.48, 1.25, 0.62, 1.32, 1.85],
+            "eps_kes": [2.25, 4.21, 5.13, 5.79, -0.20, 3.82, 6.66],
+            "dps_kes": [0.00, 0.00, 4.00, 4.00, 0.00, 3.00, 3.00],
+            "special_dps_kes": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            "directors_fees_kes_m": [38.0, 42.0, 46.0, 50.0, 48.0, 52.0, 56.0],
+            "npl_ratio_pct": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        },
+        "catalyst_calendar": {
+            "next_event": "FY2025 Record Earnings (KES 948M PAT, +74% YoY) & Dividend Re-Rating",
+            "expected_window": "3-5 Weeks Pre-AGM / Book Closure",
+            "book_closure_est": "June / July",
+            "ex_div_drop_avg_pct": -6.0,
+            "ex_div_recovery_days": 16,
+            "dividend_raise_prob_pct": 85,
+        },
+        "forensic_annual_report": {
+            "ceo_chairman_statement": {
+                "stated_narrative": "Rakesh Rao highlights 18.9% revenue surge to KES 15.99B in FY2025 with gross margin expanding to 42.4%.",
+                "promise_vs_delivery": "Bounced back from FY2023 FX-driven loss (-KES 29M) to KES 544M (FY24) and KES 948M (FY25).",
+                "truth_score": 87,
+                "skeptical_verdict": "PRICING POWER + FX TAILWIND: Cutting finance costs by 30% (KES 301M -> KES 211M) while scaling gross profit by +KES 1.53B shows real brand moat. Watch Tanzania subsidiary turnaround and trade receivables.",
+            },
+            "directors_section": {
+                "key_principals": ["Rakesh Rao (Group CEO)", "Crown Paints Controlling Family / Institutional Holders"],
+                "insider_signal": "Aggressive rights issue participation in 2021 cleaned up debt and funded modern automated factories.",
+            },
+            "auditor_kams": {
+                "auditor": "Deloitte / Grant Thornton Kenya",
+                "opinion": "Unqualified (Clean)",
+                "key_audit_matters": ["KAM 1 (Expected Credit Losses on Hardware Trade Receivables & Regional Subsidiary Recoverability)."],
+            },
+            "notes_cross_relations": [
+                {
+                    "relation": "Note 19 Revenue (+18.9% YoY) vs. Note 24 Finance Costs (-30% YoY)",
+                    "finding": "Operating leverage + deleveraging drove 74% net profit expansion in FY2025.",
+                    "edge_type": "BULLISH_QUALITY_COMPOUNDER",
+                },
+            ],
+        },
+    },
+
+    "PORT": {
+        "ticker": "PORT",
+        "name": "East African Portland Cement Plc",
+        "sector": "Construction & Allied",
+        "price_kes": 98.25,
+        "fair_value_kes": 115.00,
+        "holding_window": "Event-Driven (Land Monetization & Strategic Investor Turnaround)",
+        "customer_dna": (
+            "Historic Blue Triangle cement producer at Athi River with a massive 10,000+ acre land bank valued at "
+            "over KES 21B on the balance sheet alongside GoK / NSSF / Kalahari Cement shareholding."
+        ),
+        "revenue_composition": {
+            "nii_pct": 85.0,
+            "nfi_pct": 15.0,
+            "high_margin_segment": "Athi River Land Monetization / Fair-Value Revaluations & Quarry Sales (15% cash / major NAV)",
+            "high_volume_segment": "Blue Triangle OPC & PPC Cement Manufacturing (85% revenue, historically negative gross margin)",
+        },
+        "supply_chain": {
+            "upstream_inputs": ["Limestone Quarries", "Clinker & Coal Imports", "Grid Electricity & Legacy Plant Maintenance"],
+            "downstream_buyers": ["Kenyan Infrastructure Contractors", "Hardware Distributors", "GoK / Land Buyers"],
+            "macro_sensitivities": ["Cement Pricing Competition (Devki/Bamburi/Savannah)", "Athi River Land Encroachment & Sales"],
+        },
+        "audited_7yr": {
+            "years": YEARS,
+            "revenue_kes_b": [2.85, 2.47, 2.76, 2.09, 2.95, 3.28, 3.60],
+            "net_profit_kes_b": [-3.36, -2.77, 1.89, 0.54, -1.36, 1.07, 0.45],
+            "operating_cash_flow_kes_b": [-0.95, -0.82, -0.60, -0.75, -0.88, -0.92, -0.45],
+            "eps_kes": [-37.36, -30.76, 20.97, 6.02, -15.07, 11.86, 5.00],
+            "dps_kes": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            "special_dps_kes": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            "directors_fees_kes_m": [28.0, 26.0, 27.0, 29.0, 31.0, 33.0, 34.0],
+            "npl_ratio_pct": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        },
+        "catalyst_calendar": {
+            "next_event": "Athi River Land Sales, Plant Kiln Refurbishment & Strategic Shareholder Restructuring",
+            "expected_window": "Event-Driven Corporate Action",
+            "book_closure_est": "N/A (Asset-Play / Restructuring)",
+            "ex_div_drop_avg_pct": 0.0,
+            "ex_div_recovery_days": 0,
+            "dividend_raise_prob_pct": 10,
+        },
+        "forensic_annual_report": {
+            "ceo_chairman_statement": {
+                "stated_narrative": "Emphasizes kiln refurbishment, cost restructuring, and land regularization to return core cement operations to profitability.",
+                "promise_vs_delivery": "Core operations still posted a KES -1.96B operating loss in FY2024; headline KES 1.07B profit came entirely from KES 3.03B investment property revaluation.",
+                "truth_score": 58,
+                "skeptical_verdict": "PURE LAND-BANK ASSET PLAY vs. OPERATING BLEED: Do not mistake paper revaluation gains (Note 18: KES 21.2B investment property) for cash earnings — cement cost of sales (KES 4.06B) exceeded revenue (KES 3.28B) in FY2024.",
+            },
+            "directors_section": {
+                "key_principals": ["National Treasury (25.3%)", "NSSF (27.0%)", "Kalahari Cement / Bamburi Legacy Block (41.7%)"],
+                "insider_signal": "Kalahari Cement's acquisition of the Holcim/Bamburi stake is the major governance catalyst to fix plant utilization.",
+            },
+            "auditor_kams": {
+                "auditor": "Office of the Auditor-General (Kenya)",
+                "opinion": "Emphasis of Matter — Material Uncertainty Related to Going Concern",
+                "key_audit_matters": [
+                    "KAM 1 (Going Concern & Negative Working Capital).",
+                    "KAM 2 (Note 18 - Valuation & Encroachment Disputes on Athi River Investment Properties).",
+                ],
+            },
+            "notes_cross_relations": [
+                {
+                    "relation": "Statement of Profit or Loss Operating Loss (-KES 1.96B) vs. Note 18 Fair Value Gain (+KES 3.03B)",
+                    "finding": "Headline profitability is 100% non-cash land revaluation; cash solvency depends on actual land sale proceeds and kiln turnaround.",
+                    "edge_type": "FORENSIC_RED_FLAG",
+                },
+            ],
+        },
+    },
+
+    "CGEN": {
+        "ticker": "CGEN",
+        "name": "Car and General (Kenya) Plc",
+        "sector": "Automobiles & Accessories",
+        "price_kes": 260.00,
+        "fair_value_kes": 310.00,
+        "holding_window": "1-3 Months (East Africa Mobility, Cummins & Watu Credit Equity Play)",
+        "customer_dna": (
+            "East Africa's premier distributor of TVS motorcycles, Piaggio tuk-tuks, Cummins generators, "
+            "Garuda poultry equipment, prime commercial property, and a strategic associate stake in Watu Credit."
+        ),
+        "revenue_composition": {
+            "nii_pct": 66.0,
+            "nfi_pct": 34.0,
+            "high_margin_segment": "Cummins Power Generation JV, Prime Real Estate & Watu Credit Associate Income (34%)",
+            "high_volume_segment": "TVS Two-Wheelers, Piaggio Three-Wheelers & Spare Parts across East Africa (66%)",
+        },
+        "supply_chain": {
+            "upstream_inputs": ["TVS Motor (India) & Piaggio Imports (USD)", "Cummins Engines", "Bank Trade Finance"],
+            "downstream_buyers": ["Boda-Boda & Tuk-Tuk Riders (Financed via Watu Credit)", "Industrial Backup-Power Clients"],
+            "macro_sensitivities": ["KES/USD & TZS/UGX FX Rates", "Asset-Finance Credit Availability for Riders"],
+        },
+        "audited_7yr": {
+            "years": YEARS,
+            "revenue_kes_b": [12.0, 12.1, 17.0, 19.6, 25.4, 21.8, 24.5],
+            "net_profit_kes_b": [0.19, 0.27, 0.89, 0.68, -0.27, 0.53, 1.22],
+            "operating_cash_flow_kes_b": [0.65, 0.92, 1.45, 0.95, 0.41, 0.88, 1.55],
+            "eps_kes": [4.62, 6.84, 22.12, 8.48, -3.33, 6.46, 30.50],
+            "dps_kes": [0.80, 0.80, 3.20, 0.80, 0.00, 0.80, 3.42],
+            "special_dps_kes": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            "directors_fees_kes_m": [28.0, 29.0, 34.0, 38.0, 42.0, 44.0, 48.0],
+            "npl_ratio_pct": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        },
+        "catalyst_calendar": {
+            "next_event": "Watu Credit / Cummins Associate Earnings & FY2025-2026 Dividend Expansion",
+            "expected_window": "1-2 Months Around Results",
+            "book_closure_est": "May / June",
+            "ex_div_drop_avg_pct": -5.5,
+            "ex_div_recovery_days": 15,
+            "dividend_raise_prob_pct": 85,
+        },
+        "forensic_annual_report": {
+            "ceo_chairman_statement": {
+                "stated_narrative": "Vijay Gidoomal highlights strong recovery from the 15-month FY2023 FX shock into KES 526M profit in FY2024 and accelerating FY2025/26 earnings.",
+                "promise_vs_delivery": "Normalized FX eliminated massive translation losses while Watu Credit & Cummins JVs compounded associate value.",
+                "truth_score": 86,
+                "skeptical_verdict": "HIDDEN FINTECH & PROPERTY GEM: Beyond TVS/Piaggio distribution, Note 15 (KES 3.05B Investment Property) and Note 22 (KES 1.24B Associates — Cummins C&G & Watu) anchor huge intrinsic NAV.",
+            },
+            "directors_section": {
+                "key_principals": ["Vijay Gidoomal (Group CEO / Controlling Family)", "Nicholas Ng'ang'a (Chair)"],
+                "insider_signal": "Tightly held family-controlled float creates explosive re-ratings whenever earnings inflect upward.",
+            },
+            "auditor_kams": {
+                "auditor": "Deloitte & Touche Kenya",
+                "opinion": "Unqualified (Clean)",
+                "key_audit_matters": ["KAM 1 (Valuation of Investment Properties & Inventory Obsolescence across Regional Branches)."],
+            },
+            "notes_cross_relations": [
+                {
+                    "relation": "Note 22 Share of Profit of Associates (Cummins & Watu) vs. Core Distribution Margin",
+                    "finding": "High-margin JV and fintech associate earnings now drive a disproportionate share of Group net profit.",
+                    "edge_type": "BULLISH_HIDDEN_RESERVE",
+                },
+            ],
+        },
+    },
+
+    "TPSE": {
+        "ticker": "TPSE",
+        "name": "TPS Eastern Africa (Serena) Plc",
+        "sector": "Commercial & Services",
+        "price_kes": 17.30,
+        "fair_value_kes": 23.50,
+        "holding_window": "2-4 Months (East Africa Luxury Tourism & Deleveraging Play)",
+        "customer_dna": (
+            "AKFED-backed luxury safari lodges and city hotels operator (Serena Hotels) spanning Kenya, Tanzania, "
+            "Uganda, Rwanda, and DRC with USD-denominated tourism revenues."
+        ),
+        "revenue_composition": {
+            "nii_pct": 70.0,
+            "nfi_pct": 30.0,
+            "high_margin_segment": "USD Safari Lodges (Maasai Mara, Serengeti, Ngorongoro, Lake Manyara — 70%)",
+            "high_volume_segment": "City Business Hotels & Conferencing (Nairobi, Kampala, Kigali — 30%)",
+        },
+        "supply_chain": {
+            "upstream_inputs": ["Hospitality Staff Payroll", "Energy/Water & Food Supplies", "USD Development Bank Debt"],
+            "downstream_buyers": ["International Luxury Safari Tourists (USD/EUR)", "Diplomatic & Corporate Conferences"],
+            "macro_sensitivities": ["Regional Tourism Arrivals & Travel Advisories", "USD/KES FX Impact on Dollar Debt"],
+        },
+        "audited_7yr": {
+            "years": YEARS,
+            "revenue_kes_b": [6.88, 1.92, 3.06, 6.66, 9.68, 10.19, 10.60],
+            "net_profit_kes_b": [0.18, -1.16, -0.63, 0.30, 0.46, 1.32, 0.95],
+            "operating_cash_flow_kes_b": [0.95, -0.48, 0.25, 1.42, 2.15, 2.45, 2.30],
+            "eps_kes": [0.99, -6.38, -3.47, 1.66, 2.21, 7.04, 5.20],
+            "dps_kes": [0.35, 0.00, 0.00, 0.00, 0.00, 0.35, 0.50],
+            "special_dps_kes": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            "directors_fees_kes_m": [26.0, 18.0, 20.0, 24.0, 28.0, 31.0, 33.0],
+            "npl_ratio_pct": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        },
+        "catalyst_calendar": {
+            "next_event": "Peak Safari Season Occupancy, USD Debt Paydown & Dividend Normalization",
+            "expected_window": "2-3 Months Around Annual / H1 Results",
+            "book_closure_est": "June / July",
+            "ex_div_drop_avg_pct": -4.5,
+            "ex_div_recovery_days": 18,
+            "dividend_raise_prob_pct": 70,
+        },
+        "forensic_annual_report": {
+            "ceo_chairman_statement": {
+                "stated_narrative": "Highlights record revenue crossing KES 10.19B in FY2024 with net profit nearly tripling to KES 1.32B as safari ADR surged.",
+                "promise_vs_delivery": "Post-COVID recovery delivered KES 2.45B EBITDA in FY2024 while KES appreciation slashed FX finance costs from KES 1.59B to KES 671M.",
+                "truth_score": 84,
+                "skeptical_verdict": "DEEP DISCOUNT TO REPLACEMENT VALUE: Trading at ~2.5x FY2024 earnings despite owning irreplaceable Serengeti/Mara/Nairobi Serena properties. Watch Note 16 USD borrowings and FY2025 profit-warning headwinds from regional unrest.",
+            },
+            "directors_section": {
+                "key_principals": ["AKFED / TPS Holdings (45%+)", "Mahmud Jan Mohamed (MD)", "Francis Okomo-Okello (Chair)"],
+                "insider_signal": "AKFED provided patient shareholder loans through COVID instead of diluting minorities at distressed prices.",
+            },
+            "auditor_kams": {
+                "auditor": "PwC Kenya",
+                "opinion": "Unqualified (Clean)",
+                "key_audit_matters": ["KAM 1 (Impairment Assessment of Goodwill & Hotel Property Revaluations across Tanzania/Uganda/DRC)."],
+            },
+            "notes_cross_relations": [
+                {
+                    "relation": "Note 10 Finance Costs Drop (KES 1.59B -> KES 0.67B) vs. Profit Surge (+188%)",
+                    "finding": "KES strengthening turned FX debt revaluation drag into a KES 879M finance income tailwind in FY2024.",
+                    "edge_type": "TURNAROUND_CATALYST",
+                },
+            ],
+        },
+    },
+
+    "SGL": {
+        "ticker": "SGL",
+        "name": "The Standard Group Plc",
+        "sector": "Commercial & Services",
+        "price_kes": 5.76,
+        "fair_value_kes": 6.50,
+        "holding_window": "High-Risk Turnaround / Rights Issue Watch Only",
+        "customer_dna": (
+            "Kenya's second-largest multimedia house (The Standard newspaper, KTN News, Radio Maisha, Spice FM, "
+            "Standard Digital), undergoing deep debt restructuring and a KES 1.5B rights issue."
+        ),
+        "revenue_composition": {
+            "nii_pct": 65.0,
+            "nfi_pct": 35.0,
+            "high_margin_segment": "Radio Maisha, Digital Advertising & Commercial Printing (35%)",
+            "high_volume_segment": "Legacy Print Newspaper Circulation & Free-to-Air TV (KTN, 65%)",
+        },
+        "supply_chain": {
+            "upstream_inputs": ["Imported Newsprint", "Editorial Payroll (Historical Arrears)", "Bank Overdrafts & Statutory Payables"],
+            "downstream_buyers": ["Government Agencies (GoK)", "Kenyan Corporates & SME Advertisers"],
+            "macro_sensitivities": ["Rights Issue Capital Injection", "GoK Ad Spend & Print Secular Decline"],
+        },
+        "audited_7yr": {
+            "years": YEARS,
+            "revenue_kes_b": [4.13, 3.09, 3.21, 2.75, 2.38, 1.84, 1.70],
+            "net_profit_kes_b": [-0.48, -0.30, -0.07, -0.86, -1.26, -1.10, -0.65],
+            "operating_cash_flow_kes_b": [0.15, -0.10, 0.12, -0.28, -0.45, -0.38, -0.15],
+            "eps_kes": [-5.96, -3.79, -0.90, -10.58, -14.27, -13.46, -7.95],
+            "dps_kes": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            "special_dps_kes": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            "directors_fees_kes_m": [24.0, 21.0, 22.0, 23.0, 22.0, 20.0, 18.0],
+            "npl_ratio_pct": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        },
+        "catalyst_calendar": {
+            "next_event": "CMA-Approved KES 1.5B Rights Issue Completion & Cost Restructuring",
+            "expected_window": "Event-Driven Restructuring",
+            "book_closure_est": "N/A (Distressed Turnaround)",
+            "ex_div_drop_avg_pct": 0.0,
+            "ex_div_recovery_days": 0,
+            "dividend_raise_prob_pct": 5,
+        },
+        "forensic_annual_report": {
+            "ceo_chairman_statement": {
+                "stated_narrative": "Focuses on radical headcount restructuring, digital pivot, and CMA-approved KES 1.5B rights issue to fix negative equity.",
+                "promise_vs_delivery": "Revenue fell 55% over 5 years (KES 4.13B -> KES 1.84B in FY2024) while cumulative losses eroded shareholder equity.",
+                "truth_score": 52,
+                "skeptical_verdict": "SEVERE GOING-CONCERN DISTRESS: Five straight years of heavy net losses (-KES 1.10B in FY2024, EPS -13.46) plus KES 242M ECL write-offs. Avoid until Rights Issue closes and cash flow turns positive.",
+            },
+            "directors_section": {
+                "key_principals": ["SNG Holdings (69.2%)", "Dr. Julius Kipngetich (Chair)", "Chaacha Mwita / Marion Gathoga (Leadership)"],
+                "insider_signal": "Anchor shareholder SNG Holdings' commitment to the Rights Issue is the sole solvency lifeline.",
+            },
+            "auditor_kams": {
+                "auditor": "PwC Kenya",
+                "opinion": "Material Uncertainty Related to Going Concern",
+                "key_audit_matters": [
+                    "KAM 1 (Going Concern — Negative Working Capital & Accumulated Losses).",
+                    "KAM 2 (Note 12(b) - Expected Credit Losses on Government & Agency Receivables).",
+                ],
+            },
+            "notes_cross_relations": [
+                {
+                    "relation": "Note 8 Revenue Contraction (-22.6% in FY24) vs. Note 12(a) Admin & Operating Costs (KES 1.89B)",
+                    "finding": "Admin expenses alone exceeded total Group revenue (KES 1.84B) in FY2024, confirming urgent need for debt/cost restructuring.",
+                    "edge_type": "FORENSIC_RED_FLAG",
                 },
             ],
         },

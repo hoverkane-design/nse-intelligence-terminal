@@ -58,10 +58,11 @@ IR_REPORT_PAGES: Dict[str, List[str]] = {
         "https://www.stanbicbank.co.ke/kenya/personal/about-us/investor-relations",
     ],
     "EABL": [
-        "https://www.eabl.com/investors/financial-results",
+        "https://www.eabl.com/en/investors/annual-reports",
+        "https://www.eabl.com/en/investors/financial-results",
     ],
     "BRIT": [
-        "https://ke.britam.com/about-us/investor-relations/financial-statements",
+        "https://www.britam.com/investor-relations/annual-reports",
     ],
     "SASN": [
         "https://www.sasini.co.ke/investor-relations/",
@@ -71,16 +72,82 @@ IR_REPORT_PAGES: Dict[str, List[str]] = {
         "https://www.kengen.co.ke/index.php/investors/reports.html",
     ],
     "KPLC": [
-        "https://www.kplc.co.ke/category/view/50/annual-reports",
+        "https://kplc.co.ke/annual-reports",
+        "https://www.kplc.co.ke/investor-relations",
     ],
     "CTUM": [
-        "https://centum.co.ke/investor-relations/financial-reports/",
+        "https://centum.co.ke/investor-relations/",
     ],
     "KUKZ": [
-        "https://www.kakuzi.co.ke/investor-relations/",
+        "https://www.kakuzi.co.ke/company-reports",
+        "https://www.kakuzi.co.ke/investor-relations",
     ],
     "BAT": [
-        "https://www.batkenya.com/investor-relations/financial-results",
+        "https://www.batkenya.com/investors-and-reporting/financial-sustainability-reports/",
+    ],
+    "BKG": [
+        "https://bkgroup.rw/reporting-center",
+    ],
+    "CARB": [
+        "https://carbacid.com/",
+    ],
+    "CIC": [
+        "https://www.cicinsurancegroup.com/investor-relations/",
+    ],
+    "HFCK": [
+        "https://hfcb.co.ke/investor-relations",
+    ],
+    "JUB": [
+        "https://jubilee.group/investor-relations/annual-reports/",
+        "https://jubilee.group/investor-relations/financial-reports/",
+    ],
+    "KAPC": [
+        "https://www.williamsontea.com/",
+    ],
+    "KNRE": [
+        "https://www.kenyare.co.ke/investor-relations/agm/annual-reports",
+    ],
+    "KPC": [
+        "https://kpcweb-hvgah7bracfrg8ft.ukwest-01.azurewebsites.net/annual-reports/",
+        "https://www.kpc.co.ke/investor-relations/ir-financials/",
+    ],
+    "LBTY": [
+        "https://www.libertykenya.co.ke/investor-relations/financial-reports",
+    ],
+    "NMG": [
+        "https://www.nationmedia.com/investor-relations/financial-reports/",
+    ],
+    "NSE": [
+        "https://www.nse.co.ke/annual-reports/",
+        "https://www.nse.co.ke/financial-results/",
+    ],
+    "SKL": [
+        "https://skl.co.ke/investor-documents",
+    ],
+    "TOTL": [
+        "https://totalenergies.ke/about-us/shareholder-information/financials",
+    ],
+    "BOC": [
+        "https://www.boc.co.ke/our-business/investor-relations",
+    ],
+    "CRWN": [
+        "https://www.crownpaints.co.ke/about?tab=report",
+    ],
+    "PORT": [
+        "https://eastafricanportland.com/finance/reports",
+    ],
+    "CGEN": [
+        "https://cargen.com/investor-relations/",
+        "https://cargen.com/financial-reports/",
+    ],
+    "TPSE": [
+        "https://www.serenahotels.com/about-us/governance",
+    ],
+    "SGL": [
+        "https://www.standardmedia.co.ke/corporate/investors",
+    ],
+    "UNGA": [
+        "https://ungagroup.com/investor-relations/",
     ],
 }
 

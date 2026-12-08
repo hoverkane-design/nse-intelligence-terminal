@@ -15,6 +15,7 @@ Uses PyMuPDF (`pymupdf` / `fitz`) with `pypdf` fallback + SQLite FTS5 to:
 
 from __future__ import annotations
 
+import json
 import os
 import re
 import sqlite3
@@ -24,6 +25,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 PDF_DIR = BASE_DIR / "data" / "pdf_reports"
+OCR_CACHE_DIR = PDF_DIR / "ocr_cache"
 INDEX_DB_PATH = PDF_DIR / "pdf_notes_index.db"
 
 # Heuristic threshold: real official corporate annual reports are > 50 KB
@@ -58,8 +60,22 @@ TOPIC_KEYWORDS: Dict[str, List[str]] = {
 }
 
 
+def _load_ocr_cache(pdf_path: Path) -> Dict[int, str]:
+    """Load per-page OCR text cache if present in `data/pdf_reports/ocr_cache/`."""
+    cache_file = OCR_CACHE_DIR / f"{pdf_path.name}.ocr.json"
+    if not cache_file.exists():
+        return {}
+    try:
+        raw = json.loads(cache_file.read_text(encoding="utf-8"))
+        return {int(k): str(v) for k, v in raw.items() if v}
+    except Exception:
+        return {}
+
+
 def _extract_pages_text(pdf_path: Path) -> List[Tuple[int, str]]:
-    """Extract (1-based page_number, clean_text) using PyMuPDF (fast) with pypdf fallback."""
+    """Extract (1-based page_number, clean_text) using PyMuPDF (fast) with pypdf fallback + OCR cache merge."""
+    ocr_cache = _load_ocr_cache(pdf_path)
+
     for mod_name in ("pymupdf", "fitz"):
         try:
             mod = __import__(mod_name)
@@ -67,6 +83,8 @@ def _extract_pages_text(pdf_path: Path) -> List[Tuple[int, str]]:
             with mod.open(str(pdf_path)) as doc:
                 for i, page in enumerate(doc, start=1):
                     txt = page.get_text("text") or ""
+                    if len(txt.strip()) < 25 and i in ocr_cache:
+                        txt = ocr_cache[i]
                     pages.append((i, txt))
             if pages:
                 return pages
@@ -83,6 +101,8 @@ def _extract_pages_text(pdf_path: Path) -> List[Tuple[int, str]]:
                 txt = page.extract_text() or ""
             except Exception:
                 txt = ""
+            if len(txt.strip()) < 25 and i in ocr_cache:
+                txt = ocr_cache[i]
             pages.append((i, txt))
         if pages:
             return pages
@@ -222,7 +242,7 @@ class PDFNoteIndexer:
         pages = _extract_pages_text(pdf_path)
         if len(pages) == 0:
             source_type = "UNREADABLE_PDF"
-        elif stat.st_size >= OFFICIAL_PDF_MIN_BYTES and len(pages) >= 5 and "7Yr_Audited_Annual_Report" not in fname:
+        elif stat.st_size >= OFFICIAL_PDF_MIN_BYTES and len(pages) >= 1 and "7Yr_Audited_Annual_Report" not in fname:
             source_type = "VERIFIED_OFFICIAL_PDF"
         else:
             source_type = "GENERATED_DOSSIER_PDF"
@@ -233,10 +253,12 @@ class PDFNoteIndexer:
             conn.execute("DELETE FROM pdf_pages_fts WHERE filename = ?", (fname,))
 
             note_count = 0
+            text_pages = 0
             for page_num, text in pages:
                 clean = re.sub(r"[ \t]+", " ", text).strip()
                 if not clean:
                     continue
+                text_pages += 1
                 heading = _detect_note_heading(clean)
                 if heading:
                     note_count += 1
@@ -277,15 +299,33 @@ class PDFNoteIndexer:
             "ticker": sym,
             "source_type": source_type,
             "pages": len(pages),
+            "text_pages": text_pages,
             "detected_notes": note_count,
         }
 
     def sync_all_pdfs(self, official_only: bool = False) -> List[Dict[str, Any]]:
-        """Scan `data/pdf_reports/` and ensure all PDFs are indexed."""
+        """Scan `data/pdf_reports/` and ensure all PDFs are indexed (and prune deleted files)."""
         if not self.pdf_dir.exists():
             return []
+        on_disk_files = sorted(self.pdf_dir.glob("*.pdf"))
+        on_disk_names = {p.name for p in on_disk_files}
+
+        # Prune stale index entries for PDFs removed from disk
+        if not official_only:
+            with self._connect() as conn:
+                indexed_names = [
+                    r[0] for r in conn.execute("SELECT filename FROM indexed_pdfs").fetchall()
+                ]
+                stale = [fn for fn in indexed_names if fn not in on_disk_names]
+                for fn in stale:
+                    conn.execute("DELETE FROM indexed_pdfs WHERE filename = ?", (fn,))
+                    conn.execute("DELETE FROM pdf_pages WHERE filename = ?", (fn,))
+                    conn.execute("DELETE FROM pdf_pages_fts WHERE filename = ?", (fn,))
+                if stale:
+                    conn.commit()
+
         results = []
-        for pdf_file in sorted(self.pdf_dir.glob("*.pdf")):
+        for pdf_file in on_disk_files:
             if official_only and pdf_file.stat().st_size < OFFICIAL_PDF_MIN_BYTES:
                 continue
             results.append(self.index_single_pdf(pdf_file))
@@ -300,7 +340,7 @@ class PDFNoteIndexer:
                 SELECT filename, source_type, file_size, page_count, indexed_at
                 FROM indexed_pdfs
                 WHERE ticker = ?
-                ORDER BY CASE WHEN source_type = 'VERIFIED_OFFICIAL_PDF' THEN 0 ELSE 1 END, file_size DESC
+                ORDER BY CASE WHEN source_type = 'VERIFIED_OFFICIAL_PDF' THEN 0 ELSE 1 END, filename DESC
                 """,
                 (sym,),
             ).fetchall()
@@ -310,13 +350,13 @@ class PDFNoteIndexer:
                 SELECT filename, source_type, page_num, note_heading
                 FROM pdf_pages
                 WHERE ticker = ? AND note_heading != ''
-                ORDER BY CASE WHEN source_type = 'VERIFIED_OFFICIAL_PDF' THEN 0 ELSE 1 END, page_num ASC
-                LIMIT 40
+                ORDER BY CASE WHEN source_type = 'VERIFIED_OFFICIAL_PDF' THEN 0 ELSE 1 END, filename DESC, page_num ASC
+                LIMIT 50
                 """,
                 (sym,),
             ).fetchall()
 
-        has_official = any(f[1] == "VERIFIED_OFFICIAL_PDF" and int(f[3]) >= 5 for f in files)
+        has_official = any(f[1] == "VERIFIED_OFFICIAL_PDF" and int(f[3]) >= 1 for f in files)
         return {
             "ticker": sym,
             "has_official_pdf": has_official,
@@ -387,6 +427,10 @@ class PDFNoteIndexer:
         uniq_terms = list(dict.fromkeys(terms))[:14]
         fts_expr = " OR ".join(f'"{t}"' for t in uniq_terms)
 
+        # Check if user explicitly asked for a specific year (e.g. "2022" or "FY23")
+        req_years = set(re.findall(r"\b(201[6-9]|202[0-6])\b", raw_q))
+        fetch_k = max(limit * 10, 50)
+
         rows = []
         with self._connect() as conn:
             try:
@@ -404,20 +448,57 @@ class PDFNoteIndexer:
                     ORDER BY CASE WHEN source_type = 'VERIFIED_OFFICIAL_PDF' THEN 0 ELSE 1 END, rank ASC
                     LIMIT ?
                     """,
-                    (sym, fts_expr, limit),
+                    (sym, fts_expr, fetch_k),
                 ).fetchall()
             except sqlite3.OperationalError:
                 rows = []
 
+        # Re-rank candidates: VERIFIED_OFFICIAL_PDF first, then requested year (if any) or recency + BM25
+        # Note: SQLite FTS5 bm25() returns negative scores (more negative = better match).
+        def _score_row(r: Tuple[Any, ...]) -> Tuple[int, float]:
+            fname, src_type, _page_num, heading, _excerpt, bm25_rank = r
+            is_dossier = 0 if src_type == "VERIFIED_OFFICIAL_PDF" else 1
+            yr_m = re.search(r"(201[6-9]|202[0-6])", fname)
+            yr = int(yr_m.group(1)) if yr_m else 2015
+            yr_str = str(yr)
+
+            score = float(bm25_rank or 0.0)
+            # Slight bonus when page has a detected Financial Statement Note heading
+            if heading:
+                score -= 0.45
+            if req_years:
+                if yr_str in req_years:
+                    score -= 6.0
+            else:
+                # Favor newer annual reports (e.g. 2025/2026 over 2018/2019) while respecting strong BM25 hits
+                score -= (yr - 2015) * 0.55
+            return (is_dossier, score)
+
+        ranked_rows = sorted(rows, key=_score_row)
+
+        # Keep top results, capping duplicates from the same page
+        seen_pages = set()
+        selected_rows = []
+        for r in ranked_rows:
+            key = (r[0], int(r[2]))
+            if key in seen_pages:
+                continue
+            seen_pages.add(key)
+            selected_rows.append(r)
+            if len(selected_rows) >= limit:
+                break
+
         citations: List[Dict[str, Any]] = []
-        for fname, src_type, page_num, heading, excerpt, _rank in rows:
+        for fname, src_type, page_num, heading, excerpt, _rank in selected_rows:
             clean_quote = re.sub(r"\s+", " ", excerpt or "").strip()
+            yr_m = re.search(r"(201[6-9]|202[0-6])", fname)
+            yr_tag = f" ({yr_m.group(1)})" if yr_m else ""
             citations.append(
                 {
                     "filename": fname,
                     "source_type": src_type,
                     "badge": (
-                        f"VERIFIED AUDITED PDF • p. {page_num}"
+                        f"VERIFIED AUDITED PDF{yr_tag} • p. {page_num}"
                         if src_type == "VERIFIED_OFFICIAL_PDF"
                         else f"7-Yr Forensic Dossier • p. {page_num}"
                     ),

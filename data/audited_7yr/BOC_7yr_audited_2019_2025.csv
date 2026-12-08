@@ -1,0 +1,8 @@
+ticker,name,sector,year,revenue_kes_b,net_profit_kes_b,operating_cash_flow_kes_b,eps_kes,dps_kes,special_dps_kes,total_dps_kes,directors_fees_kes_m,npl_ratio_pct,ocf_to_net_profit_ratio,payout_ratio_pct
+BOC,BOC Kenya Plc,Manufacturing & Allied,2019,0.98,0.06,0.18,2.86,2.35,0.0,2.35,16.0,0.0,3.0,82.2
+BOC,BOC Kenya Plc,Manufacturing & Allied,2020,1.1,0.1,0.21,5.21,4.15,0.0,4.15,17.0,0.0,2.1,79.7
+BOC,BOC Kenya Plc,Manufacturing & Allied,2021,1.38,0.11,0.25,5.55,4.4,0.0,4.4,18.0,0.0,2.27,79.3
+BOC,BOC Kenya Plc,Manufacturing & Allied,2022,1.36,0.15,0.26,7.62,6.05,0.0,6.05,19.0,0.0,1.73,79.4
+BOC,BOC Kenya Plc,Manufacturing & Allied,2023,1.24,0.2,0.29,10.14,6.05,0.0,6.05,21.0,0.0,1.45,59.7
+BOC,BOC Kenya Plc,Manufacturing & Allied,2024,1.2,0.21,0.32,10.84,8.65,0.0,8.65,22.5,0.0,1.52,79.8
+BOC,BOC Kenya Plc,Manufacturing & Allied,2025,1.43,0.31,0.41,16.0828,12.85,0.0,12.85,24.0,0.0,1.32,79.9

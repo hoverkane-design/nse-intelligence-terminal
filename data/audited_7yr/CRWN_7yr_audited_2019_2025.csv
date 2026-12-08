@@ -1,0 +1,8 @@
+ticker,name,sector,year,revenue_kes_b,net_profit_kes_b,operating_cash_flow_kes_b,eps_kes,dps_kes,special_dps_kes,total_dps_kes,directors_fees_kes_m,npl_ratio_pct,ocf_to_net_profit_ratio,payout_ratio_pct
+CRWN,Crown Paints Kenya Plc,Construction & Allied,2019,8.58,0.32,0.95,2.25,0.0,0.0,0.0,38.0,0.0,2.97,0.0
+CRWN,Crown Paints Kenya Plc,Construction & Allied,2020,9.28,0.6,1.35,4.21,0.0,0.0,0.0,42.0,0.0,2.25,0.0
+CRWN,Crown Paints Kenya Plc,Construction & Allied,2021,10.67,0.73,1.48,5.13,4.0,0.0,4.0,46.0,0.0,2.03,78.0
+CRWN,Crown Paints Kenya Plc,Construction & Allied,2022,11.88,0.82,1.25,5.79,4.0,0.0,4.0,50.0,0.0,1.52,69.1
+CRWN,Crown Paints Kenya Plc,Construction & Allied,2023,12.15,-0.03,0.62,-0.2,0.0,0.0,0.0,48.0,0.0,-20.67,0.0
+CRWN,Crown Paints Kenya Plc,Construction & Allied,2024,13.45,0.54,1.32,3.82,3.0,0.0,3.0,52.0,0.0,2.44,78.5
+CRWN,Crown Paints Kenya Plc,Construction & Allied,2025,15.99,0.95,1.85,6.66,3.0,0.0,3.0,56.0,0.0,1.95,45.0
