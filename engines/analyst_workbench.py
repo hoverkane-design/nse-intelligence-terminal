@@ -23,6 +23,7 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from typing import Any, Dict, List, Optional, Tuple
 
+from engines.pdf_deep_qa import match_deep_concept, run_deep_pdf_qa
 from engines.pdf_note_indexer import get_pdf_indexer
 from engines.subsidiary_tree import get_subsidiary_tree, match_subsidiary_in_question
 
@@ -942,25 +943,32 @@ def answer_analyst_question(
                 break
         return ev
 
-    def _wrap(res: Dict[str, Any]) -> Dict[str, Any]:
-        ev_bullets = _extract_pdf_evidence_bullets(pdf_citations)
-        if ev_bullets:
-            res["bullets"] = list(res.get("bullets") or []) + ev_bullets
-        res["pdf_citations"] = pdf_citations
+    def _wrap(res: Dict[str, Any], skip_auto_ev: bool = False) -> Dict[str, Any]:
+        if not skip_auto_ev:
+            ev_bullets = _extract_pdf_evidence_bullets(pdf_citations)
+            if ev_bullets:
+                res["bullets"] = list(res.get("bullets") or []) + ev_bullets
+        res["pdf_citations"] = res.get("pdf_citations") or pdf_citations
+        res["evidence_blocks"] = res.get("evidence_blocks") or []
         res["source_tag"] = source_tag
         res["has_official_pdf"] = has_official
         return res
 
-    # Check Subsidiary / Regional Unit questions FIRST (e.g. "KCB Tanzania how much money did the sub make?")
+    # 1. Check Subsidiary / Regional Unit questions FIRST (e.g. "KCB Tanzania how much money did the sub make?")
     sub_hit = match_subsidiary_in_question(ticker, question, company)
     if sub_hit is not None:
         tree = sub_hit["tree"]
         matched = sub_hit["matched_sub"]
         if matched is not None:
-            # Search indexed PDFs specifically for this subsidiary name!
-            sub_cits = indexer.search_citations(ticker, f"{matched['name']} {matched['country']} segment profit", limit=4)
-            if sub_cits:
-                pdf_citations = sub_cits
+            sub_deep = run_deep_pdf_qa(
+                ticker,
+                f"{matched['name']} {matched['country']} segment profit revenue",
+                company,
+                concept=None,
+                limit_pages=3,
+            )
+            if sub_deep.get("pdf_citations"):
+                pdf_citations = sub_deep["pdf_citations"]
             bullets = [
                 f"Subsidiary: {matched['name']} ({matched['country']}) — Ownership: {matched['ownership_pct']}% | Status: {matched['status']}",
                 f"Estimated Annual Net Profit (PAT): KES {matched['pat_kes_b']:+.2f}B (KES {matched['pat_kes_m']:+,.0f}M) — {matched['pat_share_pct']}% of {ticker} Group Profit | YoY: {matched['yoy_pat_pct']:+.1f}%",
@@ -974,7 +982,8 @@ def answer_analyst_question(
                 "verdict": f"{matched['name']} made ~KES {matched['pat_kes_b']:+.2f}B PAT ({matched['pat_share_pct']}% of {ticker} Group profit, {matched['yoy_pat_pct']:+.1f}% YoY).",
                 "bullets": bullets,
                 "matched_subsidiary": matched,
-            })
+                "evidence_blocks": sub_deep.get("evidence_blocks") or [],
+            }, skip_auto_ev=bool(sub_deep.get("evidence_blocks")))
         else:
             bullets = [
                 f"{tree['group_name']} operates {tree['subsidiary_count']} key subsidiaries/divisions across {', '.join(tree['countries'])} (Group PAT: KES {tree['group_pat_kes_b']:.2f}B)."
@@ -1000,7 +1009,19 @@ def answer_analyst_question(
     )
     handbook = SECTOR_HANDBOOK_LENS.get(sector, SECTOR_HANDBOOK_LENS["Manufacturing & Allied"])
 
-    # Direct Specific-Metric & Year Lookup (e.g. "what is 2024 ocf", "2023 net profit", "2024 eps", "2025 total operating income")
+    # Detect whether this question targets a broad Handbook meta-view vs a specific deep-PDF sector checklist metric
+    is_broad_meta = any(
+        p in q for p in (
+            "business model", "how does it make money", "how does this", "economic engine",
+            "red flag", "earnings quality", "shenanigan",
+            "bear case", "what can go wrong", "what could go wrong", "short seller", "disconfirm",
+            "how should i value", "valuation model", "valuation framework", "investment memo",
+            "should i buy", "buy or sell", "confluence",
+        )
+    )
+    deep_concept = match_deep_concept(question, sector)
+
+    # 2. Direct Specific-Metric & Year Lookup (e.g. "what is 2024 ocf", "2023 net profit", "2024 eps", "2025 total operating income")
     a7 = company.get("audited_7yr", {})
     years_arr = [int(y) for y in (a7.get("years") or [])]
     req_years = [int(y) for y in re.findall(r"\b(201[8-9]|202[0-6])\b", q)]
@@ -1010,13 +1031,12 @@ def answer_analyst_question(
             req_years.append(y_num)
 
     METRIC_DEFS = [
-        ("operating_cash_flow_kes_b", "Operating Cash Flow (OCF)", "KES {:.2f}B", r"\b(ocf|operating\s*cash\s*flow|cash\s*flow\s*from\s*operating|operating\s*cash|cash\s*flow|cash\s*generated)\b", "statement of cash flows operating activities cash generated from operations"),
-        ("revenue_kes_b", topline_lbl, "KES {:.2f}B", r"\b(revenue|turnover|sales|top\s*line|operating\s*income|total\s*income|nii|net\s*interest\s*income|gwp|premiums?)\b", "net interest income fee and commission total operating income" if is_bank else "statement of profit or loss revenue"),
+        ("operating_cash_flow_kes_b", "Operating Cash Flow (OCF)", "KES {:.2f}B", r"\b(ocf|operating\s*cash\s*flow|cash\s*flow\s*from\s*operating|operating\s*cash|cash\s*generated\s*from\s*operations)\b", "statement of cash flows operating activities cash generated from operations"),
+        ("revenue_kes_b", topline_lbl, "KES {:.2f}B", r"\b(revenue|turnover|sales|top\s*line|total\s*operating\s*income|total\s*income)\b", "net interest income fee and commission total operating income" if is_bank else "statement of profit or loss revenue"),
         ("net_profit_kes_b", "Net Profit (PAT)", "KES {:.2f}B", r"\b(pat|net\s*profit|profit\s*after\s*tax|net\s*income|bottom\s*line)\b", "statement of profit or loss profit for the year"),
         ("eps_kes", "Earnings Per Share (EPS)", "KES {:.2f}/sh", r"\b(eps|earnings\s*per\s*share)\b", "earnings per share"),
         ("dps_kes", "Dividend Per Share (DPS)", "KES {:.2f}/sh", r"\b(dps|dividend\s*per\s*share)\b", "dividends per share proposed dividend"),
-        ("directors_fees_kes_m", "Directors' Fees & Emoluments", "KES {:.1f}M", r"\b(director[s']?\s*fees|emoluments|directors\s*remuneration)\b", "directors remuneration emoluments"),
-        ("npl_ratio_pct", "Non-Performing Loan (NPL) Ratio", "{:.1f}%", r"\b(npl|non[\-\s]performing|bad\s*loans)\b", "non-performing loans stage 3 expected credit loss"),
+        ("directors_fees_kes_m", "Directors' Fees & Emoluments", "KES {:.1f}M", r"\b(director[s']?\s*fees)\b", "directors remuneration emoluments"),
     ]
 
     matched_metric = None
@@ -1025,22 +1045,32 @@ def answer_analyst_question(
             matched_metric = (field_key, label, fmt, pdf_q)
             break
 
-    # Trigger direct metric lookup when asking for OCF/EPS/NPL/Directors' fees directly, OR any metric with a specific year / "what is"
-    is_direct_metric_q = matched_metric is not None and not any(w in q for w in ("business model", "how does", "red flag", "checklist", "kpi")) and (
-        bool(req_years)
-        or matched_metric[0] in ("operating_cash_flow_kes_b", "eps_kes", "directors_fees_kes_m", "npl_ratio_pct")
-        or any(p in q for p in ("what is", "what was", "how much", "show me", "history", "trend", "table"))
+    # Trigger direct 7-yr metric lookup ONLY when user asks for a specific year or pure headline metric (not when a deep sector concept like CASA/Stage 3/Combined Ratio/Biological Assets/Capex matches)
+    is_direct_metric_q = (
+        matched_metric is not None
+        and not is_broad_meta
+        and (deep_concept is None or matched_metric[0] == "operating_cash_flow_kes_b" or bool(req_years))
+        and (
+            bool(req_years)
+            or matched_metric[0] in ("operating_cash_flow_kes_b", "eps_kes", "dps_kes", "directors_fees_kes_m")
+            or any(p in q for p in ("what is", "what was", "how much", "history", "trend", "table"))
+        )
     )
     if is_direct_metric_q and matched_metric is not None and years_arr:
         field_key, label, fmt, pdf_q = matched_metric
         vals = a7.get(field_key) or []
         spec_dps = a7.get("special_dps_kes") or [0.0] * len(years_arr)
 
-        # Search indexed PDFs specifically for this metric + requested year(s)!
         yr_str_q = " ".join(str(y) for y in req_years)
-        metric_cits = indexer.search_citations(ticker, f"{yr_str_q} {pdf_q}".strip(), limit=5)
-        if metric_cits:
-            pdf_citations = metric_cits
+        deep_metric = run_deep_pdf_qa(
+            ticker,
+            f"{yr_str_q} {pdf_q}".strip(),
+            company,
+            concept=None,
+            limit_pages=3,
+        )
+        if deep_metric.get("pdf_citations"):
+            pdf_citations = deep_metric["pdf_citations"]
 
         focus_years = req_years if req_years else [years_arr[-1]]
         bullets: List[str] = []
@@ -1073,9 +1103,8 @@ def answer_analyst_question(
                 verdict_parts.append(f"FY{fy} {label}: {val_str}{yoy_str}")
                 bullets.append(f"FY{fy} {label} (7-Yr Audited Dataset): {val_str}{yoy_str}{extra}")
             else:
-                bullets.append(f"FY{fy} is outside the 2019–2025 summary CSV range — see verbatim audited PDF citations below directly from {ticker}'s official {fy} report.")
+                bullets.append(f"FY{fy} is outside the 2019–2025 summary CSV range — see verbatim audited PDF extracts below directly from {ticker}'s official {fy} report.")
 
-        # Include compact 7-year history line for context
         hist_str = " | ".join(f"{yr}: {fmt.format(float(vals[i]))}" for i, yr in enumerate(years_arr) if i < len(vals))
         bullets.append(f"Full 7-Year {label} Trend: {hist_str}")
 
@@ -1084,15 +1113,47 @@ def answer_analyst_question(
             "title": f"{ticker} ({name}) — {label}" + (f" ({', '.join('FY'+str(y) for y in focus_years)})" if focus_years else ""),
             "verdict": " | ".join(verdict_parts) if verdict_parts else f"See verbatim {ticker} audited PDF extracts below for {', '.join(str(y) for y in focus_years)} {label}.",
             "bullets": bullets,
-        })
+            "evidence_blocks": deep_metric.get("evidence_blocks") or [],
+        }, skip_auto_ev=bool(deep_metric.get("evidence_blocks")))
 
-    # === HANDBOOK ANALYST ROUTES (aligned to Kenyan Equity Fundamental Analysis Handbook) ===
+    # 3. DEEP 11-SECTOR CHECKLIST & FORENSIC PDF EVIDENCE ENGINE (extracts exact audited numbers/tables!)
+    if deep_concept is not None and not is_broad_meta:
+        deep_res = run_deep_pdf_qa(ticker, question, company, concept=deep_concept, limit_pages=4)
+        # Blend structured debt/lender schedule when asking about borrowings/lenders
+        if deep_concept["id"] == "universal_debt_schedule":
+            debt_bullets = [
+                f"Structured Debt Snapshot: Total Debt KES {debt['total_debt_kes_m']:,.0f}M | Cash KES {debt['cash_kes_m']:,.0f}M | Net Debt KES {debt['net_debt_kes_m']:,.0f}M | Est. ICR {debt['interest_coverage_x']}x | FX Debt {debt['fx_debt_pct']}%",
+                f"Credit Verdict: {debt['credit_verdict']}",
+            ]
+            for ld in debt["lenders"][:3]:
+                debt_bullets.append(
+                    f"Key Facility: {ld['lender']} — KES {ld['amount_kes_m']:,.0f}M ({ld['currency']}) @ {ld['rate']} | Matures {ld['maturity']}"
+                )
+            deep_res["bullets"] = debt_bullets + list(deep_res.get("bullets") or [])
+            deep_res["lenders"] = debt["lenders"]
+        # Blend banking NPL 7-yr trend when asking about Stage 1/2/3 NPLs
+        elif deep_concept["id"] == "bank_npl_staging" and is_bank and a7.get("npl_ratio_pct"):
+            npl_vals = a7.get("npl_ratio_pct") or []
+            npl_hist = " | ".join(f"{yr}: {float(npl_vals[i]):.1f}%" for i, yr in enumerate(years_arr) if i < len(npl_vals))
+            deep_res["bullets"] = [f"7-Year Audited Gross NPL Ratio Trend: {npl_hist}"] + list(deep_res.get("bullets") or [])
+        # Blend governance principals when asking about top 10 shareholders / directors remuneration
+        elif deep_concept["id"] == "universal_governance_owners":
+            ds = forensic.get("directors_section", {})
+            gov_pre = [
+                f"Key Principals & Anchors: {', '.join(ds.get('key_principals') or [])}",
+                f"Director Pay vs Profit Alignment: 2-Yr PAT {fm.get('pat_growth_2yr_pct', 0):+.1f}% vs Directors' Fees {fm.get('dfee_growth_2yr_pct', 0):+.1f}% (Spread: {fm.get('governance_spread_pct', 0):+.1f}%).",
+            ]
+            deep_res["bullets"] = gov_pre + list(deep_res.get("bullets") or [])
+        return _wrap(deep_res, skip_auto_ev=True)
+
+    # === HANDBOOK ANALYST META-ROUTES (enriched with real extracted PDF evidence blocks!) ===
 
     # A. BUSINESS MODEL & ECONOMIC ENGINE ("what is the business model", "how does it make money", "moat", "segments")
     if any(w in q for w in ["business model", "how does", "make money", "earn money", "economic engine", "what does", "moat", "competitive", "segment", "customers", "products"]):
-        bm_cits = indexer.search_citations(ticker, "segment reporting operating segments principal activities revenue net interest income", limit=5)
-        if bm_cits:
-            pdf_citations = bm_cits
+        bm_q = "net interest income fee and commission segment reporting" if is_bank else "segment reporting operating segments principal activities revenue"
+        bm_deep = run_deep_pdf_qa(ticker, bm_q, company, concept=None, limit_pages=3)
+        if bm_deep.get("pdf_citations"):
+            pdf_citations = bm_deep["pdf_citations"]
         rc = company.get("revenue_composition", {})
         sc = company.get("supply_chain", {})
         mix_lbl = f"NII {rc.get('nii_pct', 0)}% / NFI {rc.get('nfi_pct', 0)}%" if is_bank else f"Primary {rc.get('nii_pct', 0)}% / Secondary {rc.get('nfi_pct', 0)}%"
@@ -1110,13 +1171,14 @@ def answer_analyst_question(
             "title": f"How {ticker} ({name}) Actually Makes Money",
             "verdict": f"{sector} Model ({mix_lbl}): {rc.get('high_margin_segment', company.get('customer_dna', '')[:120])}",
             "bullets": bullets,
-        })
+            "evidence_blocks": bm_deep.get("evidence_blocks") or [],
+        }, skip_auto_ev=bool(bm_deep.get("evidence_blocks")))
 
     # B. EARNINGS QUALITY, ACCOUNTING FORENSICS & RED FLAGS
     if any(w in q for w in ["red flag", "earnings quality", "forensic", "shenanigan", "reconcile", "cash conversion", "one-off", "fair value", "audit", "kam", "accounting"]):
-        fq_cits = indexer.search_citations(ticker, "independent auditor key audit matters impairment related party operating activities", limit=5)
-        if fq_cits:
-            pdf_citations = fq_cits
+        fq_deep = run_deep_pdf_qa(ticker, "key audit matters independent auditor impairment related party", company, concept=None, limit_pages=3)
+        if fq_deep.get("pdf_citations"):
+            pdf_citations = fq_deep["pdf_citations"]
         aud = forensic.get("auditor_kams", {})
         ceo = forensic.get("ceo_chairman_statement", {})
         notes_rel = forensic.get("notes_cross_relations", [])
@@ -1135,13 +1197,14 @@ def answer_analyst_question(
             "title": f"{ticker} ({name}) — Forensic Audit & Red-Flag Screen",
             "verdict": f"Auditor: {aud.get('auditor', 'N/A')} ({aud.get('opinion', 'Clean')}) | Cash Conv: {fm.get('cash_conversion_25', 0)}x | Truth Score: {ceo.get('truth_score', 80)}/100",
             "bullets": bullets,
-        })
+            "evidence_blocks": fq_deep.get("evidence_blocks") or [],
+        }, skip_auto_ev=bool(fq_deep.get("evidence_blocks")))
 
     # C. BEAR CASE, RISKS, STRESS TEST & THESIS CHALLENGE
     if any(w in q for w in ["bear case", "what can go wrong", "what could go wrong", "risk", "challenge", "disconfirm", "short seller", "prove", "wrong", "downside", "stress test", "threat"]):
-        rk_cits = indexer.search_citations(ticker, "financial risk management contingent liabilities litigation going concern impairment", limit=5)
-        if rk_cits:
-            pdf_citations = rk_cits
+        rk_deep = run_deep_pdf_qa(ticker, "financial risk management contingent liabilities litigation going concern impairment", company, concept=None, limit_pages=3)
+        if rk_deep.get("pdf_citations"):
+            pdf_citations = rk_deep["pdf_citations"]
         sc = company.get("supply_chain", {})
         ceo = forensic.get("ceo_chairman_statement", {})
         aud = forensic.get("auditor_kams", {})
@@ -1158,16 +1221,16 @@ def answer_analyst_question(
             "title": f"What Could Prove a {ticker} ({name}) Thesis Wrong?",
             "verdict": f"Key Risks: {', '.join((sc.get('macro_sensitivities') or ['Macro/Execution'])[:2])} | Stop: {company.get('invalidation_label') or 'See 1D Structure'}",
             "bullets": bullets,
-        })
+            "evidence_blocks": rk_deep.get("evidence_blocks") or [],
+        }, skip_auto_ev=bool(rk_deep.get("evidence_blocks")))
 
     # D. GOVERNANCE, OWNERSHIP, DIRECTORS & RELATED PARTIES
     if any(w in q for w in ["governance", "director", "board", "owner", "shareholder", "related part", "insider", "management", "promise", "who owns", "who controls"]):
-        gov_cits = indexer.search_citations(ticker, "major shareholders top ten directors remuneration related party transactions", limit=5)
-        if gov_cits:
-            pdf_citations = gov_cits
+        gov_deep = run_deep_pdf_qa(ticker, "major shareholders top ten directors remuneration related party transactions", company, concept=None, limit_pages=3)
+        if gov_deep.get("pdf_citations"):
+            pdf_citations = gov_deep["pdf_citations"]
         ds = forensic.get("directors_section", {})
         ceo = forensic.get("ceo_chairman_statement", {})
-        ft = company.get("family_tree", {})
         bullets = [
             f"Controlling Shareholders & Key Principals: {', '.join(ds.get('key_principals') or [])}",
             f"Insider Alignment Signal: {ds.get('insider_signal', '')}",
@@ -1180,13 +1243,14 @@ def answer_analyst_question(
             "title": f"{ticker} ({name}) — Ownership, Board & Related-Party Read",
             "verdict": f"Principals: {', '.join((ds.get('key_principals') or ['See AR'])[:3])} | Truth Score {ceo.get('truth_score', 80)}/100",
             "bullets": bullets,
-        })
+            "evidence_blocks": gov_deep.get("evidence_blocks") or [],
+        }, skip_auto_ev=bool(gov_deep.get("evidence_blocks")))
 
     # E. SECTOR KPIs, CHECKLIST & VALUATION MODEL SELECTION
-    if any(w in q for w in ["kpi", "checklist", "what to check", "what to analyse", "nim", "cost of risk", "cost to income", "casa", "combined ratio", "arpu", "occupancy", "utilisation", "how to value", "valuation model", "dcf", "p/b", "sotp", "nav", "margin of safety", "memo", "investment memo"]):
-        kpi_cits = indexer.search_citations(ticker, f"{question} {' '.join(handbook['primary_kpis'][:2])}", limit=5)
-        if kpi_cits:
-            pdf_citations = kpi_cits
+    if any(w in q for w in ["kpi", "checklist", "what to check", "what to analyse", "how to value", "valuation model", "valuation framework", "dcf", "p/b", "sotp", "margin of safety", "memo", "investment memo"]):
+        kpi_deep = run_deep_pdf_qa(ticker, f"{question} {' '.join(handbook['primary_kpis'][:2])}", company, concept=None, limit_pages=3)
+        if kpi_deep.get("pdf_citations"):
+            pdf_citations = kpi_deep["pdf_citations"]
         lm = company.get("live_metrics") or {}
         tgt_pct = float(fm.get("upside_to_fair_value_pct", 0.0))
         bullets = [
@@ -1201,10 +1265,14 @@ def answer_analyst_question(
             "title": f"{ticker} ({name}) — Sector KPIs & Institutional Valuation Lens",
             "verdict": f"{sector} Valuation: {handbook['valuation_methods'][:130]}",
             "bullets": bullets,
-        })
+            "evidence_blocks": kpi_deep.get("evidence_blocks") or [],
+        }, skip_auto_ev=bool(kpi_deep.get("evidence_blocks")))
 
     # Route intent like a buy-side analyst
     if any(w in q for w in ["why", "profit", "drop", "fell", "loss", "earn", "margin", "revenue", "income", "decline", "down"]):
+        pr_deep = run_deep_pdf_qa(ticker, question, company, concept=None, limit_pages=3)
+        if pr_deep.get("pdf_citations"):
+            pdf_citations = pr_deep["pdf_citations"]
         bullets = [bridge["headline"]]
         if bridge["drop_year_note"]:
             bullets.append(bridge["drop_year_note"])
@@ -1220,9 +1288,13 @@ def answer_analyst_question(
             "verdict": bridge["headline"],
             "bullets": bullets,
             "evidence_table": bridge["waterfall"],
-        })
+            "evidence_blocks": pr_deep.get("evidence_blocks") or [],
+        }, skip_auto_ev=bool(pr_deep.get("evidence_blocks")))
 
     if any(w in q for w in ["debt", "lender", "loan", "bank", "interest", "borrow", "owe", "bond", "credit", "solven"]):
+        db_deep = run_deep_pdf_qa(ticker, question, company, concept=None, limit_pages=3)
+        if db_deep.get("pdf_citations"):
+            pdf_citations = db_deep["pdf_citations"]
         bullets = [
             f"Total Debt: KES {debt['total_debt_kes_m']:,.0f}M | Cash: KES {debt['cash_kes_m']:,.0f}M | Net Debt: KES {debt['net_debt_kes_m']:,.0f}M",
             f"Annual Finance / Interest Cost: KES {debt['annual_interest_kes_m']:,.0f}M ({debt['interest_yoy_change_pct']:+.0f}% YoY) | Est. Interest Coverage: {debt['interest_coverage_x']}x | FX Debt Exposure: {debt['fx_debt_pct']}%",
@@ -1238,9 +1310,13 @@ def answer_analyst_question(
             "verdict": debt["credit_verdict"],
             "bullets": bullets,
             "lenders": debt["lenders"],
-        })
+            "evidence_blocks": db_deep.get("evidence_blocks") or [],
+        }, skip_auto_ev=bool(db_deep.get("evidence_blocks")))
 
-    if any(w in q for w in ["dividend", "dps", "yield", "payout", "book closure", "income"]):
+    if any(w in q for w in ["dividend", "dps", "yield", "payout", "book closure"]):
+        div_deep = run_deep_pdf_qa(ticker, "proposed dividend interim final dividend per share", company, concept=None, limit_pages=3)
+        if div_deep.get("pdf_citations"):
+            pdf_citations = div_deep["pdf_citations"]
         a = company.get("audited_7yr", {})
         dps_last = float(a.get("dps_kes", [0])[-1]) + float(a.get("special_dps_kes", [0])[-1])
         eps_last = float(a.get("eps_kes", [0])[-1])
@@ -1256,7 +1332,8 @@ def answer_analyst_question(
             "title": f"{ticker} ({name}) Dividend Sustainability",
             "verdict": f"Yield {fm.get('div_yield_pct', 0)}% | Payout {fm.get('payout_ratio_pct', 0)}% | Raise Prob {cat.get('dividend_raise_prob_pct', 50)}%",
             "bullets": bullets,
-        })
+            "evidence_blocks": div_deep.get("evidence_blocks") or [],
+        }, skip_auto_ev=bool(div_deep.get("evidence_blocks")))
 
     if any(w in q for w in ["news", "headline", "latest", "happening", "catalyst", "rumor"]):
         bullets = [
@@ -1292,7 +1369,13 @@ def answer_analyst_question(
             "bullets": bullets,
         })
 
-    # Comprehensive Executive Analyst Memo (default / governance / overview / note lookup)
+    # 4. ARBITRARY SPECIFIC QUESTION -> Deep Full-Text Audited PDF Evidence Extraction!
+    is_generic_summary = (not q) or any(w in q for w in ("executive summary", "summary", "overview", "dossier", "brief"))
+    if not is_generic_summary:
+        free_deep = run_deep_pdf_qa(ticker, question, company, concept=None, limit_pages=4)
+        return _wrap(free_deep, skip_auto_ev=True)
+
+    # Comprehensive Executive Analyst Memo (only when explicitly asking for executive summary / overview)
     ceo = forensic.get("ceo_chairman_statement", {})
     aud = forensic.get("auditor_kams", {})
     bullets = [

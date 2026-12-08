@@ -24,6 +24,7 @@ Powers:
 
 from __future__ import annotations
 
+import re
 from typing import Any, Dict, List, Optional
 
 
@@ -707,62 +708,99 @@ def match_subsidiary_in_question(
     company: Dict[str, Any],
 ) -> Optional[Dict[str, Any]]:
     """
-    Detect if the user's question asks about a specific subsidiary or country
+    Detect if the user's question explicitly asks about a specific subsidiary or regional unit
     (e.g., "KCB Tanzania how much money did the sub make?", "TMB DRC", "Safaricom Ethiopia",
-    "Serengeti Breweries", "Kingdom Bank", "NBK", "Two Rivers", "Macadamia").
+    "Serengeti Breweries", "Kingdom Bank", "NBK", "Show all subsidiaries").
+    Uses strict word boundaries and never hijacks financial/sector checklist questions.
     """
     q = (question or "").strip().lower()
     if not q:
         return None
 
+    # Never hijack explicit financial/sector KPI checklist queries (e.g., RWA, Government Securities,
+    # IRA Solvency, Installed Capacity, M-PESA ARPU, Net Asset Value, Investment Properties, Going Concern)
+    if re.search(
+        r"\b(capital\s*adequacy|core\s*capital|rwa|risk[\-\s]weighted|government\s*securities|solvency|"
+        r"combined\s*ratio|biological\s*assets?|installed\s*capacity|system\s*loss|arpu|occupancy|"
+        r"net\s*asset\s*value|\bnav\b|investment\s*propert|going\s*concern|cost[\-\s]to[\-\s]income|"
+        r"casa|stage\s*[123]|receivables?\s*ageing|contingent\s*liabilit)\b",
+        q,
+    ) and not re.search(r"\b(subsidiar|how\s+much\s+(?:money\s+)?did\s+(?:the\s+)?sub)\b", q):
+        return None
+
     tree = get_subsidiary_tree(ticker, company)
     subs = tree["subsidiaries"]
 
-    # Direct country or subsidiary name token match
+    # Check if user asked generally for ALL subsidiaries / group structure
+    if re.search(r"\b(all\s+subsidiar|show\s+subsidiar|subsidiaries|group\s+structure|entities|breakdown\s+by\s+country)\b", q):
+        # Still check if they named a specific country/unit below; otherwise return full tree
+        want_all = True
+    else:
+        want_all = False
+
     best_match: Optional[Dict[str, Any]] = None
     best_score = 0
 
     aliases = {
-        "tanzania": ["tanzania", "tz", "dar", "serengeti", "sbl"],
-        "uganda": ["uganda", "ug", "ubl", "kampala", "monitor"],
-        "rwanda": ["rwanda", "rw", "bpr", "kigali"],
-        "dr congo": ["congo", "drc", "tmb", "bcdc", "equitybcdc", "kinshasa"],
-        "ethiopia": ["ethiopia", "birr", "addis"],
-        "south sudan": ["south sudan", "juba", "ssp"],
-        "burundi": ["burundi"],
-        "mauritius": ["mauritius", "bank one"],
+        "tanzania": [r"\btanzania\b", r"\bdar\s+es\s+salaam\b", r"\bserengeti\b", r"\bsbl\b"],
+        "uganda": [r"\buganda\b", r"\bubl\b", r"\bkampala\b", r"\bmonitor\s+publications?\b"],
+        "rwanda": [r"\brwanda\b", r"\bbpr\b", r"\bkigali\b"],
+        "dr congo": [r"\bcongo\b", r"\bdrc\b", r"\btmb\b", r"\bbcdc\b", r"\bequitybcdc\b", r"\bkinshasa\b"],
+        "ethiopia": [r"\bethiopia\b", r"\baddis\b"],
+        "south sudan": [r"\bsouth\s+sudan\b", r"\bjuba\b"],
+        "burundi": [r"\bburundi\b"],
+        "mauritius": [r"\bmauritius\b", r"\bbank\s+one\b"],
     }
+
+    generic = {
+        "bank", "group", "ltd", "limited", "plc", "kenya", "kcb", "equity", "ncba", "dtb", "i&m",
+        "britam", "sasini", "absa", "jubilee", "centum", "safaricom", "kengen", "kplc", "unga",
+        "securities", "investment", "investments", "asset", "assets", "management", "capital",
+        "holdings", "insurance", "general", "life", "health", "property", "properties", "land",
+        "real", "estate", "africa", "east", "power", "energy", "cement", "geothermal", "hydro",
+        "thermal", "wind", "services", "operations", "division", "solutions", "commercial",
+        "corporate", "retail", "business", "financial", "trust", "fund", "funds", "core",
+        "manufacturing", "milling", "animal", "human", "nutrition", "hotels", "lodges",
+        "media", "print", "digital", "broadcast", "nation", "standard", "m-pesa", "two", "rivers",
+    }
+
+    has_sub_intent = bool(re.search(r"\b(subsidiar|sub\b|unit|branch|how\s+much\s+did|profit\s+did|make|made)\b", q))
 
     for s in subs:
         score = 0
         s_name = s["name"].lower()
         s_country = s["country"].lower()
 
-        # Check country aliases
-        for c_key, kws in aliases.items():
-            if c_key in s_country and any(k in q for k in kws):
-                score += 5
+        # Check strict word-boundary country aliases
+        for c_key, pats in aliases.items():
+            if c_key in s_country and any(re.search(p, q) for p in pats):
+                score += 6
 
-        # Check specific words in subsidiary name (excluding generic words)
-        generic = {"bank", "group", "ltd", "limited", "plc", "kenya", "kcb", "equity", "ncba", "dtb", "i&m", "britam", "sasini"}
-        for tok in s_name.replace("(", " ").replace(")", " ").replace("/", " ").split():
-            if len(tok) >= 3 and tok not in generic and tok in q:
-                score += 4
+        # Exact distinct subsidiary name phrase match (e.g. "kingdom bank", "national bank", "serengeti breweries")
+        clean_sname = re.sub(r"\([^)]*\)", "", s_name).strip()
+        if len(clean_sname) >= 6 and clean_sname in q:
+            score += 7
+
+        # Distinct non-generic token match ONLY when user shows subsidiary intent or exact acronym
+        for tok in re.findall(r"[a-z0-9&\-]{3,}", s_name):
+            if tok in generic:
+                continue
+            if re.search(rf"\b{re.escape(tok)}\b", q):
+                score += 5 if has_sub_intent else 3
 
         # Special Kenya standalone check if user specifically asks "Kenya sub" or "Kenya bank"
         if "kenya" in s_country and any(p in q for p in ["kenya sub", "kenya bank", "domestic sub", "kbl", "nbk"]):
             if ("nbk" in q and "national bank" in s_name) or ("kbl" in q and "kenya breweries" in s_name) or ("nbk" not in q and "kbl" not in q and "kenya" in s_name):
-                score += 4
+                score += 5
 
         if score > best_score:
             best_score = score
             best_match = s
 
-    if best_match is not None and best_score >= 4:
+    if best_match is not None and best_score >= 5:
         return {"tree": tree, "matched_sub": best_match}
 
-    # Check if user asked generally for ALL subsidiaries / group structure
-    if any(w in q for w in ["subsidiar", "subs", "group structure", "regional", "entities", "breakdown by country"]):
+    if want_all or re.search(r"\b(subsidiar|regional\s+subs|breakdown\s+by\s+country)\b", q):
         return {"tree": tree, "matched_sub": None}
 
     return None

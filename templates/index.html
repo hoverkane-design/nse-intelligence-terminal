@@ -376,18 +376,7 @@
                    style="flex:1; padding:8px 10px; background:#080b11; color:#fff; border:1px solid var(--border); border-radius:4px; font-family:inherit;" />
             <button class="btn" onclick="askAnalyst()">Ask Analyst</button>
           </div>
-          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px;">
-            <button class="tab-btn" style="padding:4px 9px; font-size:11px;" onclick="quickAsk('What is the business model and how does it make money?')">Business Model</button>
-            <button class="tab-btn" style="padding:4px 9px; font-size:11px;" onclick="quickAsk('What are the red flags and earnings quality?')">Red Flags &amp; Forensics</button>
-            <button class="tab-btn" style="padding:4px 9px; font-size:11px;" onclick="quickAsk('What is the bear case and what could go wrong?')">Bear Case &amp; Risks</button>
-            <button class="tab-btn" style="padding:4px 9px; font-size:11px;" onclick="quickAsk('What are the sector KPIs and how should I value this company?')">Sector KPIs &amp; Valuation</button>
-            <button class="tab-btn" style="padding:4px 9px; font-size:11px;" onclick="quickAsk('Who owns this company and how is governance?')">Governance &amp; Owners</button>
-            <button class="tab-btn" style="padding:4px 9px; font-size:11px;" onclick="quickAsk('What is 2024 OCF?')">2024 OCF</button>
-            <button class="tab-btn" style="padding:4px 9px; font-size:11px;" onclick="quickAsk('Why did profit drop or move?')">Why Profit Moved</button>
-            <button class="tab-btn" style="padding:4px 9px; font-size:11px;" onclick="quickAsk('Who are the lenders and how much debt do they owe?')">Lenders &amp; Debt</button>
-            <button class="tab-btn" style="padding:4px 9px; font-size:11px;" onclick="quickAsk('Show all subsidiaries and how much profit each sub made')">Subsidiaries</button>
-            <button class="tab-btn" style="padding:4px 9px; font-size:11px;" onclick="quickAsk('Should I buy or sell now combining fundamentals and technicals?')">Buy / Sell Confluence</button>
-          </div>
+          <div id="aw-quick-chips" style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px;"></div>
           <div id="aw-qa-output" style="background:#080b11; border:1px solid var(--border); border-left:3px solid var(--cyan); border-radius:4px; padding:10px 12px;"></div>
         </div>
 
@@ -1080,8 +1069,21 @@
       const c = COMPANIES[ticker];
       if (!c) return;
       document.getElementById('aw-header').innerText = `${c.ticker} — ${c.name} (${c.sector}) | Spot: KES ${c.price_kes.toFixed(2)}`;
-      document.getElementById('aw-ask-ticker').innerText = c.ticker;
+      document.getElementById('aw-ask-ticker').innerText = `${c.ticker} • ${(c.sector || '').toUpperCase()} CHECKLIST`;
       document.getElementById('aw-news-ticker').innerText = `${c.ticker} — ${c.name}`;
+
+      // Dynamic Sector-Specific Quick-Ask Chips (aligned to NSE Sector Checklist)
+      const chipsEl = document.getElementById('aw-quick-chips');
+      if (chipsEl) {
+        const sectorQs = (c.quick_questions || []).slice();
+        sectorQs.push({ label: 'Bear Case', question: 'What is the bear case and what could go wrong?' });
+        sectorQs.push({ label: 'Subsidiaries', question: 'Show all subsidiaries and how much profit each sub made' });
+        sectorQs.push({ label: 'Buy / Sell Confluence', question: 'Should I buy or sell now combining fundamentals and technicals?' });
+        chipsEl.innerHTML = sectorQs.map(item => {
+          const safeQ = String(item.question || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '&quot;');
+          return `<button class="tab-btn" style="padding:4px 9px; font-size:11px;" onclick="quickAsk('${safeQ}')">${item.label}</button>`;
+        }).join('');
+      }
 
       // Technical Confluence + 5-TF Structure Strip
       const t = c.technical || {};
@@ -1431,6 +1433,27 @@
           body: JSON.stringify({ ticker: CURRENT_TICKER, question: q })
         });
         const ans = await resp.json();
+        const evBlocksHtml = (ans.evidence_blocks && ans.evidence_blocks.length) ? `
+          <div style="margin-top:8px; border-top:1px solid var(--border); padding-top:8px;">
+            <div style="font-size:11px; color:var(--cyan); font-weight:700; margin-bottom:6px;">AUDITED PDF EVIDENCE LOG (EXACT DISCLOSED LINES, UNITS &amp; PAGE REFERENCES):</div>
+            ${ans.evidence_blocks.map(b => `
+              <div style="background:#05080f; border:1px solid #1e293b; border-left:3px solid var(--cyan); border-radius:4px; padding:7px 10px; margin-bottom:7px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:4px;">
+                  <span style="font-size:11px;">
+                    <span class="tag green" style="font-size:10px;">${b.filename} • p. ${b.page}</span>
+                    <strong style="color:var(--amber); margin-left:4px;">${b.heading || ''}</strong>
+                    ${b.units_meta ? `<span style="color:var(--muted); margin-left:6px;">(${b.units_meta})</span>` : ''}
+                  </span>
+                  <a href="${b.url}" target="_blank" style="color:var(--green); font-size:11px; font-weight:700; text-decoration:none;">Open PDF p. ${b.page} ↗</a>
+                </div>
+                ${(b.lines && b.lines.length)
+                  ? `<div style="font-family:Consolas,monospace; font-size:11px; color:#e2e8f0; line-height:1.5; white-space:pre-wrap;">${b.lines.map(l => '▸ ' + String(l).replace(/</g, '&lt;').replace(/>/g, '&gt;')).join('\n')}</div>`
+                  : `<div style="font-size:11px; color:var(--muted);">Open PDF page ${b.page} above to inspect full table.</div>`}
+              </div>
+            `).join('')}
+          </div>
+        ` : '';
+
         out.innerHTML = `
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
             <strong style="color:var(--amber);">[${ans.category || 'ANALYST'}] ${ans.title || ''}</strong>
@@ -1438,9 +1461,10 @@
           </div>
           <div style="color:var(--cyan); font-weight:700; margin-bottom:6px;">${ans.verdict || ''}</div>
           <ul style="margin-left:18px; line-height:1.55; margin-bottom:8px;">
-            ${(ans.bullets || []).map(b => `<li style="margin-bottom:4px;">${b}</li>`).join('')}
+            ${(ans.bullets || []).map(b => `<li style="margin-bottom:4px;">${String(b).replace(/</g, '&lt;').replace(/>/g, '&gt;')}</li>`).join('')}
           </ul>
-          ${(ans.pdf_citations && ans.pdf_citations.length) ? `<div style="margin-top:8px; border-top:1px solid var(--border); padding-top:8px;"><div style="font-size:11px; color:var(--green); font-weight:700; margin-bottom:5px;">VERBATIM PDF NOTE CITATIONS (CLICK TO OPEN EXACT PAGE):</div>${renderCitationsHtml(ans.pdf_citations)}</div>` : ''}
+          ${evBlocksHtml}
+          ${(!evBlocksHtml && ans.pdf_citations && ans.pdf_citations.length) ? `<div style="margin-top:8px; border-top:1px solid var(--border); padding-top:8px;"><div style="font-size:11px; color:var(--green); font-weight:700; margin-bottom:5px;">VERBATIM PDF NOTE CITATIONS (CLICK TO OPEN EXACT PAGE):</div>${renderCitationsHtml(ans.pdf_citations)}</div>` : ''}
         `;
       } catch (e) {
         out.innerHTML = `<span style="color:var(--red);">Analyst query error: ${e}</span>`;

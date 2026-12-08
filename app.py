@@ -52,6 +52,7 @@ from engines.analyst_workbench import (
     get_debt_lender_profile,
     parse_borrowings_note,
 )
+from engines.pdf_deep_qa import get_sector_quick_questions
 from engines.pdf_note_indexer import get_pdf_indexer
 from engines.official_pdf_crawler import crawl_ticker_ir_pdfs
 from engines.subsidiary_tree import get_subsidiary_tree
@@ -166,6 +167,7 @@ def build_enriched_company_payload(force_refresh: bool = False) -> dict:
         c_copy["profit_bridge"] = build_profit_bridge(ticker, c_copy)
         c_copy["debt_profile"] = get_debt_lender_profile(ticker, c_copy)
         c_copy["subsidiary_tree"] = get_subsidiary_tree(ticker, c_copy)
+        c_copy["quick_questions"] = get_sector_quick_questions(c_copy.get("sector", ""))
         c_copy["pdf_reports"] = comp_pdfs.get(ticker, [
             {
                 "ticker": ticker,

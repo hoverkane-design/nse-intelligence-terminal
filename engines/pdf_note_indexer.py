@@ -170,29 +170,48 @@ _BAD_NOTE_TITLE_RE = re.compile(
 
 
 def _detect_note_heading(page_text: str) -> str:
-    """Detect genuine Primary Financial Statements & IFRS Financial Statement Note headings (filtering out AGM/TOC noise)."""
+    """Detect genuine Primary Financial Statements & IFRS Financial Statement Note headings (filtering out AGM/TOC/Policy noise)."""
     if not page_text:
         return ""
-    head = page_text[:800].lower()
+    head = page_text[:900].lower()
 
     # Reject AGM notices, proxy forms, and Table of Contents pages
     if _AGM_BOILERPLATE_RE.search(head):
         return ""
 
-    # 1. Primary Financial Statements & Auditor Report (checked FIRST so Cash Flow / P&L aren't mislabeled!)
-    for label, pat in [
-        ("Independent Auditor's Report / KAMs", r"independent\s+auditor['’]?s?\s+report|key\s+audit\s+matter"),
-        ("Statement of Cash Flows", r"statement[s]?\s+of\s+cash\s*flows?"),
-        ("Statement of Profit or Loss", r"statement[s]?\s+of\s+profit\s+or\s+loss|consolidated\s+income\s+statement"),
-        ("Statement of Financial Position", r"statement[s]?\s+of\s+financial\s+position|consolidated\s+balance\s+sheet"),
-        ("Statement of Changes in Equity", r"statement[s]?\s+of\s+changes\s+in\s+equity"),
-    ]:
-        if re.search(pat, head):
-            return label
+    is_notes_section = bool(
+        re.search(
+            r"notes?\s+to\s+the\s+(?:consolidated\s+|condensed\s+|summary\s+)?financial\s+statements|notes?\s*\(continued\)",
+            page_text[:500],
+            re.I,
+        )
+    )
+    is_policy_page = bool(
+        re.search(
+            r"(?:material|significant|summary\s+of(?:\s+significant)?)\s+accounting\s+polic(?:y|ies)",
+            head,
+            re.I,
+        )
+    )
+
+    # 1. Primary Financial Statements & Auditor Report (ONLY when NOT inside Notes/Accounting Policies,
+    #    and matched as a standalone line header — never mid-sentence like "recognised in the statement of profit or loss")
+    if re.search(r"(?:^|\n)\s*(?:independent\s+auditor['’]?s?\s+report|report\s+of\s+the\s+independent\s+auditor|key\s+audit\s+matters?)", head):
+        return "Independent Auditor's Report / KAMs"
+
+    if not is_notes_section and not is_policy_page:
+        for label, pat in [
+            ("Statement of Cash Flows", r"(?:^|\n)\s*(?:consolidated\s+|group\s+|company\s+|condensed\s+|summary\s+)*statement[s]?\s+of\s+cash\s*flows?"),
+            ("Statement of Profit or Loss", r"(?:^|\n)\s*(?:consolidated\s+|group\s+|company\s+|condensed\s+|summary\s+)*(?:statement[s]?\s+of\s+profit\s+or\s+loss|income\s+statement|statement[s]?\s+of\s+comprehensive\s+income)"),
+            ("Statement of Financial Position", r"(?:^|\n)\s*(?:consolidated\s+|group\s+|company\s+|condensed\s+|summary\s+)*(?:statement[s]?\s+of\s+financial\s+position|balance\s+sheet)"),
+            ("Statement of Changes in Equity", r"(?:^|\n)\s*(?:consolidated\s+|group\s+|company\s+|condensed\s+|summary\s+)*statement[s]?\s+of\s+changes\s+in\s+equity"),
+        ]:
+            if re.search(pat, head):
+                return label
 
     # 2. Numbered IFRS Financial Statement Notes (strictly validated against real note context & vocabulary)
-    is_notes_page = bool(
-        re.search(r"notes?\s+to\s+the\s+(?:consolidated\s+|condensed\s+)?financial\s+statements|notes?\s*\(continued\)|kshs['’]?\s*000|shs['’]?\s*000|kshs\s*million", page_text[:1500], re.I)
+    is_notes_page = is_notes_section or bool(
+        re.search(r"kshs['’]?\s*000|shs['’]?\s*000|kshs\s*million|shs\s*million", page_text[:1500], re.I)
     )
     for m in NOTE_HEADER_RE.finditer(page_text[:1600]):
         num = int(m.group(1))
@@ -207,6 +226,9 @@ def _detect_note_heading(page_text: str) -> str:
         has_ifrs_kw = any(kw in t_low for kw in _VALID_IFRS_NOTE_KW)
         if has_ifrs_kw and (is_notes_page or num <= 55):
             return f"Note {num}: {title[:68]}"
+
+    if is_policy_page:
+        return "Note 2: Material Accounting Policies"
 
     # 3. Named Governance / Ownership / Remuneration sections (only on dedicated section headers)
     for label, pat in [
