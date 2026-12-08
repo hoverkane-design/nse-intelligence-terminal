@@ -75,20 +75,62 @@ def build_enriched_company_payload() -> dict:
     enriched = {}
     for ticker, comp in companies.items():
         c_copy = dict(comp)
-        fm = compute_relational_forensic_metrics(comp)
-        c_copy["forensic_metrics"] = fm
-        c_copy["family_tree"] = build_company_family_tree(ticker, comp)
-        c_copy["profit_bridge"] = build_profit_bridge(ticker, c_copy)
-        c_copy["debt_profile"] = get_debt_lender_profile(ticker, c_copy)
-        c_copy["subsidiary_tree"] = get_subsidiary_tree(ticker, c_copy)
-        tech = get_technical_snapshot(ticker, fundamental_alpha=float(fm.get("alpha_score", 0)))
-        c_copy["technical"] = tech
-        # Only fall back to cached nse_data.db TradingView close if live NSEKE feed has no quote for this ticker
+        # 1. Run Top-Down Nested-Fractal Market Structure Strategy first using live spot price
+        tech = get_technical_snapshot(ticker, fundamental_alpha=0.0, live_price=float(c_copy.get("price_kes", 0)))
         if tech.get("tv_close") and not c_copy.get("live_synced"):
             c_copy["price_kes"] = tech["tv_close"]
             c_copy["current_price"] = tech["tv_close"]
             if tech.get("tv_chg_1d_pct") is not None:
                 c_copy["live_change_pct"] = tech["tv_chg_1d_pct"]
+
+        # 2. Set Target Price from the Market Structure Strategy (can be ABOVE or BELOW spot!)
+        if tech.get("strategy_target_kes"):
+            c_copy["fair_value_kes"] = tech["strategy_target_kes"]
+            c_copy["target_basis"] = tech.get("strategy_target_basis", "Market Structure Strategy")
+            c_copy["invalidation_label"] = tech.get("invalidation_label", "")
+            c_copy["target_direction"] = tech.get("strategy_direction", "UPSIDE")
+        else:
+            # Fundamental / momentum fallback only for new listings lacking OHLCV bars in nse_data.db
+            spot = float(c_copy.get("price_kes", 10.0))
+            a7 = c_copy.get("audited_7yr", {})
+            eps_last = float((a7.get("eps_kes") or [0])[-1])
+            dps_last = float((a7.get("dps_kes") or [0])[-1])
+            if eps_last > 0:
+                # Conservative 6.5x P/E blended with 8% dividend yield anchor
+                pe_val = eps_last * 6.5
+                dy_val = (dps_last / 0.08) if dps_last > 0 else pe_val
+                fv = round(max(spot * 0.65, min(spot * 1.40, 0.6 * pe_val + 0.4 * dy_val)), 2)
+                c_copy["fair_value_kes"] = fv
+                c_copy["target_basis"] = "Fundamental P/E & Yield Valuation (No Chart Cache)"
+            else:
+                c_copy["fair_value_kes"] = round(spot * 0.85, 2)
+                c_copy["target_basis"] = "Distressed / Negative-EPS Haircut (No Chart Cache)"
+            c_copy["invalidation_label"] = ""
+            c_copy["target_direction"] = "UPSIDE" if c_copy["fair_value_kes"] >= spot else "DOWNSIDE"
+
+        # 3. Compute forensic metrics & alpha score using the real strategy target, then update confluence
+        fm = compute_relational_forensic_metrics(c_copy)
+        c_copy["forensic_metrics"] = fm
+        sc = float(tech.get("score", 0.0))
+        alpha_sc = float(fm.get("alpha_score", 0.0))
+        if sc > 5.0 and alpha_sc >= 72:
+            tech["confluence"] = "STRONG CONFLUENCE BUY"
+        elif sc > 5.0:
+            tech["confluence"] = "TECHNICAL BUY (>5.0)"
+        elif sc < -5.0 and alpha_sc < 70:
+            tech["confluence"] = "CONFLUENCE SELL / AVOID"
+        elif sc < -5.0:
+            tech["confluence"] = "VALUE TRAP / WAIT (TECH SELL)"
+        elif alpha_sc >= 80:
+            tech["confluence"] = "FUNDAMENTAL WATCH (WAIT FOR TECH)"
+        else:
+            tech["confluence"] = "NEUTRAL / MIXED"
+        c_copy["technical"] = tech
+
+        c_copy["family_tree"] = build_company_family_tree(ticker, c_copy)
+        c_copy["profit_bridge"] = build_profit_bridge(ticker, c_copy)
+        c_copy["debt_profile"] = get_debt_lender_profile(ticker, c_copy)
+        c_copy["subsidiary_tree"] = get_subsidiary_tree(ticker, c_copy)
         c_copy["pdf_reports"] = comp_pdfs.get(ticker, [
             {
                 "ticker": ticker,

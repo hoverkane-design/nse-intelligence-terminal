@@ -38,16 +38,11 @@ def get_all_active_companies() -> Dict[str, Dict[str, Any]]:
     for ticker, comp in merged.items():
         lookup_key = "HFCB" if ticker == "HFCK" else ticker
         live_info = live_tickers.get(lookup_key) or live_tickers.get(ticker)
-        old_price = float(comp.get("price_kes", 10.0))
-        old_fv = float(comp.get("fair_value_kes", old_price * 1.25))
-        upside_ratio = max(1.16, min(1.38, old_fv / max(old_price, 0.5)))
-
         if live_info and live_info.get("price"):
             live_p = float(live_info["price"])
             comp["price_kes"] = live_p
             comp["current_price"] = live_p
             comp["live_synced"] = True
-            comp["fair_value_kes"] = round(live_p * upside_ratio, 2)
             comp["live_change"] = live_info.get("change", 0.0)
             comp["live_change_pct"] = live_info.get("change_pct", 0.0)
             comp["live_volume"] = live_info.get("volume", 0)
@@ -183,11 +178,12 @@ def compute_relational_forensic_metrics(comp: Dict[str, Any]) -> Dict[str, Any]:
     # 4. Composite 3-Week to 6-Month Alpha Conviction Score (0-100)
     div_raise_prob = comp["catalyst_calendar"]["dividend_raise_prob_pct"]
     truth_score = comp["forensic_annual_report"]["ceo_chairman_statement"]["truth_score"]
-    alpha_score = int(min(99, max(40, round(
+    target_score_component = max(0.0, min(100.0, 50.0 + upside_to_fair_value_pct * 2.0))
+    alpha_score = int(min(99, max(25, round(
         0.35 * div_raise_prob
         + 0.25 * truth_score
         + 0.20 * min(100, div_yield_pct * 7.5)
-        + 0.20 * min(100, upside_to_fair_value_pct * 2.2)
+        + 0.20 * target_score_component
     ))))
 
     return {

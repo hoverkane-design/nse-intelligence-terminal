@@ -379,7 +379,7 @@ MORE_NSE_COMPANIES: Dict[str, Dict[str, Any]] = {
         "supply_chain": {
             "upstream_inputs": ["Natural Underground CO2 Boreholes (Free geological resource!)", "KPLC Power for Compression"],
             "downstream_buyers": ["Coca-Cola Beverages Africa", "EABL", "Regional Breweries & Cold Chains"],
-            "macro_sensitivities": ["Beverage & Soda Consumption", "BOC Kenya Takeover Resolution"],
+            "macro_sensitivities": ["Beverage & Soda Consumption", "Equity & Treasury Bond Portfolio Yield"],
         },
         "audited_7yr": {
             "years": YEARS,
@@ -393,7 +393,7 @@ MORE_NSE_COMPANIES: Dict[str, Dict[str, Any]] = {
             "npl_ratio_pct": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
         },
         "catalyst_calendar": {
-            "next_event": "Release of BOC Takeover Cash / Special Dividend Hike",
+            "next_event": "Annual & Special Dividend Declaration from KES 4.5B Cash/Bond Reserve",
             "expected_window": "3-4 Weeks Pre-November Book Closure",
             "book_closure_est": "November",
             "ex_div_drop_avg_pct": -7.4,
@@ -402,10 +402,10 @@ MORE_NSE_COMPANIES: Dict[str, Dict[str, Any]] = {
         },
         "forensic_annual_report": {
             "ceo_chairman_statement": {
-                "stated_narrative": "Amb. Dennis Awori highlights regional CO2 demand while keeping cash earmarked for the delayed BOC Kenya acquisition.",
+                "stated_narrative": "Amb. Dennis Awori highlights steady regional CO2 demand and strong investment income from Carbacid's debt-free treasury & equity portfolio.",
                 "promise_vs_delivery": "Tripled net profit over 6 years with zero debt.",
                 "truth_score": 88,
-                "skeptical_verdict": "CASH HOARDER FORCED TO PAY: Note 16 shows Carbacid sits on >KES 4.5B in financial assets and cash (almost equal to its entire market cap!). If the BOC buyout stays stalled in court, Baloobhai Patel and Aksaya Investments will force another Special Dividend.",
+                "skeptical_verdict": "CASH-RICH ZERO-DEBT COMPOUNDER: Note 16 shows Carbacid sits on >KES 4.5B in financial assets and cash with minimal capex needs, supporting regular plus special dividends.",
             },
             "directors_section": {
                 "key_principals": ["Aksaya Investments (~40%)", "Baloobhai Patel (~16.5%)", "Amarjeet Patel"],
@@ -885,7 +885,7 @@ MORE_NSE_COMPANIES: Dict[str, Dict[str, Any]] = {
             "npl_ratio_pct": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
         },
         "catalyst_calendar": {
-            "next_event": "Share Buyback Execution & Two Rivers SEZ Land Monetization",
+            "next_event": "Two Rivers SEZ & Vipingo Land Monetization + Balance-Sheet Deleveraging",
             "expected_window": "3-6 Months",
             "book_closure_est": "October Window",
             "ex_div_drop_avg_pct": -4.2,
@@ -894,14 +894,14 @@ MORE_NSE_COMPANIES: Dict[str, Dict[str, Any]] = {
         },
         "forensic_annual_report": {
             "ceo_chairman_statement": {
-                "stated_narrative": "Dr. James Mworia highlights zero holding-company debt after retiring the KES 4B corporate bond and returning to profitability via Two Rivers & Vipingo completions.",
-                "promise_vs_delivery": "Paid down holding-company debt as promised; subsidiary project debt at Two Rivers remains the key item to monitor.",
+                "stated_narrative": "Dr. Donald Kaberuka (Chair) & Dr. James Mworia (CEO) highlight balance-sheet strengthening, Sidian Bank exit, and unlocking NAV across Two Rivers & Vipingo (FY2026 Integrated Report).",
+                "promise_vs_delivery": "Retired holding-company corporate debt as promised; subsidiary project debt at Two Rivers remains the key item to monitor.",
                 "truth_score": 81,
-                "skeptical_verdict": "NAV DISCOUNT PLAY (~0.22x P/B): Holding-company balance sheet is de-risked, but watch consolidated subsidiary finance costs.",
+                "skeptical_verdict": "NAV DISCOUNT PLAY (~0.22x P/B): Holding-company balance sheet is de-risked, but watch consolidated subsidiary finance costs and land-sale cash conversion.",
             },
             "directors_section": {
-                "key_principals": ["Chris Kirubi Estate (31.0%)", "ICDC / KDC (23.0%)", "Dr. James Mworia (CEO)"],
-                "insider_signal": "Active share buyback below KES 10-12 signals management views NAV (KES 55+) as deeply undervalued.",
+                "key_principals": ["Estate of Dr. Chris Kirubi (30.82%)", "Kenya Development Corp / KDC (22.97%)", "John Kibunga Kimani (11.51%)", "Dr. Donald Kaberuka (Chair)", "Dr. James Mworia (CEO)"],
+                "insider_signal": "Verified FY2026 Annual Report (p. 65): Billionaire investor John Kibunga Kimani increased his Centum stake from 10.43% to 11.51% (+7.19M shares in FY2026); Centum also holds 10.84M treasury shares (1.63%) from its completed buyback programme (closed Mar 2026, p. 33).",
             },
             "auditor_kams": {
                 "auditor": "PwC Kenya",
@@ -1211,7 +1211,7 @@ MORE_NSE_COMPANIES: Dict[str, Dict[str, Any]] = {
             "npl_ratio_pct": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
         },
         "catalyst_calendar": {
-            "next_event": "FY2025 Final Dividend Payout (KES 12.85/sh) & Carbacid Takeover Watch",
+            "next_event": "FY2025 Final Dividend Payout (KES 10.35 Final / KES 12.85 Total) & Medical Oxygen Growth",
             "expected_window": "3-5 Weeks Pre-Book Closure",
             "book_closure_est": "May / June",
             "ex_div_drop_avg_pct": -6.5,
@@ -1220,14 +1220,14 @@ MORE_NSE_COMPANIES: Dict[str, Dict[str, Any]] = {
         },
         "forensic_annual_report": {
             "ceo_chairman_statement": {
-                "stated_narrative": "Highlights record FY2025 profit of KES 314M (+48% YoY) on KES 1.43B revenue with virtually zero debt.",
+                "stated_narrative": "Mr. E. Vorster (Chair) & Mr. L. Githinji (MD) highlight record FY2025 profit of KES 314M (+48% YoY) on KES 1.43B revenue with virtually zero debt.",
                 "promise_vs_delivery": "Expanded gross margins to 47.6% while recovering prior trade receivable impairments (+KES 33M credit).",
                 "truth_score": 91,
-                "skeptical_verdict": "FORTRESS NET-CASH DIVIDEND MACHINE: Finance costs were under KES 1M in FY2025 while holding a substantial Carbacid equity stake (FVOCI +KES 107M) and paying >75% of earnings in cash dividends.",
+                "skeptical_verdict": "FORTRESS NET-CASH DIVIDEND MACHINE: Finance costs were under KES 1M in FY2025 while holding FVOCI equity investments (+KES 107M gain) and paying >75% of earnings in cash dividends.",
             },
             "directors_section": {
-                "key_principals": ["BOC Holdings / Linde plc (65.4%)", "Ngugi Kiuna / S. Maina (Board)", "Marion Mwangi (MD)"],
-                "insider_signal": "Long-running Carbacid Investments takeover bid underscores strategic floor value of BOC's gas franchise and investment portfolio.",
+                "key_principals": ["BOC Holdings / Linde plc (65.38%)", "Ngugi Kiuna (17.91%)", "Mr. E. Vorster (Chair)", "Mr. L. Githinji (MD)", "Mr. T. Mutinda (FD)"],
+                "insider_signal": "Verified FY2025 Annual Report (p. 99): Top 10 shareholders control 89.43% (BOC Holdings 65.38% + Ngugi Kiuna 17.91%), creating a tight ~10.6% free float backed by a 75%+ cash dividend payout.",
             },
             "auditor_kams": {
                 "auditor": "PwC Kenya",

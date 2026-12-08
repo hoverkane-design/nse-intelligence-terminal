@@ -348,10 +348,49 @@ COMPANY_SPECIFIC_TREES: Dict[str, Dict[str, Any]] = {
             {"name": "13 COMESA Export Markets", "type": "BUYER", "link": "58% of BAT Kenya Revenue is Earned in USD/EUR Export Contracts"},
         ]
     },
+    "BOC": {
+        "shareholders": [
+            {"name": "B O C Holdings (Linde plc)", "stake": "65.38%", "motive": "Global Industrial Gas Parent (12.77M shares) | Net-Cash 75%+ Dividend Payout"},
+            {"name": "Kiuna, Kiuna Ngugi", "stake": "17.91%", "motive": "Anchor Kenyan Value Investor (3.50M shares, FY25 AR p. 99)"},
+            {"name": "Standard Chartered Nominees A/C 133935500055", "stake": "2.61%", "motive": "Institutional Custody Holder (Top 10 control 89.43%)"},
+        ],
+        "directors": [
+            {"name": "Mr. E. Vorster", "role": "Non-Executive Chairman", "archetype": "Linde / Afrox South Africa Principal", "cross_links": "Oversees East African industrial & medical gas operations (FY25 AR p. 10)"},
+            {"name": "Mr. L. Githinji", "role": "Managing Director", "archetype": "Industrial & Medical Gas Operations Executive", "cross_links": "Drove FY2025 revenue to KES 1.43B and profit up +48% to KES 314M"},
+            {"name": "Mr. T. Mutinda", "role": "Finance Director", "archetype": "Zero-Debt Working Capital & Dividend Steward", "cross_links": "Kept FY2025 finance costs under KES 1M while expanding gross margin to 47.6%"},
+            {"name": "Mr. S. Maina", "role": "Independent Non-Executive Director (Audit Chair)", "archetype": "Audit & Risk Committee Chairman", "cross_links": "Oversees county hospital trade receivable ECL recovery"},
+            {"name": "Mrs. C. Wetende", "role": "Independent Non-Executive Director", "archetype": "Nominations & Corporate Governance Chair", "cross_links": "Chairs Board governance and compliance oversight"},
+        ],
+        "auditor": {"name": "PricewaterhouseCoopers LLP (PwC)", "kam_focus": "Expected Credit Losses on public hospital receivables & FVOCI equity investments"},
+        "supply_chain": [
+            {"name": "Kenyan Public & Private Hospitals", "type": "CUSTOMER_DNA", "link": "Bulk Cryogenic Medical Oxygen Supply & Tank Leases"},
+            {"name": "Carbacid & AGOL Distributors", "type": "PARTNER", "link": "Audited Gas Logistics & Distribution Partners (FY25 AR p. 41)"},
+        ],
+    },
+    "CTUM": {
+        "shareholders": [
+            {"name": "Estate of the Late Dr. Christopher Kirubi", "stake": "30.82%", "motive": "Controlling Anchor (205.10M shares, FY26 IR p. 65)"},
+            {"name": "Kenya Development Corporation Ltd (KDC)", "stake": "22.97%", "motive": "Sovereign Development Finance Anchor (152.85M shares)"},
+            {"name": "John Kibunga Kimani", "stake": "11.51%", "motive": "Billionaire Value Accumulator — Raised Stake from 10.43% to 11.51% (+7.19M shares in FY26!)"},
+            {"name": "Centum Investment Co. Plc (Treasury)", "stake": "1.63%", "motive": "10.84M Treasury Shares from Completed Buyback Programme (Closed Mar 2026, p. 33)"},
+        ],
+        "directors": [
+            {"name": "Dr. Donald Kaberuka", "role": "Chairman & Independent Non-Executive Director", "archetype": "Former AfDB President & Rwanda Finance Minister", "cross_links": "Steers institutional capital allocation & Pan-African DFI partnerships (FY26 IR p. 25)"},
+            {"name": "Dr. James Mworia", "role": "Group Chief Executive Officer", "archetype": "Private Equity & Real Estate Capital Allocator", "cross_links": "Led holding-company debt elimination, Sidian exit, and Two Rivers SEZ monetization"},
+            {"name": "Mr. Andrew Musangi", "role": "Non-Executive Director", "archetype": "CBK Board Chairman & Corporate M&A Lawyer", "cross_links": "Deep regulatory, M&A, and commercial real estate governance (FY26 IR p. 26)"},
+            {"name": "Mrs. Mary Wangari Wamae", "role": "Non-Executive Director", "archetype": "Governance & Financial Services Leader (Ex-Equity Group ED)", "cross_links": "Appointed to Centum Board in FY2026 (FY26 IR p. 23)"},
+            {"name": "Mr. Richard Kiplagat", "role": "Independent Non-Executive Director", "archetype": "East Africa Infrastructure & Energy Adviser", "cross_links": "Joined Board July 2025 (FY26 IR p. 27)"},
+        ],
+        "auditor": {"name": "PricewaterhouseCoopers (PwC)", "kam_focus": "Valuation of Two Rivers & Vipingo Investment Properties and Subsidiary Borrowings"},
+        "supply_chain": [
+            {"name": "Two Rivers SEZ & Vipingo Development", "type": "SUBSIDIARY", "link": "Flagship Real Estate Land Bank & Mixed-Use Monetization"},
+            {"name": "Centum Capital & Marketable Securities", "type": "ASSET_CORE", "link": "Private Equity Exits & Debt-Free Holding Balance Sheet"},
+        ],
+    },
     "CARB": {
         "shareholders": [
             {"name": "Aksaya Investments / Baloobhai Patel & Family", "stake": "56.40%", "motive": "Controlling Billionaire Value Investor | Zero Debt + KES 4.5B Cash/Equity Portfolio"},
-            {"name": "BOC Holdings (UK)", "stake": "6.50%", "motive": "Strategic Industrial Gas Cross-Holder (CARB + Patel also bid for BOC)"},
+            {"name": "BOC Kenya Plc", "stake": "6.50%", "motive": "Strategic Industrial Gas Cross-Holder & Distribution Partner"},
         ],
         "directors": [
             {"name": "Amb. Dennis Awori", "role": "Non-Executive Chairman", "archetype": "Chairman of CFAO Mobility / Toyota Kenya", "cross_links": "Top industrial & diplomatic network across Kenya"},

@@ -332,7 +332,7 @@
               ({{ "%+.2f"|format(c.live_change or 0) }} / {{ "%+.2f"|format(c.live_change_pct or 0) }}%)
             </span>
           </span>
-          <span>Target: <strong style="color:var(--amber);">{{ "%.2f"|format(c.fair_value_kes) }}</strong></span>
+          <span>Target: <strong style="color:{% if c.fair_value_kes >= c.price_kes %}var(--green){% else %}var(--red){% endif %};">{{ "%.2f"|format(c.fair_value_kes) }} ({{ "%+.1f"|format(c.forensic_metrics.upside_to_fair_value_pct) }}%)</strong></span>
         </div>
         <div class="stock-meta">
           <span id="vol-{{ c.ticker }}">Vol: {{ "{:,}".format(c.live_volume or 0) }}</span>
@@ -483,9 +483,10 @@
 
         <div class="kpi-grid">
           <div class="kpi-box">
-            <div class="kpi-label">Live Nov 2026 Price vs Target</div>
+            <div class="kpi-label">Live Price vs Strategy Target</div>
             <div class="kpi-val" id="kpi-price"></div>
             <div style="font-size:11px; margin-top:3px;" id="kpi-live-chg"></div>
+            <div style="font-size:10px; color:var(--muted); margin-top:2px;" id="kpi-target-basis"></div>
           </div>
           <div class="kpi-box">
             <div class="kpi-label">Revenue Split (Primary / Secondary)</div>
@@ -825,12 +826,20 @@
       document.getElementById('comp-pdf-buttons').innerHTML = pdfBtns + csvBtn;
       document.getElementById('forensic-pdf-links').innerHTML = pdfBtns + csvBtn;
 
-      // Live Price & KPI boxes
+      // Live Price & Strategy Target KPI box
       const chg = c.live_change || 0;
       const chgPct = c.live_change_pct || 0;
       const chgColor = chg >= 0 ? 'var(--green)' : 'var(--red)';
-      document.getElementById('kpi-price').innerText = `KES ${c.price_kes.toFixed(2)} → ${c.fair_value_kes.toFixed(2)} (+${c.forensic_metrics.upside_to_fair_value_pct}%)`;
+      const tgtPct = Number(c.forensic_metrics.upside_to_fair_value_pct || 0);
+      const tgtColor = tgtPct >= 0 ? 'var(--green)' : 'var(--red)';
+      const tgtSign = tgtPct >= 0 ? '+' : '';
+      document.getElementById('kpi-price').innerHTML = `KES ${c.price_kes.toFixed(2)} → <span style="color:${tgtColor};">${c.fair_value_kes.toFixed(2)} (${tgtSign}${tgtPct.toFixed(1)}%)</span>`;
       document.getElementById('kpi-live-chg').innerHTML = `Today: <strong style="color:${chgColor};">${chg >= 0 ? '+' : ''}${chg.toFixed(2)} (${chgPct >= 0 ? '+' : ''}${chgPct.toFixed(2)}%)</strong>`;
+      const basisEl = document.getElementById('kpi-target-basis');
+      if (basisEl) {
+        const inv = c.invalidation_label ? ` | Stop: ${c.invalidation_label}` : '';
+        basisEl.innerText = `${c.target_basis || 'Market Structure Strategy'}${inv}`;
+      }
 
       document.getElementById('kpi-rev-split').innerText = `${c.revenue_composition.nii_pct}% / ${c.revenue_composition.nfi_pct}%`;
       document.getElementById('kpi-live-vol').innerText = `Session Volume: ${(c.live_volume || 0).toLocaleString()} shares`;

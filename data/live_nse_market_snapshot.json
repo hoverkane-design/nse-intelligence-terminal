@@ -1,6 +1,6 @@
 {
-  "scraped_at": "2026-12-08 05:04:16 EAT",
-  "scraped_epoch": 1796695456.5027676,
+  "scraped_at": "2026-12-08 05:21:30 EAT",
+  "scraped_epoch": 1796696490.4139078,
   "source": "TradingView Live NSEKE Exchange Feed",
   "nasi_index": 231.74,
   "nasi_change": "+0.45%",
@@ -1522,70 +1522,6 @@
       },
       "history_10d": []
     },
-    "KURV": {
-      "ticker": "KURV",
-      "slug": "kurv",
-      "name": "Kurwitu Ventures Ltd",
-      "volume": 2,
-      "price": 1230.0,
-      "change": 0.0,
-      "change_pct": 0.0,
-      "prev_close": 1230.0,
-      "metrics": {
-        "open": "1,230.00",
-        "low_high": "1,230.00 / 1,230.00"
-      },
-      "performance": {
-        "1WK": "+0.82%",
-        "4WK": "-17.45%",
-        "3MO": "-17.45%",
-        "6MO": "-17.73%",
-        "1YR": "-18.00%",
-        "YTD": "-18.00%"
-      },
-      "history_10d": []
-    },
-    "WSAB": {
-      "ticker": "WSAB",
-      "slug": "wsab",
-      "name": "WSAB",
-      "volume": 981643,
-      "price": 49.5,
-      "change": 0.0,
-      "change_pct": 0.0,
-      "prev_close": 49.5,
-      "metrics": {
-        "open": "10.30",
-        "low_high": "10.30 / 55.00"
-      },
-      "performance": {
-        "YTD": "+380.58%"
-      },
-      "history_10d": []
-    },
-    "SMWF": {
-      "ticker": "SMWF",
-      "slug": "smwf",
-      "name": "Satrix MSCI World ETF",
-      "volume": 74,
-      "price": 925.0,
-      "change": 3.0,
-      "change_pct": 0.33,
-      "prev_close": 922.0,
-      "metrics": {
-        "open": "922.00",
-        "low_high": "922.00 / 940.00"
-      },
-      "performance": {
-        "1WK": "-3.34%",
-        "4WK": "-5.03%",
-        "3MO": "-6.57%",
-        "6MO": "-8.87%",
-        "1YR": "+7.93%",
-        "YTD": "+3.58%"
-      },
-      "history_10d": []
-    },
     "TRFC": {
       "ticker": "TRFC",
       "slug": "trfc",
@@ -1632,6 +1568,52 @@
       },
       "history_10d": []
     },
+    "KURV": {
+      "ticker": "KURV",
+      "slug": "kurv",
+      "name": "Kurwitu Ventures Ltd",
+      "volume": 2,
+      "price": 1230.0,
+      "change": 0.0,
+      "change_pct": 0.0,
+      "prev_close": 1230.0,
+      "metrics": {
+        "open": "1,230.00",
+        "low_high": "1,230.00 / 1,230.00"
+      },
+      "performance": {
+        "1WK": "+0.82%",
+        "4WK": "-17.45%",
+        "3MO": "-17.45%",
+        "6MO": "-17.73%",
+        "1YR": "-18.00%",
+        "YTD": "-18.00%"
+      },
+      "history_10d": []
+    },
+    "SMWF": {
+      "ticker": "SMWF",
+      "slug": "smwf",
+      "name": "Satrix MSCI World ETF",
+      "volume": 74,
+      "price": 925.0,
+      "change": 3.0,
+      "change_pct": 0.33,
+      "prev_close": 922.0,
+      "metrics": {
+        "open": "922.00",
+        "low_high": "922.00 / 940.00"
+      },
+      "performance": {
+        "1WK": "-3.34%",
+        "4WK": "-5.03%",
+        "3MO": "-6.57%",
+        "6MO": "-8.87%",
+        "1YR": "+7.93%",
+        "YTD": "+3.58%"
+      },
+      "history_10d": []
+    },
     "GLD": {
       "ticker": "GLD",
       "slug": "gld",
@@ -1654,6 +1636,24 @@
         "6MO": "-18.60%",
         "1YR": "-9.27%",
         "YTD": "-20.04%"
+      },
+      "history_10d": []
+    },
+    "WSAB": {
+      "ticker": "WSAB",
+      "slug": "wsab",
+      "name": "WSAB",
+      "volume": 981643,
+      "price": 49.5,
+      "change": 0.0,
+      "change_pct": 0.0,
+      "prev_close": 49.5,
+      "metrics": {
+        "open": "10.30",
+        "low_high": "10.30 / 55.00"
+      },
+      "performance": {
+        "YTD": "+380.58%"
       },
       "history_10d": []
     }
