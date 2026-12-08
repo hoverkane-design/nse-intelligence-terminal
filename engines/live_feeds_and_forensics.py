@@ -19,7 +19,7 @@ import re
 import time
 import urllib.request
 import xml.etree.ElementTree as ET
-from typing import Dict, List, Any
+from typing import Dict, List, Any, Tuple
 
 from engines.company_dna_7yr_vault import NSE_COMPANY_DNA_VAULT, EXCLUDED_COUNTERS, YEARS
 from engines.more_nse_companies import MORE_NSE_COMPANIES
@@ -46,6 +46,7 @@ def get_all_active_companies() -> Dict[str, Dict[str, Any]]:
             live_p = float(live_info["price"])
             comp["price_kes"] = live_p
             comp["current_price"] = live_p
+            comp["live_synced"] = True
             comp["fair_value_kes"] = round(live_p * upside_ratio, 2)
             comp["live_change"] = live_info.get("change", 0.0)
             comp["live_change_pct"] = live_info.get("change_pct", 0.0)
@@ -312,87 +313,265 @@ def simulate_taylor_supply_chain_knock_on(
     return results
 
 
-def fetch_live_kenyan_market_news() -> List[Dict[str, str]]:
-    """
-    Attempts live HTTP fetch from Kenyan Wall Street, Business Daily Africa, and Faida IB (fib.co.ke),
-    and merges with curated high-signal NSE catalyst intelligence items tagged by ticker & causal impact.
-    """
-    live_items: List[Dict[str, str]] = []
-    headers = {
-        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
-        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-    }
+_MARKET_NEWS_CACHE: Dict[str, Any] = {"ts": 0.0, "items": []}
+_MARKET_NEWS_TTL_SEC = 300  # 5 minutes
 
-    sources = [
-        ("Kenyan Wall Street", "https://kenyanwallstreet.com/feed/"),
-        ("Business Daily Africa", "https://www.businessdailyafrica.com/bd/corporate"),
-        ("Faida IB Live Markets", "https://fib.co.ke/live-markets/"),
-    ]
+_TICKER_KEYWORDS = [
+    ("SCOM", ("safaricom", "m-pesa", "mpesa", "ethiopia telecom")),
+    ("EQTY", ("equity bank", "equity group", "james mwangi")),
+    ("KCB", ("kcb group", "kcb bank", "national bank of kenya")),
+    ("COOP", ("co-op bank", "co-operative bank", "cooperative bank")),
+    ("ABSA", ("absa bank", "absa kenya")),
+    ("NCBA", ("ncba", "loop")),
+    ("SCBK", ("standard chartered", "stanchart")),
+    ("SBIC", ("stanbic", "cfc stanbic")),
+    ("DTK", ("diamond trust", "dtb kenya")),
+    ("IMH", ("i&m bank", "i&m group", "i&m holdings")),
+    ("FMLY", ("family bank",)),
+    ("HFCK", ("hf group", "housing finance", "hfc")),
+    ("EABL", ("eabl", "east african breweries", "tusker", "diageo")),
+    ("BAT", ("bat kenya", "british american tobacco")),
+    ("KEGN", ("kengen", "geothermal", "hydro dam")),
+    ("KPLC", ("kenya power", "kplc", "electricity", "power tariff")),
+    ("KPC", ("kenya pipeline", "kpc")),
+    ("TOTL", ("totalenergies", "total kenya", "epra", "fuel price", "petrol", "diesel")),
+    ("JUB", ("jubilee holdings", "jubilee insurance")),
+    ("BRIT", ("britam",)),
+    ("CIC", ("cic insurance", "cic group")),
+    ("KNRE", ("kenya re", "kenya-re")),
+    ("LBTY", ("liberty kenya", "heritage insurance")),
+    ("KUKZ", ("kakuzi", "avocado", "macadamia")),
+    ("SASN", ("sasini",)),
+    ("KAPC", ("kapchorua",)),
+    ("WTK", ("williamson tea",)),
+    ("CARB", ("carbacid",)),
+    ("BOC", ("boc kenya",)),
+    ("UNGA", ("unga group", "wheat", "maize flour")),
+    ("CRWN", ("crown paints",)),
+    ("PORT", ("portland cement", "eapc", "blue triangle")),
+    ("CGEN", ("car and general", "car & general", "watu")),
+    ("TPSE", ("serena", "tps eastern africa", "tourism")),
+    ("NMG", ("nation media", "daily nation")),
+    ("SGL", ("standard group", "ktn")),
+    ("CTUM", ("centum", "two rivers")),
+    ("NSE", ("nairobi securities exchange", "nse ", "cma ", "capital markets", "banking stocks", "basket fund")),
+    ("BANKING", ("cbk", "central bank", "lenders", "shilling", "forex reserves", "interest rate", "npl", "banks")),
+]
 
-    for src_name, url in sources:
+
+def _tag_article_tickers(title: str) -> Tuple[str, str]:
+    low = f" {title.lower()} "
+    matched: List[str] = []
+    for sym, kws in _TICKER_KEYWORDS:
+        if any(kw in low for kw in kws):
+            if sym == "BANKING":
+                if not any(b in matched for b in ("KCB", "EQTY", "COOP", "ABSA", "NCBA", "SCBK", "SBIC")):
+                    matched.extend(["KCB", "EQTY", "COOP"])
+            elif sym not in matched:
+                matched.append(sym)
+    if not matched:
+        return "NSE MACRO", "Live Kenyan business dispatch — verify impact against sector supply chain & latest annual report notes."
+    tag_str = ", ".join(matched[:4])
+    if any(b in matched for b in ("KCB", "EQTY", "COOP", "ABSA", "NCBA", "SCBK", "SBIC", "DTK", "IMH", "FMLY")):
+        knock = f"Banking transmission -> check CBK capital/NPL impact & T-bond yields across {tag_str}."
+    elif any(e in matched for e in ("KPLC", "KEGN", "TOTL", "KPC")):
+        knock = f"Energy & power transmission -> check tariff, hydro dispatch, or EPRA fuel pass-through for {tag_str}."
+    elif any(a in matched for a in ("KUKZ", "SASN", "KAPC", "WTK", "UNGA")):
+        knock = f"Agribusiness / governance signal -> cross-check export FX, rainfall & board disclosures for {tag_str}."
+    else:
+        knock = f"Direct NSE issuer catalyst -> cross-check against audited annual report notes for {tag_str}."
+    return tag_str, knock
+
+
+def _clean_bd_headline(raw_text: str) -> Tuple[str, str]:
+    txt = re.sub(r"\s+", " ", raw_text).strip()
+    # Extract trailing time badge like "7 hours ago - 4 min read" or "Yesterday - 5 min read"
+    pub = ""
+    m_time = re.search(r"((?:\d+\s+(?:min|minute|hour|day)s?\s+ago|Yesterday|Today)(?:\s*-\s*\d+\s*min\s*read)?)\s*$", txt, re.I)
+    if m_time:
+        pub = m_time.group(1).strip()
+        txt = txt[:m_time.start()].strip()
+    # Remove leading section / PRIME badge
+    txt = re.sub(
+        r"^(?:Capital Markets|Real Estate|Currencies|Market News|Companies|Industry|Technology|Enterprise|Shipping & Logistics|Economy|Opinion|Markets)\s+",
+        "",
+        txt,
+        flags=re.I,
+    ).strip()
+    txt = re.sub(r"^PRIME\s+", "", txt).strip()
+    return txt, pub
+
+
+def fetch_live_kenyan_market_news(force: bool = False) -> List[Dict[str, str]]:
+    """
+    Fetches REAL, live, direct-link Kenyan market articles from:
+      1. Business Daily Africa (/bd/markets & /bd/corporate) — direct article URLs
+      2. Capital FM Business RSS — direct article URLs
+      3. Kenyan Wall Street — direct article URLs
+      4. Google News Kenya NSE RSS (fallback if direct scrapers return few items)
+    Every returned item has a verified direct article URL (never a homepage link).
+    """
+    now = time.time()
+    if not force and _MARKET_NEWS_CACHE["items"] and (now - _MARKET_NEWS_CACHE["ts"]) < _MARKET_NEWS_TTL_SEC:
+        return list(_MARKET_NEWS_CACHE["items"])
+
+    from concurrent.futures import ThreadPoolExecutor
+    from bs4 import BeautifulSoup
+
+    def _scrape_bd(section_url: str, label: str) -> List[Dict[str, str]]:
+        out: List[Dict[str, str]] = []
+        html = curl_get(section_url, timeout=10)
+        if not html:
+            return out
+        soup = BeautifulSoup(html, "html.parser")
+        seen = set()
+        for a in soup.find_all("a", href=True):
+            href = a["href"].strip()
+            if not re.match(r"^/bd/(markets|corporate)/[a-z0-9\-]+/[a-z0-9\-]+-\d+$", href):
+                continue
+            full = "https://www.businessdailyafrica.com" + href
+            if full in seen:
+                continue
+            h_el = a.find(["h1", "h2", "h3", "h4"])
+            raw_title = h_el.get_text(" ", strip=True) if h_el else a.get_text(" ", strip=True)
+            title, pub = _clean_bd_headline(raw_title)
+            if not pub:
+                _, pub = _clean_bd_headline(a.get_text(" ", strip=True))
+            if len(title) < 22:
+                continue
+            seen.add(full)
+            tickers, knock = _tag_article_tickers(title)
+            out.append({
+                "source": label,
+                "title": title,
+                "url": full,
+                "published": pub or "Latest",
+                "tickers": tickers,
+                "taylor_knock_on": knock,
+                "status": "LIVE_ARTICLE",
+            })
+            if len(out) >= 8:
+                break
+        return out
+
+    def _scrape_capitalfm() -> List[Dict[str, str]]:
+        out: List[Dict[str, str]] = []
+        raw = curl_get("https://www.capitalfm.co.ke/business/feed/", timeout=10)
+        if not raw or "<item>" not in raw:
+            return out
         try:
-            req = urllib.request.Request(url, headers=headers)
-            with urllib.request.urlopen(req, timeout=3.5) as resp:
-                raw = resp.read().decode("utf-8", errors="ignore")
-                if "<rss" in raw or "<item>" in raw:
-                    root = ET.fromstring(raw)
-                    for item in root.findall(".//item")[:4]:
-                        title = (item.findtext("title") or "").strip()
-                        link = (item.findtext("link") or url).strip()
-                        if title:
-                            live_items.append({
-                                "source": src_name,
-                                "title": title,
-                                "url": link,
-                                "status": "LIVE_FEED",
-                            })
+            root = ET.fromstring(raw)
+            for item in root.findall(".//item")[:6]:
+                title = (item.findtext("title") or "").strip()
+                link = (item.findtext("link") or "").strip()
+                pub = (item.findtext("pubDate") or "").strip()[:22]
+                if title and link.startswith("http") and len(link) > 28:
+                    tickers, knock = _tag_article_tickers(title)
+                    out.append({
+                        "source": "Capital FM Business",
+                        "title": title,
+                        "url": link,
+                        "published": pub,
+                        "tickers": tickers,
+                        "taylor_knock_on": knock,
+                        "status": "LIVE_ARTICLE",
+                    })
         except Exception:
             pass
+        return out
 
-    # Always enrich with verified Kenyan Wall Street / Business Daily / Faida IB NSE Catalyst Desk Signals
-    curated_nse_desk = [
-        {
-            "source": "Kenyan Wall Street (NSE Catalyst Desk)",
-            "title": "Standard Chartered (SCBK) & Stanbic (SBIC) Lead Banking Dividend Payout Yields as T-Bond Float Income Surges",
-            "url": "https://kenyanwallstreet.com/",
-            "tickers": "SCBK, SBIC, DTK",
-            "taylor_knock_on": "SCBK's 74.3% UK parent and SBIC's 75% SA parent continue high cash extraction; accumulate 3-4 weeks prior to Book Closure.",
-        },
-        {
-            "source": "Business Daily Africa (Markets & Corporate)",
-            "title": "Medical Insurers Face 11% Healthcare Claims Inflation Squeeze; Jubilee (JUB) & CIC Offset via KES 160B+ Bond & MMF Float",
-            "url": "https://www.businessdailyafrica.com/",
-            "tickers": "JUB, CIC, BRIT, KNRE",
-            "taylor_knock_on": "Avoid pure health underwriters without bond float; JUB's KES 18B+ investment income shields dividend.",
-        },
-        {
-            "source": "Faida Investment Bank (fib.co.ke/live-markets)",
-            "title": "Onset of Rains Lifts Masinga Hydro Dam Levels & Rift Valley Tea Flush — KenGen (KEGN), Kapchorua (KAPC) & EABL in Focus",
-            "url": "https://fib.co.ke/live-markets/",
-            "tickers": "KEGN, KAPC, KUKZ, EABL",
-            "taylor_knock_on": "Zero-fuel hydro dispatch boosts KEGN margins; sorghum/barley harvest lowers EABL raw material cost.",
-        },
-        {
-            "source": "Kenyan Wall Street (Corporate Actions)",
-            "title": "KCB Group Completes NBK Disposal to Access Bank, Removing Tier-1 Capital Drag Ahead of Dividend Window",
-            "url": "https://kenyanwallstreet.com/",
-            "tickers": "KCB, NCBA, EQTY",
-            "taylor_knock_on": "Note 34 capital drag eliminated; unlocks +240 bps capital buffer for KCB dividend restoration.",
-        },
-        {
-            "source": "Business Daily Africa (Insider & Board Tracker)",
-            "title": "John Kibunga Kimani & Baloobhai Patel Tighten Grip on Cash-Rich Kakuzi (KUKZ) and Carbacid (CARB)",
-            "url": "https://www.businessdailyafrica.com/",
-            "tickers": "KUKZ, CARB, IMH",
-            "taylor_knock_on": "Public float under 15% on KUKZ; CARB sitting on KES 4.5B cash/investments (~100% of market cap).",
-        },
-    ]
+    def _scrape_kws() -> List[Dict[str, str]]:
+        out: List[Dict[str, str]] = []
+        html = curl_get("https://kenyanwallstreet.com/", timeout=10)
+        if not html:
+            return out
+        soup = BeautifulSoup(html, "html.parser")
+        seen = set()
+        skip_prefixes = ("/category/", "/tag/", "/author/", "/page/", "/_next", "/about", "/contact", "/search", "/privacy", "/terms", "/dictionary/", "/partnerships/", "/events")
+        for a in soup.find_all("a", href=True):
+            href = a["href"].strip()
+            if not href.startswith("/") or len(href) < 24 or any(href.startswith(p) for p in skip_prefixes):
+                continue
+            full = "https://kenyanwallstreet.com" + href
+            if full in seen:
+                continue
+            raw_txt = re.sub(r"\s+", " ", a.get_text(" ", strip=True))
+            if "sponsored by" in raw_txt.lower() or "financial dictionary" in raw_txt.lower():
+                continue
+            h_el = a.find(["h1", "h2", "h3", "h4"])
+            title = re.sub(r"\s+", " ", h_el.get_text(" ", strip=True)) if h_el else raw_txt
+            title = re.sub(r"^(?:Profile|Markets|News|Opinion|Analysis|Banking|Economy)\s+(?:[A-Z]{3}\s+\d{1,2},\s+20\d{2}\s+)?", "", title, flags=re.I).strip()
+            if len(title) < 24:
+                continue
+            seen.add(full)
+            tickers, knock = _tag_article_tickers(title)
+            out.append({
+                "source": "Kenyan Wall Street",
+                "title": title[:160],
+                "url": full,
+                "published": "Live",
+                "tickers": tickers,
+                "taylor_knock_on": knock,
+                "status": "LIVE_ARTICLE",
+            })
+            if len(out) >= 5:
+                break
+        return out
 
-    for item in live_items:
-        item["tickers"] = "NSE MACRO"
-        item["taylor_knock_on"] = "Live headline ingested — cross-check against Note 5 Segment & Supply-Chain Graph."
+    live_items: List[Dict[str, str]] = []
+    with ThreadPoolExecutor(max_workers=4) as ex:
+        futs = [
+            ex.submit(_scrape_bd, "https://www.businessdailyafrica.com/bd/markets", "Business Daily Markets"),
+            ex.submit(_scrape_bd, "https://www.businessdailyafrica.com/bd/corporate", "Business Daily Corporate"),
+            ex.submit(_scrape_capitalfm),
+            ex.submit(_scrape_kws),
+        ]
+        for fut in futs:
+            try:
+                live_items.extend(fut.result())
+            except Exception:
+                pass
 
-    return live_items + curated_nse_desk
+    # Fallback to Google News Kenya NSE RSS only if direct sources returned < 5 articles
+    if len(live_items) < 5:
+        raw = curl_get("https://news.google.com/rss/search?q=Nairobi+Securities+Exchange+OR+NSE+Kenya&hl=en-KE&gl=KE&ceid=KE:en", timeout=10)
+        if raw and "<item>" in raw:
+            try:
+                root = ET.fromstring(raw)
+                for item in root.findall(".//item")[:8]:
+                    title = (item.findtext("title") or "").strip()
+                    link = (item.findtext("link") or "").strip()
+                    pub = (item.findtext("pubDate") or "").strip()[:22]
+                    if title and link.startswith("http"):
+                        tickers, knock = _tag_article_tickers(title)
+                        live_items.append({
+                            "source": "Google News Kenya (NSE)",
+                            "title": title,
+                            "url": link,
+                            "published": pub,
+                            "tickers": tickers,
+                            "taylor_knock_on": knock,
+                            "status": "LIVE_ARTICLE",
+                        })
+            except Exception:
+                pass
+
+    # Deduplicate by URL and prioritize items that mention specific NSE tickers first
+    dedup: List[Dict[str, str]] = []
+    seen_urls = set()
+    for it in live_items:
+        u = it.get("url", "")
+        if u and u not in seen_urls:
+            seen_urls.add(u)
+            dedup.append(it)
+
+    dedup.sort(key=lambda x: (0 if x.get("tickers") != "NSE MACRO" else 1))
+    result = dedup[:18]
+
+    if result:
+        _MARKET_NEWS_CACHE["ts"] = now
+        _MARKET_NEWS_CACHE["items"] = result
+    return result
 
 
 def interrogate_custom_annual_report_text(raw_text: str) -> Dict[str, Any]:

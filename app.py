@@ -83,8 +83,8 @@ def build_enriched_company_payload() -> dict:
         c_copy["subsidiary_tree"] = get_subsidiary_tree(ticker, c_copy)
         tech = get_technical_snapshot(ticker, fundamental_alpha=float(fm.get("alpha_score", 0)))
         c_copy["technical"] = tech
-        # Keep spot price fresh using latest TradingView NSEKE close from nse_data.db when available
-        if tech.get("tv_close"):
+        # Only fall back to cached nse_data.db TradingView close if live NSEKE feed has no quote for this ticker
+        if tech.get("tv_close") and not c_copy.get("live_synced"):
             c_copy["price_kes"] = tech["tv_close"]
             c_copy["current_price"] = tech["tv_close"]
             if tech.get("tv_chg_1d_pct") is not None:
@@ -155,15 +155,31 @@ def api_family_tree(ticker: str):
 @app.route("/api/sync_live_nse", methods=["POST", "GET"])
 def api_sync_live_nse():
     snap = sync_all_live_nse_data()
-    export_7yr_audited_reports(BASE_DIR)
+    tickers_payload = {}
+    for sym, info in (snap.get("tickers") or {}).items():
+        tickers_payload[sym] = {
+            "price": info.get("price"),
+            "change": info.get("change", 0.0),
+            "change_pct": info.get("change_pct", 0.0),
+            "volume": info.get("volume", 0),
+        }
     return jsonify({
         "status": "ok",
+        "source": snap.get("source"),
         "scraped_at": snap.get("scraped_at"),
         "nasi_index": snap.get("nasi_index"),
         "nasi_change": snap.get("nasi_change"),
         "market_cap": snap.get("market_cap"),
-        "active_tickers_count": len(snap.get("tickers", {})),
+        "active_tickers_count": len(tickers_payload),
+        "tickers": tickers_payload,
     })
+
+
+@app.route("/api/market_news")
+def api_market_news():
+    force = request.args.get("force", "").lower() in ("1", "true", "yes")
+    items = fetch_live_kenyan_market_news(force=force)
+    return jsonify({"status": "ok", "count": len(items), "items": items})
 
 
 @app.route("/api/kmd/status")
@@ -231,7 +247,8 @@ def api_company_news(ticker: str):
     comp = companies.get(t)
     if not comp:
         return jsonify({"ticker": t, "news": []}), 404
-    items = fetch_company_news(t, comp["name"], limit=8)
+    force = request.args.get("force", "").lower() in ("1", "true", "yes")
+    items = fetch_company_news(t, comp["name"], limit=8, force=force)
     return jsonify({"ticker": t, "name": comp["name"], "news": items})
 
 

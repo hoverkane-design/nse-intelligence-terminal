@@ -625,12 +625,12 @@ def build_profit_bridge(ticker: str, company: Dict[str, Any]) -> Dict[str, Any]:
 # ==============================================================================
 # 3. LIVE COMPANY-SPECIFIC NEWS FEED (Google News RSS filtered per NSE ticker)
 # ==============================================================================
-def fetch_company_news(ticker: str, company_name: str, limit: int = 8) -> List[Dict[str, str]]:
+def fetch_company_news(ticker: str, company_name: str, limit: int = 8, force: bool = False) -> List[Dict[str, str]]:
     """Fetch live Kenyan financial news specifically for `company_name` / `ticker`."""
     sym = ticker.strip().upper()
     now = time.time()
     cached = _COMPANY_NEWS_CACHE.get(sym)
-    if cached and (now - cached[0]) < _NEWS_TTL_SEC:
+    if not force and cached and (now - cached[0]) < _NEWS_TTL_SEC:
         return cached[1]
 
     # Build clean search term (strip Plc / Ltd / Kenya for broader match)

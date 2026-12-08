@@ -327,15 +327,15 @@
         </div>
         <div class="stock-meta">
           <span>
-            <strong style="color:#fff;">KES {{ "%.2f"|format(c.price_kes) }}</strong>
-            <span style="color:{% if c.live_change >= 0 %}var(--green){% else %}var(--red){% endif %};">
+            <strong id="price-{{ c.ticker }}" style="color:#fff;">KES {{ "%.2f"|format(c.price_kes) }}</strong>
+            <span id="chg-{{ c.ticker }}" style="color:{% if c.live_change >= 0 %}var(--green){% else %}var(--red){% endif %};">
               ({{ "%+.2f"|format(c.live_change or 0) }} / {{ "%+.2f"|format(c.live_change_pct or 0) }}%)
             </span>
           </span>
           <span>Target: <strong style="color:var(--amber);">{{ "%.2f"|format(c.fair_value_kes) }}</strong></span>
         </div>
         <div class="stock-meta">
-          <span>Vol: {{ "{:,}".format(c.live_volume or 0) }}</span>
+          <span id="vol-{{ c.ticker }}">Vol: {{ "{:,}".format(c.live_volume or 0) }}</span>
           <span>Div Yield: {{ c.forensic_metrics.div_yield_pct }}%</span>
         </div>
       </div>
@@ -748,26 +748,31 @@
       <div id="tab-news" class="tab-pane">
         <div class="grid-2">
           <div class="card">
-            <h3>Live Kenyan Market Intelligence Feeds</h3>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+              <h3 style="margin:0;">Live Kenyan Market Intelligence Feeds (Direct Articles)</h3>
+              <button class="btn btn-cyan" style="padding:4px 9px; font-size:11px;" onclick="refreshMarketNews(this)">⟳ Refresh Articles</button>
+            </div>
             <p style="color:var(--muted); margin-bottom:8px;">
-              Connected sources: <a href="https://kenyanwallstreet.com/" target="_blank" style="color:var(--cyan);">KenyanWallStreet.com</a> •
-              <a href="https://www.businessdailyafrica.com/" target="_blank" style="color:var(--cyan);">BusinessDailyAfrica.com</a> •
-              <a href="https://fib.co.ke/live-markets/" target="_blank" style="color:var(--cyan);">Faida IB (fib.co.ke/live-markets)</a>
+              Direct article links from <a href="https://www.businessdailyafrica.com/bd/markets" target="_blank" style="color:var(--cyan);">Business Daily Markets</a> •
+              <a href="https://www.capitalfm.co.ke/business/" target="_blank" style="color:var(--cyan);">Capital FM Business</a> •
+              <a href="https://kenyanwallstreet.com/" target="_blank" style="color:var(--cyan);">Kenyan Wall Street</a>
             </p>
+            <div id="market-news-list">
             {% for item in news_feed %}
             <div style="border-bottom:1px solid var(--border); padding:8px 0;">
-              <div style="display:flex; justify-content:space-between;">
-                <span class="tag amber">{{ item.source }}</span>
+              <div style="display:flex; justify-content:space-between; gap:6px; flex-wrap:wrap;">
+                <span class="tag amber">{{ item.source }}{% if item.published %} • {{ item.published }}{% endif %}</span>
                 <span class="tag green">{{ item.tickers }}</span>
               </div>
               <div style="font-weight:700; margin-top:4px;">
-                <a href="{{ item.url }}" target="_blank" style="color:var(--text); text-decoration:none;">{{ item.title }}</a>
+                <a href="{{ item.url }}" target="_blank" rel="noopener noreferrer" style="color:var(--text); text-decoration:underline; text-decoration-color:rgba(6,182,212,0.45);">{{ item.title }} ↗</a>
               </div>
               <div style="color:var(--cyan); font-size:11px; margin-top:3px;">
                 <strong>Taylor Knock-On:</strong> {{ item.taylor_knock_on }}
               </div>
             </div>
             {% endfor %}
+            </div>
           </div>
 
           <div class="card">
@@ -1250,7 +1255,7 @@
       const box = document.getElementById('aw-company-news');
       box.innerHTML = `<div style="color:var(--muted);">Fetching live Kenya news for ${ticker}...</div>`;
       try {
-        const resp = await fetch(`/api/company_news/${ticker}`);
+        const resp = await fetch(`/api/company_news/${ticker}${force ? '?force=1' : ''}`);
         const data = await resp.json();
         const items = data.news || [];
         if (!items.length) {
@@ -1438,23 +1443,93 @@
       }, { responsive: true, displayModeBar: false });
     }
 
-    async function syncLiveNSE(btn) {
-      const orig = btn.innerText;
-      btn.innerText = 'Syncing Live NSE...';
-      btn.disabled = true;
+    function applyLiveMarketUpdate(data) {
+      if (!data || data.status !== 'ok') return;
+      const banner = document.getElementById('nasi-banner');
+      if (banner) {
+        banner.innerText = `LIVE NSE: NASI ${data.nasi_index || '231.74'} (${data.nasi_change || '0.00%'}) • MCap: ${data.market_cap || 'KES 4.0Tr'} • Synced: ${data.scraped_at || 'Live'}`;
+      }
+      const ticks = data.tickers || {};
+      Object.keys(COMPANIES).forEach(sym => {
+        const lookup = sym === 'HFCK' ? 'HFCB' : sym;
+        const info = ticks[lookup] || ticks[sym];
+        if (!info || !info.price) return;
+        const p = Number(info.price);
+        const chg = Number(info.change || 0);
+        const pct = Number(info.change_pct || 0);
+        const vol = Number(info.volume || 0);
+        COMPANIES[sym].price_kes = p;
+        COMPANIES[sym].current_price = p;
+        COMPANIES[sym].live_change = chg;
+        COMPANIES[sym].live_change_pct = pct;
+        COMPANIES[sym].live_volume = vol;
+
+        const pEl = document.getElementById(`price-${sym}`);
+        if (pEl) pEl.innerText = `KES ${p.toFixed(2)}`;
+        const cEl = document.getElementById(`chg-${sym}`);
+        if (cEl) {
+          cEl.style.color = chg >= 0 ? 'var(--green)' : 'var(--red)';
+          cEl.innerText = `(${chg >= 0 ? '+' : ''}${chg.toFixed(2)} / ${pct >= 0 ? '+' : ''}${pct.toFixed(2)}%)`;
+        }
+        const vEl = document.getElementById(`vol-${sym}`);
+        if (vEl) vEl.innerText = `Vol: ${vol.toLocaleString()}`;
+      });
+    }
+
+    async function syncLiveNSE(btn, silent = false) {
+      const orig = btn ? btn.innerText : '';
+      if (btn) {
+        btn.innerText = 'Syncing Live NSE...';
+        btn.disabled = true;
+      }
       try {
         const resp = await fetch('/api/sync_live_nse', { method: 'POST' });
         const data = await resp.json();
         if (data.status === 'ok') {
-          window.location.reload();
+          applyLiveMarketUpdate(data);
+        }
+      } catch (e) {
+        if (!silent) console.error(e);
+      } finally {
+        if (btn) {
+          btn.innerText = orig;
+          btn.disabled = false;
+        }
+      }
+    }
+
+    async function refreshMarketNews(btn) {
+      const orig = btn ? btn.innerText : '';
+      if (btn) { btn.innerText = 'Fetching Articles...'; btn.disabled = true; }
+      try {
+        const resp = await fetch('/api/market_news?force=1');
+        const data = await resp.json();
+        const box = document.getElementById('market-news-list');
+        if (box && data.items && data.items.length) {
+          box.innerHTML = data.items.map(item => `
+            <div style="border-bottom:1px solid var(--border); padding:8px 0;">
+              <div style="display:flex; justify-content:space-between; gap:6px; flex-wrap:wrap;">
+                <span class="tag amber">${item.source}${item.published ? ' • ' + item.published : ''}</span>
+                <span class="tag green">${item.tickers || 'NSE MACRO'}</span>
+              </div>
+              <div style="font-weight:700; margin-top:4px;">
+                <a href="${item.url}" target="_blank" rel="noopener noreferrer" style="color:var(--text); text-decoration:underline; text-decoration-color:rgba(6,182,212,0.45);">${item.title} ↗</a>
+              </div>
+              <div style="color:var(--cyan); font-size:11px; margin-top:3px;">
+                <strong>Taylor Knock-On:</strong> ${item.taylor_knock_on || ''}
+              </div>
+            </div>
+          `).join('');
         }
       } catch (e) {
         console.error(e);
       } finally {
-        btn.innerText = orig;
-        btn.disabled = false;
+        if (btn) { btn.innerText = orig; btn.disabled = false; }
       }
     }
+
+    // Auto-poll live NSE prices every 90 seconds so prices & volumes stay fresh automatically
+    setInterval(() => syncLiveNSE(null, true), 90000);
 
     async function syncKMDRains(btn) {
       const orig = btn.innerText;

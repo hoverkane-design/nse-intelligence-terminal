@@ -1,125 +1,454 @@
 {
-  "scraped_at": "2026-12-07 09:48:01 EAT",
-  "source": "https://afx.kwayisi.org/nse/",
+  "scraped_at": "2026-12-08 05:04:16 EAT",
+  "scraped_epoch": 1796695456.5027676,
+  "source": "TradingView Live NSEKE Exchange Feed",
   "nasi_index": 231.74,
-  "nasi_change": "+1.96",
-  "market_cap": "KES 3.97Tr",
+  "nasi_change": "+0.45%",
+  "nasi_ytd": "+45.16 (24.2%)",
+  "market_cap": "KES 3.84Tr",
   "tickers": {
+    "SCOM": {
+      "ticker": "SCOM",
+      "slug": "scom",
+      "name": "Safaricom PLC",
+      "volume": 2884145,
+      "price": 33.7,
+      "change": 0.5,
+      "change_pct": 1.51,
+      "prev_close": 33.2,
+      "metrics": {
+        "open": "33.00",
+        "low_high": "33.00 / 34.50",
+        "pe_ratio": "14.12",
+        "eps": "2.3867",
+        "div_yield": "6.09%",
+        "dps": "2.05",
+        "market_cap": "KES 1301.49B"
+      },
+      "performance": {
+        "1WK": "+2.12%",
+        "4WK": "-3.71%",
+        "3MO": "-8.92%",
+        "6MO": "+7.32%",
+        "1YR": "+15.02%",
+        "YTD": "+18.25%"
+      },
+      "history_10d": []
+    },
+    "EQTY": {
+      "ticker": "EQTY",
+      "slug": "eqty",
+      "name": "Equity Group Holdings Limited",
+      "volume": 4570174,
+      "price": 95.75,
+      "change": -1.0,
+      "change_pct": -1.03,
+      "prev_close": 96.75,
+      "metrics": {
+        "deals": "54",
+        "turnover": "572,840.50",
+        "eps": "23.4820",
+        "dps": "5.81",
+        "div_yield": "6.07%",
+        "open": "96.00",
+        "low_high": "95.00 / 96.75",
+        "pe_ratio": "4.08",
+        "market_cap": "KES 357.56B"
+      },
+      "performance": {
+        "1WK": "+1.32%",
+        "4WK": "-4.25%",
+        "3MO": "-8.81%",
+        "6MO": "+27.67%",
+        "1YR": "+54.44%",
+        "YTD": "+43.98%"
+      },
+      "history_10d": []
+    },
+    "KCB": {
+      "ticker": "KCB",
+      "slug": "kcb",
+      "name": "KCB Group PLC",
+      "volume": 246713,
+      "price": 88.25,
+      "change": 0.5,
+      "change_pct": 0.57,
+      "prev_close": 87.75,
+      "metrics": {
+        "deals": "44",
+        "turnover": "1.36M",
+        "eps": "23.2594",
+        "dps": "5.06",
+        "div_yield": "5.73%",
+        "open": "89.75",
+        "low_high": "87.25 / 89.75",
+        "pe_ratio": "3.79",
+        "market_cap": "KES 280.37B"
+      },
+      "performance": {
+        "1WK": "+4.44%",
+        "4WK": "-1.94%",
+        "3MO": "-10.18%",
+        "6MO": "+26.98%",
+        "1YR": "+55.51%",
+        "YTD": "+34.22%"
+      },
+      "history_10d": []
+    },
+    "EABL": {
+      "ticker": "EABL",
+      "slug": "eabl",
+      "name": "East African Breweries Plc",
+      "volume": 4351,
+      "price": 277.0,
+      "change": 0.0,
+      "change_pct": 0.0,
+      "prev_close": 277.0,
+      "metrics": {
+        "deals": "6",
+        "turnover": "47,921.00",
+        "eps": "19.0813",
+        "dps": "12.77",
+        "div_yield": "4.61%",
+        "open": "277.00",
+        "low_high": "275.50 / 279.00",
+        "pe_ratio": "14.52",
+        "market_cap": "KES 217.07B"
+      },
+      "performance": {
+        "1WK": "-1.16%",
+        "4WK": "+2.21%",
+        "3MO": "-4.48%",
+        "6MO": "+13.29%",
+        "1YR": "+25.91%",
+        "YTD": "+4.53%"
+      },
+      "history_10d": []
+    },
+    "COOP": {
+      "ticker": "COOP",
+      "slug": "coop",
+      "name": "Co-operative Bank of Kenya Ltd.",
+      "volume": 562257,
+      "price": 37.4,
+      "change": 0.7,
+      "change_pct": 1.91,
+      "prev_close": 36.7,
+      "metrics": {
+        "deals": "31",
+        "turnover": "953,471.50",
+        "eps": "6.0711",
+        "dps": "3.07",
+        "div_yield": "8.22%",
+        "open": "37.75",
+        "low_high": "36.50 / 37.80",
+        "pe_ratio": "6.16",
+        "market_cap": "KES 214.15B"
+      },
+      "performance": {
+        "1WK": "+3.31%",
+        "4WK": "+1.08%",
+        "3MO": "-1.45%",
+        "6MO": "+20.65%",
+        "1YR": "+59.83%",
+        "YTD": "+56.16%"
+      },
+      "history_10d": []
+    },
+    "KPC": {
+      "ticker": "KPC",
+      "slug": "kpc",
+      "name": "Kenya Pipeline Company PLC",
+      "volume": 254639,
+      "price": 9.8,
+      "change": -0.2,
+      "change_pct": -2.0,
+      "prev_close": 10.0,
+      "metrics": {
+        "deals": "34",
+        "turnover": "49,756.28",
+        "eps": "0.4122",
+        "open": "9.98",
+        "low_high": "9.80 / 10.00",
+        "market_cap": "KES 181.73B"
+      },
+      "performance": {
+        "1WK": "-8.84%",
+        "4WK": "-14.78%",
+        "3MO": "+8.89%",
+        "6MO": "+7.46%",
+        "1YR": "+5.38%",
+        "YTD": "+5.38%"
+      },
+      "history_10d": []
+    },
     "ABSA": {
       "ticker": "ABSA",
       "slug": "absa",
       "name": "Absa Bank Kenya Plc",
-      "volume": 523,
-      "price": 30.1,
+      "volume": 58915,
+      "price": 30.0,
       "change": 0.0,
       "change_pct": 0.0,
-      "prev_close": 30.1,
+      "prev_close": 30.0,
       "metrics": {
         "deals": "21",
         "turnover": "15,742.30",
-        "eps": "4.0597",
-        "dps": "2.05",
-        "div_yield": "6.81%"
+        "eps": "4.0058",
+        "dps": "2.34",
+        "div_yield": "7.81%",
+        "open": "30.10",
+        "low_high": "29.70 / 30.35",
+        "pe_ratio": "7.49",
+        "market_cap": "KES 163.49B"
       },
-      "performance": {},
+      "performance": {
+        "1WK": "-6.25%",
+        "4WK": "-3.23%",
+        "3MO": "-13.79%",
+        "6MO": "+4.35%",
+        "1YR": "+33.33%",
+        "YTD": "+20.00%"
+      },
       "history_10d": []
     },
-    "ALP": {
-      "ticker": "ALP",
-      "slug": "alp",
-      "name": "ALP Real Estate Investment Trust",
-      "volume": 0,
-      "price": 1.02,
-      "change": 0.0,
-      "change_pct": 0.0,
-      "prev_close": 1.02,
+    "NCBA": {
+      "ticker": "NCBA",
+      "slug": "ncba",
+      "name": "NCBA Group PLC",
+      "volume": 451665,
+      "price": 90.0,
+      "change": 1.25,
+      "change_pct": 1.41,
+      "prev_close": 88.75,
       "metrics": {
-        "deals": "0",
-        "turnover": "0.00",
-        "eps": "0.00"
+        "open": "90.00",
+        "low_high": "88.25 / 90.50",
+        "pe_ratio": "5.75",
+        "eps": "15.6492",
+        "div_yield": "9.30%",
+        "dps": "8.37",
+        "market_cap": "KES 147.86B"
       },
-      "performance": {},
+      "performance": {
+        "1WK": "+0.56%",
+        "4WK": "-1.37%",
+        "3MO": "-2.17%",
+        "6MO": "+0.28%",
+        "1YR": "+15.38%",
+        "YTD": "+6.51%"
+      },
       "history_10d": []
     },
-    "AMAC": {
-      "ticker": "AMAC",
-      "slug": "amac",
-      "name": "Africa Mega Agricorp",
-      "volume": 0,
-      "price": 296.0,
-      "change": 0.0,
-      "change_pct": 0.0,
-      "prev_close": 296.0,
-      "metrics": {
-        "deals": "0",
-        "turnover": "0.00",
-        "eps": "0.00"
-      },
-      "performance": {},
-      "history_10d": []
-    },
-    "BAT": {
-      "ticker": "BAT",
-      "slug": "bat",
-      "name": "British American Tobacco Kenya",
-      "volume": 1442,
-      "price": 477.0,
-      "change": -3.5,
-      "change_pct": -0.73,
-      "prev_close": 480.5,
+    "IMH": {
+      "ticker": "IMH",
+      "slug": "imh",
+      "name": "I&M Group Plc",
+      "volume": 28360,
+      "price": 79.5,
+      "change": 1.5,
+      "change_pct": 1.92,
+      "prev_close": 78.0,
       "metrics": {
         "deals": "16",
-        "turnover": "689,462.00",
-        "eps": "52.4562",
-        "dps": "70.00",
-        "div_yield": "14.6%"
+        "turnover": "319,020.00",
+        "eps": "11.8186",
+        "dps": "3.78",
+        "div_yield": "4.75%",
+        "open": "78.00",
+        "low_high": "77.75 / 80.00",
+        "pe_ratio": "6.73",
+        "market_cap": "KES 130.64B"
       },
-      "performance": {},
+      "performance": {
+        "1WK": "-3.05%",
+        "4WK": "-7.56%",
+        "3MO": "-3.64%",
+        "6MO": "+48.60%",
+        "1YR": "+74.73%",
+        "YTD": "+87.06%"
+      },
+      "history_10d": []
+    },
+    "SCBK": {
+      "ticker": "SCBK",
+      "slug": "scbk",
+      "name": "Standard Chartered Bank Kenya Ltd",
+      "volume": 8101,
+      "price": 329.0,
+      "change": 4.0,
+      "change_pct": 1.23,
+      "prev_close": 325.0,
+      "metrics": {
+        "open": "329.75",
+        "low_high": "320.00 / 329.75",
+        "pe_ratio": "11.14",
+        "eps": "29.5300",
+        "div_yield": "9.55%",
+        "dps": "31.42",
+        "market_cap": "KES 124.60B"
+      },
+      "performance": {
+        "1WK": "+6.47%",
+        "4WK": "+7.87%",
+        "3MO": "-5.73%",
+        "6MO": "-0.90%",
+        "1YR": "+14.63%",
+        "YTD": "+9.67%"
+      },
+      "history_10d": []
+    },
+    "SBIC": {
+      "ticker": "SBIC",
+      "slug": "sbic",
+      "name": "Stanbic Holdings Plc",
+      "volume": 2269,
+      "price": 268.0,
+      "change": -3.0,
+      "change_pct": -1.11,
+      "prev_close": 271.0,
+      "metrics": {
+        "open": "271.00",
+        "low_high": "265.00 / 271.00",
+        "pe_ratio": "7.69",
+        "eps": "34.8596",
+        "div_yield": "7.45%",
+        "dps": "19.97",
+        "market_cap": "KES 107.13B"
+      },
+      "performance": {
+        "1WK": "-3.25%",
+        "4WK": "+2.88%",
+        "3MO": "-4.11%",
+        "6MO": "-8.84%",
+        "1YR": "+41.05%",
+        "YTD": "+35.35%"
+      },
+      "history_10d": []
+    },
+    "KEGN": {
+      "ticker": "KEGN",
+      "slug": "kegn",
+      "name": "Kenya Electricity Generating Company PLC",
+      "volume": 625248,
+      "price": 9.56,
+      "change": -0.06,
+      "change_pct": -0.62,
+      "prev_close": 9.62,
+      "metrics": {
+        "deals": "73",
+        "turnover": "137,851.22",
+        "eps": "1.5894",
+        "dps": "0.75",
+        "div_yield": "7.80%",
+        "open": "9.64",
+        "low_high": "9.52 / 9.64",
+        "market_cap": "KES 63.44B"
+      },
+      "performance": {
+        "1WK": "-1.44%",
+        "4WK": "-4.02%",
+        "3MO": "-13.09%",
+        "6MO": "+5.05%",
+        "1YR": "+7.42%",
+        "YTD": "+5.52%"
+      },
       "history_10d": []
     },
     "BKG": {
       "ticker": "BKG",
       "slug": "bkg",
       "name": "BK Group Plc",
-      "volume": 0,
-      "price": 64.75,
-      "change": 0.0,
-      "change_pct": 0.0,
-      "prev_close": 64.75,
+      "volume": 846,
+      "price": 63.0,
+      "change": -2.0,
+      "change_pct": -3.08,
+      "prev_close": 65.0,
       "metrics": {
         "deals": "0",
         "turnover": "0.00",
-        "eps": "120.2151",
-        "dps": "53.04",
-        "div_yield": "84.5%"
+        "eps": "10.9108",
+        "dps": "4.58",
+        "div_yield": "7.27%",
+        "open": "64.00",
+        "low_high": "60.00 / 65.00",
+        "pe_ratio": "5.77",
+        "market_cap": "KES 58.07B"
       },
-      "performance": {},
+      "performance": {
+        "1WK": "+1.61%",
+        "4WK": "+1.61%",
+        "3MO": "-3.82%",
+        "6MO": "+16.67%",
+        "1YR": "+48.24%",
+        "YTD": "+46.51%"
+      },
       "history_10d": []
     },
-    "BOC": {
-      "ticker": "BOC",
-      "slug": "boc",
-      "name": "BOC Kenya Ltd",
-      "volume": 81,
-      "price": 175.0,
-      "change": -1.0,
-      "change_pct": -0.57,
-      "prev_close": 176.0,
+    "DTK": {
+      "ticker": "DTK",
+      "slug": "dtk",
+      "name": "Diamond Trust Bank Kenya Ltd.",
+      "volume": 20435,
+      "price": 180.75,
+      "change": -0.25,
+      "change_pct": -0.14,
+      "prev_close": 181.0,
       "metrics": {
-        "deals": "3",
-        "turnover": "14,175.00",
-        "eps": "16.0828",
-        "dps": "12.85",
-        "div_yield": "7.33%"
+        "deals": "10",
+        "turnover": "61,093.50",
+        "eps": "39.4710",
+        "dps": "9.00",
+        "div_yield": "4.98%",
+        "open": "180.75",
+        "low_high": "180.25 / 181.00",
+        "pe_ratio": "4.58",
+        "market_cap": "KES 50.54B"
       },
-      "performance": {},
+      "performance": {
+        "1WK": "-1.36%",
+        "4WK": "-4.37%",
+        "3MO": "-5.98%",
+        "6MO": "+26.40%",
+        "1YR": "+61.38%",
+        "YTD": "+59.25%"
+      },
+      "history_10d": []
+    },
+    "BAT": {
+      "ticker": "BAT",
+      "slug": "bat",
+      "name": "British American Tobacco Kenya PLC",
+      "volume": 11966,
+      "price": 460.0,
+      "change": -16.0,
+      "change_pct": -3.36,
+      "prev_close": 476.0,
+      "metrics": {
+        "deals": "16",
+        "turnover": "689,462.00",
+        "eps": "52.4562",
+        "dps": "67.02",
+        "div_yield": "14.57%",
+        "open": "478.00",
+        "low_high": "451.00 / 480.00",
+        "market_cap": "KES 48.05B"
+      },
+      "performance": {
+        "1WK": "-13.86%",
+        "4WK": "-18.58%",
+        "3MO": "-19.16%",
+        "6MO": "-11.54%",
+        "1YR": "+5.02%",
+        "YTD": "+0.22%"
+      },
       "history_10d": []
     },
     "BRIT": {
       "ticker": "BRIT",
       "slug": "brit",
-      "name": "Britam Holdings Ltd",
-      "volume": 290,
+      "name": "Britam Holdings PLC",
+      "volume": 24967,
       "price": 18.0,
       "change": 0.0,
       "change_pct": 0.0,
@@ -127,811 +456,1206 @@
       "metrics": {
         "deals": "10",
         "turnover": "5,270.00",
-        "eps": "2.1941"
+        "eps": "2.5611",
+        "open": "18.00",
+        "low_high": "17.95 / 18.50",
+        "pe_ratio": "7.03",
+        "market_cap": "KES 45.42B"
       },
-      "performance": {},
-      "history_10d": []
-    },
-    "CARB": {
-      "ticker": "CARB",
-      "slug": "carb",
-      "name": "Carbacid Investments",
-      "volume": 61,
-      "price": 35.0,
-      "change": 0.15,
-      "change_pct": 0.43,
-      "prev_close": 34.85,
-      "metrics": {
-        "deals": "3",
-        "turnover": "2,135.00",
-        "eps": "4.0531",
-        "dps": "2.00",
-        "div_yield": "5.74%"
+      "performance": {
+        "1WK": "+0.84%",
+        "4WK": "+0.84%",
+        "3MO": "-16.28%",
+        "6MO": "+44.58%",
+        "1YR": "+106.90%",
+        "YTD": "+98.24%"
       },
-      "performance": {},
-      "history_10d": []
-    },
-    "CGEN": {
-      "ticker": "CGEN",
-      "slug": "cgen",
-      "name": "Car and General Kenya Ltd",
-      "volume": 163,
-      "price": 260.0,
-      "change": -1.25,
-      "change_pct": -0.48,
-      "prev_close": 261.25,
-      "metrics": {
-        "deals": "1",
-        "turnover": "42,380.00",
-        "eps": "30.4975",
-        "dps": "3.42",
-        "div_yield": "1.28%"
-      },
-      "performance": {},
-      "history_10d": []
-    },
-    "CIC": {
-      "ticker": "CIC",
-      "slug": "cic",
-      "name": "CIC Insurance Group Ltd",
-      "volume": 1822,
-      "price": 4.4,
-      "change": -0.01,
-      "change_pct": -0.23,
-      "prev_close": 4.41,
-      "metrics": {
-        "deals": "24",
-        "turnover": "8,016.80",
-        "eps": "0.2046",
-        "dps": "0.1182",
-        "div_yield": "2.68%"
-      },
-      "performance": {},
-      "history_10d": []
-    },
-    "COOP": {
-      "ticker": "COOP",
-      "slug": "coop",
-      "name": "Co-operative Bank of Kenya",
-      "volume": 25257,
-      "price": 37.75,
-      "change": 1.25,
-      "change_pct": 3.42,
-      "prev_close": 36.5,
-      "metrics": {
-        "deals": "31",
-        "turnover": "953,471.50",
-        "eps": "5.29",
-        "dps": "3.00",
-        "div_yield": "8.22%"
-      },
-      "performance": {},
-      "history_10d": []
-    },
-    "CRWN": {
-      "ticker": "CRWN",
-      "slug": "crwn",
-      "name": "Crown Paints Kenya Ltd",
-      "volume": 0,
-      "price": 60.5,
-      "change": 0.0,
-      "change_pct": 0.0,
-      "prev_close": 60.5,
-      "metrics": {
-        "deals": "0",
-        "turnover": "0.00",
-        "eps": "6.66",
-        "dps": "3.00",
-        "div_yield": "4.92%"
-      },
-      "performance": {},
-      "history_10d": []
-    },
-    "CTUM": {
-      "ticker": "CTUM",
-      "slug": "ctum",
-      "name": "Centum Investment Company",
-      "volume": 1320,
-      "price": 17.0,
-      "change": 0.3,
-      "change_pct": 1.8,
-      "prev_close": 16.7,
-      "metrics": {
-        "deals": "8",
-        "turnover": "21,985.00",
-        "eps": "2.0791",
-        "dps": "0.32",
-        "div_yield": "1.92%"
-      },
-      "performance": {},
-      "history_10d": []
-    },
-    "DNTE": {
-      "ticker": "DNTE",
-      "slug": "dnte",
-      "name": "Dangote Petroleum Refinery GDR",
-      "volume": 1231,
-      "price": 55.0,
-      "change": -0.5,
-      "change_pct": -0.9,
-      "prev_close": 55.5,
-      "metrics": {
-        "deals": "12",
-        "turnover": "68,048.00"
-      },
-      "performance": {},
-      "history_10d": []
-    },
-    "DTK": {
-      "ticker": "DTK",
-      "slug": "dtk",
-      "name": "Diamond Trust Bank Kenya Ltd",
-      "volume": 338,
-      "price": 180.75,
-      "change": 0.0,
-      "change_pct": 0.0,
-      "prev_close": 180.75,
-      "metrics": {
-        "deals": "10",
-        "turnover": "61,093.50",
-        "eps": "36.7304",
-        "dps": "9.00",
-        "div_yield": "4.98%"
-      },
-      "performance": {},
-      "history_10d": []
-    },
-    "EABL": {
-      "ticker": "EABL",
-      "slug": "eabl",
-      "name": "East African Breweries Ltd",
-      "volume": 173,
-      "price": 277.0,
-      "change": 1.5,
-      "change_pct": 0.54,
-      "prev_close": 275.5,
-      "metrics": {
-        "deals": "6",
-        "turnover": "47,921.00",
-        "eps": "15.9132",
-        "dps": "9.50",
-        "div_yield": "3.42%"
-      },
-      "performance": {},
-      "history_10d": []
-    },
-    "EGAD": {
-      "ticker": "EGAD",
-      "slug": "egad",
-      "name": "Eaagads Ltd",
-      "volume": 0,
-      "price": 27.75,
-      "change": 0.0,
-      "change_pct": 0.0,
-      "prev_close": 27.75,
-      "metrics": {
-        "deals": "0",
-        "turnover": "0.00",
-        "eps": "0.3683"
-      },
-      "performance": {},
-      "history_10d": []
-    },
-    "EQTY": {
-      "ticker": "EQTY",
-      "slug": "eqty",
-      "name": "Equity Group Holdings Ltd",
-      "volume": 5967,
-      "price": 96.0,
-      "change": 1.25,
-      "change_pct": 1.32,
-      "prev_close": 94.75,
-      "metrics": {
-        "deals": "54",
-        "turnover": "572,840.50",
-        "eps": "20.0053",
-        "dps": "5.75",
-        "div_yield": "6.07%"
-      },
-      "performance": {},
-      "history_10d": []
-    },
-    "EVRD": {
-      "ticker": "EVRD",
-      "slug": "evrd",
-      "name": "Eveready East Africa Ltd",
-      "volume": 30344,
-      "price": 0.9,
-      "change": 0.0,
-      "change_pct": 0.0,
-      "prev_close": 0.9,
-      "metrics": {
-        "deals": "19",
-        "turnover": "28,201.00",
-        "eps": "0.00"
-      },
-      "performance": {},
       "history_10d": []
     },
     "FMLY": {
       "ticker": "FMLY",
       "slug": "fmly",
-      "name": "Family Bank Ltd",
-      "volume": 690,
-      "price": 27.0,
-      "change": -0.2,
-      "change_pct": -0.74,
-      "prev_close": 27.2,
-      "metrics": {
-        "deals": "22",
-        "turnover": "18,668.00"
-      },
-      "performance": {},
-      "history_10d": []
-    },
-    "FTGH": {
-      "ticker": "FTGH",
-      "slug": "ftgh",
-      "name": "Flame Tree Group Holdings",
-      "volume": 101,
-      "price": 2.06,
-      "change": -0.05,
-      "change_pct": -2.37,
-      "prev_close": 2.11,
-      "metrics": {
-        "deals": "4",
-        "turnover": "208.28",
-        "eps": "-0.0894"
-      },
-      "performance": {},
-      "history_10d": []
-    },
-    "GLD": {
-      "ticker": "GLD",
-      "slug": "gld",
-      "name": "Absa NewGold ETF",
-      "volume": 5,
-      "price": 4550.0,
-      "change": 140.0,
-      "change_pct": 3.17,
-      "prev_close": 4410.0,
-      "metrics": {
-        "deals": "1",
-        "turnover": "22,750.00"
-      },
-      "performance": {},
-      "history_10d": []
-    },
-    "HAFR": {
-      "ticker": "HAFR",
-      "slug": "hafr",
-      "name": "Home Afrika Ltd",
-      "volume": 1974,
-      "price": 1.0,
-      "change": 0.01,
-      "change_pct": 1.01,
-      "prev_close": 0.99,
-      "metrics": {
-        "deals": "9",
-        "turnover": "1,974.00",
-        "eps": "0.0844"
-      },
-      "performance": {},
-      "history_10d": []
-    },
-    "HBE": {
-      "ticker": "HBE",
-      "slug": "hbe",
-      "name": "Homeboyz Entertainment",
-      "volume": 0,
-      "price": 4.66,
+      "name": "Family Bank Limited",
+      "volume": 143781,
+      "price": 27.9,
       "change": 0.0,
       "change_pct": 0.0,
-      "prev_close": 4.66,
+      "prev_close": 27.9,
       "metrics": {
-        "deals": "0",
-        "turnover": "0.00"
+        "deals": "22",
+        "turnover": "18,668.00",
+        "open": "27.20",
+        "low_high": "27.00 / 27.95",
+        "pe_ratio": "5.91",
+        "eps": "4.7215",
+        "market_cap": "KES 45.22B"
       },
-      "performance": {},
+      "performance": {
+        "1WK": "+7.31%",
+        "4WK": "+3.33%",
+        "3MO": "-7.31%",
+        "6MO": "-7.15%",
+        "1YR": "-7.15%",
+        "YTD": "-7.15%"
+      },
       "history_10d": []
     },
-    "HFCB": {
-      "ticker": "HFCB",
-      "slug": "hfcb",
-      "name": "HFCB Group",
-      "volume": 1151,
-      "price": 13.0,
-      "change": 0.65,
-      "change_pct": 5.26,
-      "prev_close": 12.35,
+    "KPLC": {
+      "ticker": "KPLC",
+      "slug": "kplc",
+      "name": "Kenya Power & Lighting Company Plc",
+      "volume": 274858,
+      "price": 19.9,
+      "change": 0.15,
+      "change_pct": 0.76,
+      "prev_close": 19.75,
       "metrics": {
-        "deals": "3",
-        "turnover": "14,388.00",
-        "eps": "0.8326"
+        "deals": "38",
+        "turnover": "151,898.75",
+        "eps": "12.7594",
+        "dps": "1.52",
+        "div_yield": "7.65%",
+        "open": "19.90",
+        "low_high": "19.60 / 19.95",
+        "market_cap": "KES 38.25B"
       },
-      "performance": {},
-      "history_10d": []
-    },
-    "IMH": {
-      "ticker": "IMH",
-      "slug": "imh",
-      "name": "I&amp;M Holdings Plc",
-      "volume": 4090,
-      "price": 78.0,
-      "change": -1.0,
-      "change_pct": -1.27,
-      "prev_close": 79.0,
-      "metrics": {
-        "deals": "16",
-        "turnover": "319,020.00",
-        "eps": "11.2502",
-        "dps": "3.75",
-        "div_yield": "4.75%"
+      "performance": {
+        "1WK": "-6.35%",
+        "4WK": "-10.76%",
+        "3MO": "-16.39%",
+        "6MO": "+29.22%",
+        "1YR": "+65.83%",
+        "YTD": "+45.79%"
       },
-      "performance": {},
       "history_10d": []
     },
     "JUB": {
       "ticker": "JUB",
       "slug": "jub",
       "name": "Jubilee Holdings Ltd",
-      "volume": 20,
-      "price": 394.75,
-      "change": 9.25,
-      "change_pct": 2.4,
-      "prev_close": 385.5,
+      "volume": 66,
+      "price": 394.0,
+      "change": -0.75,
+      "change_pct": -0.19,
+      "prev_close": 394.75,
       "metrics": {
         "deals": "3",
         "turnover": "7,895.00",
-        "eps": "79.7810",
-        "dps": "15.00",
-        "div_yield": "3.8%"
+        "eps": "81.9401",
+        "dps": "15.33",
+        "div_yield": "3.89%",
+        "open": "394.75",
+        "low_high": "390.00 / 394.75",
+        "pe_ratio": "4.81",
+        "market_cap": "KES 27.94B"
       },
-      "performance": {},
+      "performance": {
+        "1WK": "-1.50%",
+        "4WK": "-1.50%",
+        "3MO": "-5.06%",
+        "6MO": "+1.03%",
+        "1YR": "+29.07%",
+        "YTD": "+19.39%"
+      },
       "history_10d": []
     },
-    "KAPC": {
-      "ticker": "KAPC",
-      "slug": "kapc",
-      "name": "Kapchorua Tea Company Ltd",
-      "volume": 0,
-      "price": 325.75,
-      "change": 0.0,
-      "change_pct": 0.0,
-      "prev_close": 325.75,
+    "TOTL": {
+      "ticker": "TOTL",
+      "slug": "totl",
+      "name": "TotalEnergies Marketing Kenya Plc",
+      "volume": 3310,
+      "price": 43.55,
+      "change": -1.0,
+      "change_pct": -2.24,
+      "prev_close": 44.55,
       "metrics": {
-        "deals": "0",
-        "turnover": "0.00",
-        "eps": "16.4959",
-        "dps": "12.50",
-        "div_yield": "3.79%"
+        "open": "44.50",
+        "low_high": "43.50 / 44.50",
+        "div_yield": "7.87%",
+        "dps": "3.43",
+        "market_cap": "KES 27.61B"
       },
-      "performance": {},
+      "performance": {
+        "1WK": "-2.24%",
+        "4WK": "-3.22%",
+        "3MO": "-16.25%",
+        "6MO": "-8.22%",
+        "1YR": "+17.70%",
+        "YTD": "+13.86%"
+      },
       "history_10d": []
     },
-    "KCB": {
-      "ticker": "KCB",
-      "slug": "kcb",
-      "name": "KCB Group",
-      "volume": 15118,
-      "price": 89.5,
-      "change": 2.25,
-      "change_pct": 2.58,
-      "prev_close": 87.25,
+    "HFCB": {
+      "ticker": "HFCB",
+      "slug": "hfcb",
+      "name": "HFCB Group Plc",
+      "volume": 36229,
+      "price": 12.3,
+      "change": -0.2,
+      "change_pct": -1.6,
+      "prev_close": 12.5,
       "metrics": {
-        "deals": "44",
-        "turnover": "1.36M",
-        "eps": "20.3190",
-        "dps": "6.00",
-        "div_yield": "6.88%"
+        "deals": "3",
+        "turnover": "14,388.00",
+        "eps": "2.2001",
+        "open": "12.50",
+        "low_high": "12.05 / 13.00",
+        "pe_ratio": "5.59",
+        "market_cap": "KES 23.29B"
       },
-      "performance": {},
-      "history_10d": []
-    },
-    "KEGN": {
-      "ticker": "KEGN",
-      "slug": "kegn",
-      "name": "KenGen Plc",
-      "volume": 14302,
-      "price": 9.64,
-      "change": 0.0,
-      "change_pct": 0.0,
-      "prev_close": 9.64,
-      "metrics": {
-        "deals": "73",
-        "turnover": "137,851.22",
-        "eps": "1.5894",
-        "dps": "0.90",
-        "div_yield": "9.34%"
+      "performance": {
+        "1WK": "-0.81%",
+        "4WK": "+0.00%",
+        "3MO": "-5.75%",
+        "6MO": "+3.36%",
+        "1YR": "+3.36%",
+        "YTD": "+3.36%"
       },
-      "performance": {},
       "history_10d": []
     },
     "KNRE": {
       "ticker": "KNRE",
       "slug": "knre",
-      "name": "Kenya Re-Insurance Corporation",
-      "volume": 31313,
-      "price": 4.1,
-      "change": 0.06,
-      "change_pct": 1.49,
-      "prev_close": 4.04,
+      "name": "Kenya Re-Insurance Corporation Ltd.",
+      "volume": 485788,
+      "price": 4.0,
+      "change": -0.09,
+      "change_pct": -2.2,
+      "prev_close": 4.09,
       "metrics": {
         "deals": "72",
         "turnover": "126,608.34",
-        "eps": "0.7007",
+        "eps": "0.8213",
         "dps": "0.15",
-        "div_yield": "3.71%"
+        "div_yield": "3.71%",
+        "open": "4.09",
+        "low_high": "3.97 / 4.10",
+        "pe_ratio": "4.87",
+        "market_cap": "KES 22.62B"
       },
-      "performance": {},
+      "performance": {
+        "1WK": "+0.00%",
+        "4WK": "-4.76%",
+        "3MO": "-8.68%",
+        "6MO": "+14.29%",
+        "1YR": "+36.52%",
+        "YTD": "+31.58%"
+      },
       "history_10d": []
     },
-    "KPC": {
-      "ticker": "KPC",
-      "slug": "kpc",
-      "name": "Kenya Pipeline Company",
-      "volume": 4986,
-      "price": 9.98,
-      "change": -0.02,
-      "change_pct": -0.2,
-      "prev_close": 10.0,
+    "CGEN": {
+      "ticker": "CGEN",
+      "slug": "cgen",
+      "name": "Car & General (Kenya) PLC",
+      "volume": 2674,
+      "price": 259.25,
+      "change": -0.75,
+      "change_pct": -0.29,
+      "prev_close": 260.0,
       "metrics": {
-        "deals": "34",
-        "turnover": "49,756.28",
-        "eps": "0.4122"
+        "deals": "1",
+        "turnover": "42,380.00",
+        "eps": "30.4975",
+        "dps": "3.40",
+        "div_yield": "1.31%",
+        "open": "260.00",
+        "low_high": "255.00 / 261.25",
+        "market_cap": "KES 20.95B"
       },
-      "performance": {},
-      "history_10d": []
-    },
-    "KPLC": {
-      "ticker": "KPLC",
-      "slug": "kplc",
-      "name": "Kenya Power &amp; Lighting Company",
-      "volume": 7626,
-      "price": 19.9,
-      "change": 0.3,
-      "change_pct": 1.53,
-      "prev_close": 19.6,
-      "metrics": {
-        "deals": "38",
-        "turnover": "151,898.75",
-        "eps": "12.7594",
-        "dps": "1.10",
-        "div_yield": "5.61%"
+      "performance": {
+        "1WK": "-1.43%",
+        "4WK": "+2.47%",
+        "3MO": "-15.83%",
+        "6MO": "+178.76%",
+        "1YR": "+386.85%",
+        "YTD": "+408.33%"
       },
-      "performance": {},
       "history_10d": []
-    },
-    "KPLC-P4": {
-      "ticker": "KPLC-P4",
-      "slug": "kplc-p4",
-      "name": "Kenya Power 4% Preference Shares",
-      "volume": 0,
-      "price": 5.26,
-      "change": 0.0,
-      "change_pct": 0.0,
-      "prev_close": 5.26
-    },
-    "KPLC-P7": {
-      "ticker": "KPLC-P7",
-      "slug": "kplc-p7",
-      "name": "Kenya Power 7% Preference Shares",
-      "volume": 0,
-      "price": 6.0,
-      "change": 0.0,
-      "change_pct": 0.0,
-      "prev_close": 6.0
-    },
-    "KUKZ": {
-      "ticker": "KUKZ",
-      "slug": "kukz",
-      "name": "Kakuzi Ltd",
-      "volume": 0,
-      "price": 415.25,
-      "change": 0.0,
-      "change_pct": 0.0,
-      "prev_close": 415.25
-    },
-    "KURV": {
-      "ticker": "KURV",
-      "slug": "kurv",
-      "name": "Kurwitu Ventures Ltd",
-      "volume": 0,
-      "price": 1230.0,
-      "change": 0.0,
-      "change_pct": 0.0,
-      "prev_close": 1230.0
-    },
-    "LAPR": {
-      "ticker": "LAPR",
-      "slug": "lapr",
-      "name": "Laptrust Imara Income-REIT",
-      "volume": 0,
-      "price": 20.0,
-      "change": 0.0,
-      "change_pct": 0.0,
-      "prev_close": 20.0
-    },
-    "LBTY": {
-      "ticker": "LBTY",
-      "slug": "lbty",
-      "name": "Liberty Kenya Holdings Ltd",
-      "volume": 0,
-      "price": 9.28,
-      "change": 0.0,
-      "change_pct": 0.0,
-      "prev_close": 9.28
-    },
-    "LIMT": {
-      "ticker": "LIMT",
-      "slug": "limt",
-      "name": "Limuru Tea Company Ltd",
-      "volume": 0,
-      "price": 551.0,
-      "change": 0.0,
-      "change_pct": 0.0,
-      "prev_close": 551.0
-    },
-    "LKL": {
-      "ticker": "LKL",
-      "slug": "lkl",
-      "name": "Longhorn Publishers Ltd",
-      "volume": 0,
-      "price": 2.51,
-      "change": 0.0,
-      "change_pct": 0.0,
-      "prev_close": 2.51
-    },
-    "NBV": {
-      "ticker": "NBV",
-      "slug": "nbv",
-      "name": "Nairobi Business Ventures Ltd",
-      "volume": 3518,
-      "price": 1.43,
-      "change": 0.13,
-      "change_pct": 10.0,
-      "prev_close": 1.3
-    },
-    "NCBA": {
-      "ticker": "NCBA",
-      "slug": "ncba",
-      "name": "NCBA Group Plc",
-      "volume": 4057,
-      "price": 90.0,
-      "change": 0.25,
-      "change_pct": 0.28,
-      "prev_close": 89.75
-    },
-    "NMG": {
-      "ticker": "NMG",
-      "slug": "nmg",
-      "name": "Nation Media Group",
-      "volume": 51,
-      "price": 12.6,
-      "change": -0.9,
-      "change_pct": -6.67,
-      "prev_close": 13.5
-    },
-    "NSE": {
-      "ticker": "NSE",
-      "slug": "nse",
-      "name": "Nairobi Securities Exchange Ltd",
-      "volume": 12831,
-      "price": 33.5,
-      "change": 0.0,
-      "change_pct": 0.0,
-      "prev_close": 33.5
-    },
-    "OCH": {
-      "ticker": "OCH",
-      "slug": "och",
-      "name": "Olympia Capital Holdings Ltd",
-      "volume": 16,
-      "price": 9.0,
-      "change": 0.12,
-      "change_pct": 1.35,
-      "prev_close": 8.88
-    },
-    "PORT": {
-      "ticker": "PORT",
-      "slug": "port",
-      "name": "East African Portland Cement",
-      "volume": 0,
-      "price": 98.25,
-      "change": 0.0,
-      "change_pct": 0.0,
-      "prev_close": 98.25
     },
     "QMRT": {
       "ticker": "QMRT",
       "slug": "qmrt",
-      "name": "Quick Mart Plc",
-      "volume": 60935,
-      "price": 7.8,
-      "change": 0.16,
-      "change_pct": 2.09,
-      "prev_close": 7.64
+      "name": "Quick Mart PLC",
+      "volume": 1770266,
+      "price": 7.62,
+      "change": 0.0,
+      "change_pct": 0.0,
+      "prev_close": 7.62,
+      "metrics": {
+        "open": "7.60",
+        "low_high": "7.60 / 8.00",
+        "market_cap": "KES 15.28B"
+      },
+      "performance": {
+        "1WK": "+1.60%",
+        "4WK": "-23.80%",
+        "3MO": "-23.80%",
+        "6MO": "-23.80%",
+        "1YR": "-23.80%",
+        "YTD": "-23.80%"
+      },
+      "history_10d": []
     },
-    "SASN": {
-      "ticker": "SASN",
-      "slug": "sasn",
-      "name": "Sasini Tea and Coffee Ltd",
-      "volume": 99,
-      "price": 22.3,
+    "CIC": {
+      "ticker": "CIC",
+      "slug": "cic",
+      "name": "CIC Insurance Group PLC",
+      "volume": 67813,
+      "price": 4.41,
+      "change": 0.01,
+      "change_pct": 0.23,
+      "prev_close": 4.4,
+      "metrics": {
+        "deals": "24",
+        "turnover": "8,016.80",
+        "eps": "0.3605",
+        "dps": "0.13",
+        "div_yield": "2.95%",
+        "open": "4.40",
+        "low_high": "4.20 / 4.41",
+        "pe_ratio": "12.23",
+        "market_cap": "KES 12.69B"
+      },
+      "performance": {
+        "1WK": "-1.34%",
+        "4WK": "-8.12%",
+        "3MO": "-5.36%",
+        "6MO": "+5.00%",
+        "1YR": "-2.43%",
+        "YTD": "-4.13%"
+      },
+      "history_10d": []
+    },
+    "CTUM": {
+      "ticker": "CTUM",
+      "slug": "ctum",
+      "name": "Centum Investment Company PLC",
+      "volume": 31431,
+      "price": 16.6,
       "change": -0.15,
-      "change_pct": -0.67,
-      "prev_close": 22.45
+      "change_pct": -0.9,
+      "prev_close": 16.75,
+      "metrics": {
+        "deals": "8",
+        "turnover": "21,985.00",
+        "eps": "2.0791",
+        "dps": "0.42",
+        "div_yield": "2.51%",
+        "open": "16.65",
+        "low_high": "16.50 / 17.00",
+        "market_cap": "KES 11.11B"
+      },
+      "performance": {
+        "1WK": "-2.35%",
+        "4WK": "-2.35%",
+        "3MO": "-8.29%",
+        "6MO": "+22.96%",
+        "1YR": "+28.68%",
+        "YTD": "+18.57%"
+      },
+      "history_10d": []
     },
-    "SBIC": {
-      "ticker": "SBIC",
-      "slug": "sbic",
-      "name": "Stanbic Holdings Ltd",
-      "volume": 352,
-      "price": 270.75,
-      "change": -0.25,
-      "change_pct": -0.09,
-      "prev_close": 271.0
+    "CARB": {
+      "ticker": "CARB",
+      "slug": "carb",
+      "name": "Carbacid Investments Ltd",
+      "volume": 28348,
+      "price": 34.0,
+      "change": -0.8,
+      "change_pct": -2.3,
+      "prev_close": 34.8,
+      "metrics": {
+        "deals": "3",
+        "turnover": "2,135.00",
+        "eps": "4.4157",
+        "dps": "1.95",
+        "div_yield": "5.74%",
+        "open": "35.00",
+        "low_high": "33.00 / 35.00",
+        "pe_ratio": "7.70",
+        "market_cap": "KES 8.88B"
+      },
+      "performance": {
+        "1WK": "-9.33%",
+        "4WK": "-18.85%",
+        "3MO": "-27.66%",
+        "6MO": "+13.52%",
+        "1YR": "+30.02%",
+        "YTD": "+15.84%"
+      },
+      "history_10d": []
     },
-    "SCAN": {
-      "ticker": "SCAN",
-      "slug": "scan",
-      "name": "ScanGroup Ltd",
-      "volume": 0,
-      "price": 1.85,
+    "PORT": {
+      "ticker": "PORT",
+      "slug": "port",
+      "name": "East African Portland Cement Co. Ltd.",
+      "volume": 1641187,
+      "price": 105.0,
+      "change": 6.25,
+      "change_pct": 6.33,
+      "prev_close": 98.75,
+      "metrics": {
+        "open": "97.75",
+        "low_high": "94.00 / 105.00",
+        "market_cap": "KES 8.84B"
+      },
+      "performance": {
+        "1WK": "-3.89%",
+        "4WK": "-11.76%",
+        "3MO": "-12.50%",
+        "6MO": "+38.16%",
+        "1YR": "+20.69%",
+        "YTD": "+40.00%"
+      },
+      "history_10d": []
+    },
+    "NSE": {
+      "ticker": "NSE",
+      "slug": "nse",
+      "name": "Nairobi Securities Exchange PLC",
+      "volume": 67818,
+      "price": 33.45,
+      "change": -0.05,
+      "change_pct": -0.15,
+      "prev_close": 33.5,
+      "metrics": {
+        "open": "33.50",
+        "low_high": "32.10 / 34.20",
+        "pe_ratio": "10.20",
+        "eps": "3.2788",
+        "div_yield": "2.18%",
+        "dps": "0.73",
+        "market_cap": "KES 8.69B"
+      },
+      "performance": {
+        "1WK": "+1.21%",
+        "4WK": "-1.62%",
+        "3MO": "+16.15%",
+        "6MO": "+75.59%",
+        "1YR": "+88.98%",
+        "YTD": "+59.29%"
+      },
+      "history_10d": []
+    },
+    "CRWN": {
+      "ticker": "CRWN",
+      "slug": "crwn",
+      "name": "Crown Paints Kenya PLC",
+      "volume": 236,
+      "price": 61.0,
       "change": 0.0,
       "change_pct": 0.0,
-      "prev_close": 1.85
+      "prev_close": 61.0,
+      "metrics": {
+        "deals": "0",
+        "turnover": "0.00",
+        "eps": "6.66",
+        "dps": "3.03",
+        "div_yield": "4.96%",
+        "open": "61.00",
+        "low_high": "56.00 / 63.00",
+        "market_cap": "KES 8.61B"
+      },
+      "performance": {
+        "1WK": "-1.21%",
+        "4WK": "+0.00%",
+        "3MO": "-5.79%",
+        "6MO": "+0.41%",
+        "1YR": "+17.31%",
+        "YTD": "+2.09%"
+      },
+      "history_10d": []
     },
-    "SCBK": {
-      "ticker": "SCBK",
-      "slug": "scbk",
-      "name": "Standard Chartered Bank Ltd",
-      "volume": 225,
-      "price": 329.75,
-      "change": 0.0,
-      "change_pct": 0.0,
-      "prev_close": 329.75
-    },
-    "SCOM": {
-      "ticker": "SCOM",
-      "slug": "scom",
-      "name": "Safaricom Plc",
-      "volume": 34348,
-      "price": 33.5,
-      "change": 0.65,
-      "change_pct": 1.98,
-      "prev_close": 32.85
-    },
-    "SGL": {
-      "ticker": "SGL",
-      "slug": "sgl",
-      "name": "Standard Group Ltd",
-      "volume": 3,
-      "price": 5.76,
-      "change": -0.06,
-      "change_pct": -1.03,
-      "prev_close": 5.82
-    },
-    "SKL": {
-      "ticker": "SKL",
-      "slug": "skl",
-      "name": "Shri Krishana Overseas Ltd",
-      "volume": 0,
-      "price": 13.45,
-      "change": 0.0,
-      "change_pct": 0.0,
-      "prev_close": 13.45
+    "KUKZ": {
+      "ticker": "KUKZ",
+      "slug": "kukz",
+      "name": "Kakuzi PLC",
+      "volume": 107,
+      "price": 438.0,
+      "change": -1.5,
+      "change_pct": -0.34,
+      "prev_close": 439.5,
+      "metrics": {
+        "open": "420.00",
+        "low_high": "405.00 / 438.00",
+        "pe_ratio": "86.59",
+        "eps": "5.0584",
+        "div_yield": "3.85%",
+        "dps": "16.86",
+        "market_cap": "KES 8.14B"
+      },
+      "performance": {
+        "1WK": "-0.23%",
+        "4WK": "+0.46%",
+        "3MO": "+1.86%",
+        "6MO": "-0.23%",
+        "1YR": "+9.64%",
+        "YTD": "+9.50%"
+      },
+      "history_10d": []
     },
     "SLAM": {
       "ticker": "SLAM",
       "slug": "slam",
-      "name": "Sanlam Allianz Holdings",
-      "volume": 0,
-      "price": 9.16,
-      "change": 0.0,
-      "change_pct": 0.0,
-      "prev_close": 9.16
-    },
-    "SMER": {
-      "ticker": "SMER",
-      "slug": "smer",
-      "name": "Sameer Africa Plc",
-      "volume": 135,
-      "price": 14.7,
-      "change": -0.2,
-      "change_pct": -1.34,
-      "prev_close": 14.9
-    },
-    "SMWF": {
-      "ticker": "SMWF",
-      "slug": "smwf",
-      "name": "Satrix MSCI World Feeder ETF",
-      "volume": 1,
-      "price": 922.0,
-      "change": -20.0,
-      "change_pct": -2.12,
-      "prev_close": 942.0
-    },
-    "TOTL": {
-      "ticker": "TOTL",
-      "slug": "totl",
-      "name": "Total Kenya Ltd",
-      "volume": 23,
-      "price": 44.5,
-      "change": 0.65,
-      "change_pct": 1.48,
-      "prev_close": 43.85
-    },
-    "TPSE": {
-      "ticker": "TPSE",
-      "slug": "tpse",
-      "name": "TPS Eastern Africa Serena Ltd",
-      "volume": 0,
-      "price": 17.3,
-      "change": 0.0,
-      "change_pct": 0.0,
-      "prev_close": 17.3
-    },
-    "TRFC": {
-      "ticker": "TRFC",
-      "slug": "trfc",
-      "name": "TRIFIC Green USD I-REIT",
-      "volume": 0,
-      "price": 1.28,
-      "change": 0.0,
-      "change_pct": 0.0,
-      "prev_close": 1.28
-    },
-    "UCHM": {
-      "ticker": "UCHM",
-      "slug": "uchm",
-      "name": "Uchumi Supermarket Ltd",
-      "volume": 3473,
-      "price": 1.25,
-      "change": -0.01,
-      "change_pct": -0.79,
-      "prev_close": 1.26
-    },
-    "UMME": {
-      "ticker": "UMME",
-      "slug": "umme",
-      "name": "Umeme Ltd",
-      "volume": 4,
-      "price": 6.0,
-      "change": 0.02,
-      "change_pct": 0.33,
-      "prev_close": 5.98
-    },
-    "UNGA": {
-      "ticker": "UNGA",
-      "slug": "unga",
-      "name": "Unga Group Ltd",
-      "volume": 0,
-      "price": 34.0,
-      "change": 0.0,
-      "change_pct": 0.0,
-      "prev_close": 34.0
+      "name": "Sanlam Allianz Holdings (Kenya) PLC",
+      "volume": 11816,
+      "price": 9.22,
+      "change": -0.54,
+      "change_pct": -5.53,
+      "prev_close": 9.76,
+      "metrics": {
+        "open": "9.76",
+        "low_high": "9.20 / 9.98",
+        "pe_ratio": "6.07",
+        "eps": "1.5529",
+        "market_cap": "KES 5.90B"
+      },
+      "performance": {
+        "1WK": "+1.32%",
+        "4WK": "-2.95%",
+        "3MO": "-14.23%",
+        "6MO": "+14.96%",
+        "1YR": "+8.47%",
+        "YTD": "+8.47%"
+      },
+      "history_10d": []
     },
     "WTK": {
       "ticker": "WTK",
       "slug": "wtk",
-      "name": "Williamson Tea Kenya Ltd",
-      "volume": 27,
-      "price": 157.75,
-      "change": 3.5,
-      "change_pct": 2.27,
-      "prev_close": 154.25
+      "name": "Williamson Tea Kenya PLC",
+      "volume": 848,
+      "price": 154.75,
+      "change": 0.75,
+      "change_pct": 0.49,
+      "prev_close": 154.0,
+      "metrics": {
+        "open": "154.00",
+        "low_high": "153.00 / 157.75",
+        "pe_ratio": "43.20",
+        "eps": "3.5819",
+        "div_yield": "9.72%",
+        "dps": "15.04",
+        "market_cap": "KES 5.40B"
+      },
+      "performance": {
+        "1WK": "+0.16%",
+        "4WK": "+1.14%",
+        "3MO": "-2.06%",
+        "6MO": "+15.49%",
+        "1YR": "+1.81%",
+        "YTD": "+3.51%"
+      },
+      "history_10d": []
+    },
+    "UMME": {
+      "ticker": "UMME",
+      "slug": "umme",
+      "name": "Umeme Ltd.",
+      "volume": 21168,
+      "price": 6.0,
+      "change": 0.0,
+      "change_pct": 0.0,
+      "prev_close": 6.0,
+      "metrics": {
+        "open": "6.00",
+        "low_high": "5.72 / 6.20",
+        "eps": "-1.7107",
+        "div_yield": "236.19%",
+        "dps": "14.17",
+        "market_cap": "KES 5.20B"
+      },
+      "performance": {
+        "1WK": "+7.14%",
+        "4WK": "+1.69%",
+        "3MO": "-3.23%",
+        "6MO": "-23.08%",
+        "1YR": "-14.29%",
+        "YTD": "-24.24%"
+      },
+      "history_10d": []
+    },
+    "SASN": {
+      "ticker": "SASN",
+      "slug": "sasn",
+      "name": "Sasini PLC",
+      "volume": 847,
+      "price": 22.3,
+      "change": -0.2,
+      "change_pct": -0.89,
+      "prev_close": 22.5,
+      "metrics": {
+        "open": "22.30",
+        "low_high": "22.30 / 22.80",
+        "pe_ratio": "38.47",
+        "eps": "0.5797",
+        "market_cap": "KES 5.12B"
+      },
+      "performance": {
+        "1WK": "-0.45%",
+        "4WK": "-3.04%",
+        "3MO": "-10.80%",
+        "6MO": "-4.70%",
+        "1YR": "+13.20%",
+        "YTD": "+17.99%"
+      },
+      "history_10d": []
+    },
+    "KAPC": {
+      "ticker": "KAPC",
+      "slug": "kapc",
+      "name": "Kapchorua Tea Kenya PLC",
+      "volume": 471,
+      "price": 333.5,
+      "change": -1.5,
+      "change_pct": -0.45,
+      "prev_close": 335.0,
+      "metrics": {
+        "deals": "0",
+        "turnover": "0.00",
+        "eps": "18.6686",
+        "dps": "30.72",
+        "div_yield": "9.21%",
+        "open": "323.00",
+        "low_high": "323.00 / 335.00",
+        "pe_ratio": "17.86",
+        "market_cap": "KES 5.10B"
+      },
+      "performance": {
+        "1WK": "-1.33%",
+        "4WK": "+2.93%",
+        "3MO": "-2.49%",
+        "6MO": "+20.29%",
+        "1YR": "+59.57%",
+        "YTD": "+42.22%"
+      },
+      "history_10d": []
+    },
+    "LBTY": {
+      "ticker": "LBTY",
+      "slug": "lbty",
+      "name": "Liberty Kenya Holdings Ltd.",
+      "volume": 13852,
+      "price": 9.46,
+      "change": 0.16,
+      "change_pct": 1.72,
+      "prev_close": 9.3,
+      "metrics": {
+        "open": "9.28",
+        "low_high": "9.02 / 9.50",
+        "pe_ratio": "7.17",
+        "eps": "1.3198",
+        "div_yield": "5.39%",
+        "dps": "0.51",
+        "market_cap": "KES 4.97B"
+      },
+      "performance": {
+        "1WK": "+0.64%",
+        "4WK": "+7.50%",
+        "3MO": "+1.72%",
+        "6MO": "-0.42%",
+        "1YR": "-6.34%",
+        "YTD": "-7.71%"
+      },
+      "history_10d": []
+    },
+    "SMER": {
+      "ticker": "SMER",
+      "slug": "smer",
+      "name": "Sameer Africa PLC",
+      "volume": 3612,
+      "price": 15.95,
+      "change": 1.25,
+      "change_pct": 8.5,
+      "prev_close": 14.7,
+      "metrics": {
+        "open": "15.00",
+        "low_high": "14.70 / 16.00",
+        "market_cap": "KES 4.15B"
+      },
+      "performance": {
+        "1WK": "+5.63%",
+        "4WK": "+7.05%",
+        "3MO": "-16.71%",
+        "6MO": "+9.62%",
+        "1YR": "+14.75%",
+        "YTD": "+10.38%"
+      },
+      "history_10d": []
+    },
+    "AMAC": {
+      "ticker": "AMAC",
+      "slug": "amac",
+      "name": "Africa Mega Agricorp PLC",
+      "volume": 249,
+      "price": 272.0,
+      "change": -26.0,
+      "change_pct": -8.72,
+      "prev_close": 298.0,
+      "metrics": {
+        "deals": "0",
+        "turnover": "0.00",
+        "eps": "0.00",
+        "open": "296.00",
+        "low_high": "270.00 / 309.00",
+        "market_cap": "KES 3.81B"
+      },
+      "performance": {
+        "1WK": "-9.33%",
+        "4WK": "-10.97%",
+        "3MO": "+7.40%",
+        "6MO": "+136.52%",
+        "1YR": "+277.78%",
+        "YTD": "+328.35%"
+      },
+      "history_10d": []
+    },
+    "BOC": {
+      "ticker": "BOC",
+      "slug": "boc",
+      "name": "B.O.C Kenya Ltd",
+      "volume": 565,
+      "price": 173.25,
+      "change": -1.75,
+      "change_pct": -1.0,
+      "prev_close": 175.0,
+      "metrics": {
+        "deals": "3",
+        "turnover": "14,175.00",
+        "eps": "16.0828",
+        "dps": "12.65",
+        "div_yield": "7.30%",
+        "open": "175.00",
+        "low_high": "171.00 / 177.00",
+        "market_cap": "KES 3.44B"
+      },
+      "performance": {
+        "1WK": "-2.67%",
+        "4WK": "-6.85%",
+        "3MO": "-13.38%",
+        "6MO": "-1.00%",
+        "1YR": "+35.62%",
+        "YTD": "+40.85%"
+      },
+      "history_10d": []
+    },
+    "TPSE": {
+      "ticker": "TPSE",
+      "slug": "tpse",
+      "name": "TPS Eastern Africa PLC",
+      "volume": 10541,
+      "price": 17.5,
+      "change": -0.3,
+      "change_pct": -1.69,
+      "prev_close": 17.8,
+      "metrics": {
+        "open": "17.85",
+        "low_high": "16.75 / 17.85",
+        "div_yield": "2.02%",
+        "dps": "0.35",
+        "market_cap": "KES 3.15B"
+      },
+      "performance": {
+        "1WK": "+2.34%",
+        "4WK": "-4.89%",
+        "3MO": "-7.89%",
+        "6MO": "+15.51%",
+        "1YR": "+18.24%",
+        "YTD": "+16.67%"
+      },
+      "history_10d": []
+    },
+    "UNGA": {
+      "ticker": "UNGA",
+      "slug": "unga",
+      "name": "Unga Group PLC",
+      "volume": 1810,
+      "price": 35.0,
+      "change": 1.5,
+      "change_pct": 4.48,
+      "prev_close": 33.5,
+      "metrics": {
+        "open": "35.00",
+        "low_high": "33.50 / 36.00",
+        "pe_ratio": "10.69",
+        "eps": "3.2738",
+        "market_cap": "KES 2.57B"
+      },
+      "performance": {
+        "1WK": "+2.94%",
+        "4WK": "-7.41%",
+        "3MO": "-18.60%",
+        "6MO": "+29.87%",
+        "1YR": "+47.68%",
+        "YTD": "+40.00%"
+      },
+      "history_10d": []
+    },
+    "NMG": {
+      "ticker": "NMG",
+      "slug": "nmg",
+      "name": "Nation Media Group Limited",
+      "volume": 669,
+      "price": 12.7,
+      "change": -1.05,
+      "change_pct": -7.64,
+      "prev_close": 13.75,
+      "metrics": {
+        "open": "13.60",
+        "low_high": "12.60 / 13.70",
+        "eps": "-3.5471",
+        "market_cap": "KES 2.57B"
+      },
+      "performance": {
+        "1WK": "-6.96%",
+        "4WK": "-8.63%",
+        "3MO": "-23.49%",
+        "6MO": "-5.93%",
+        "1YR": "-3.79%",
+        "YTD": "+0.00%"
+      },
+      "history_10d": []
+    },
+    "NBV": {
+      "ticker": "NBV",
+      "slug": "nbv",
+      "name": "Nairobi Business Ventures Ltd.",
+      "volume": 102553,
+      "price": 1.24,
+      "change": -0.09,
+      "change_pct": -6.77,
+      "prev_close": 1.33,
+      "metrics": {
+        "open": "1.33",
+        "low_high": "1.21 / 1.43",
+        "market_cap": "KES 1.76B"
+      },
+      "performance": {
+        "1WK": "-7.46%",
+        "4WK": "-5.34%",
+        "3MO": "-10.14%",
+        "6MO": "+3.33%",
+        "1YR": "-17.33%",
+        "YTD": "-15.65%"
+      },
+      "history_10d": []
+    },
+    "LIMT": {
+      "ticker": "LIMT",
+      "slug": "limt",
+      "name": "Limuru Tea Plc",
+      "volume": 4,
+      "price": 510.0,
+      "change": -10.0,
+      "change_pct": -1.92,
+      "prev_close": 520.0,
+      "metrics": {
+        "open": "510.00",
+        "low_high": "510.00 / 510.00",
+        "market_cap": "KES 1.32B"
+      },
+      "performance": {
+        "1WK": "+0.00%",
+        "4WK": "+2.00%",
+        "3MO": "-3.77%",
+        "6MO": "+5.37%",
+        "1YR": "+10.87%",
+        "YTD": "+10.87%"
+      },
+      "history_10d": []
+    },
+    "EGAD": {
+      "ticker": "EGAD",
+      "slug": "egad",
+      "name": "Eaagads Ltd",
+      "volume": 47,
+      "price": 26.2,
+      "change": -1.8,
+      "change_pct": -6.43,
+      "prev_close": 28.0,
+      "metrics": {
+        "deals": "0",
+        "turnover": "0.00",
+        "eps": "0.3683",
+        "open": "28.00",
+        "low_high": "26.00 / 28.00",
+        "market_cap": "KES 892.4M"
+      },
+      "performance": {
+        "1WK": "-2.96%",
+        "4WK": "-6.43%",
+        "3MO": "-2.96%",
+        "6MO": "-21.79%",
+        "1YR": "+40.48%",
+        "YTD": "+27.80%"
+      },
+      "history_10d": []
+    },
+    "SCAN": {
+      "ticker": "SCAN",
+      "slug": "scan",
+      "name": "WPP Scangroup Plc",
+      "volume": 12521,
+      "price": 1.84,
+      "change": 0.02,
+      "change_pct": 1.1,
+      "prev_close": 1.82,
+      "metrics": {
+        "open": "1.89",
+        "low_high": "1.81 / 1.90",
+        "eps": "-1.7140",
+        "market_cap": "KES 799.5M"
+      },
+      "performance": {
+        "1WK": "-1.08%",
+        "4WK": "-5.64%",
+        "3MO": "-12.38%",
+        "6MO": "-12.38%",
+        "1YR": "-26.98%",
+        "YTD": "-26.40%"
+      },
+      "history_10d": []
+    },
+    "LKL": {
+      "ticker": "LKL",
+      "slug": "lkl",
+      "name": "Longhorn Publishers Limited",
+      "volume": 18576,
+      "price": 2.5,
+      "change": 0.18,
+      "change_pct": 7.76,
+      "prev_close": 2.32,
+      "metrics": {
+        "open": "2.44",
+        "low_high": "2.32 / 2.52",
+        "market_cap": "KES 683.8M"
+      },
+      "performance": {
+        "1WK": "+0.00%",
+        "4WK": "-3.10%",
+        "3MO": "-16.67%",
+        "6MO": "-16.67%",
+        "1YR": "-14.09%",
+        "YTD": "-13.79%"
+      },
+      "history_10d": []
+    },
+    "SGL": {
+      "ticker": "SGL",
+      "slug": "sgl",
+      "name": "Standard Group PLC",
+      "volume": 1614,
+      "price": 5.74,
+      "change": 0.0,
+      "change_pct": 0.0,
+      "prev_close": 5.74,
+      "metrics": {
+        "open": "5.76",
+        "low_high": "5.54 / 5.76",
+        "market_cap": "KES 475.7M"
+      },
+      "performance": {
+        "1WK": "-6.82%",
+        "4WK": "-7.42%",
+        "3MO": "-7.42%",
+        "6MO": "+4.36%",
+        "1YR": "-4.33%",
+        "YTD": "-13.55%"
+      },
+      "history_10d": []
+    },
+    "UCHM": {
+      "ticker": "UCHM",
+      "slug": "uchm",
+      "name": "Uchumi Supermarkets PLC",
+      "volume": 125104,
+      "price": 1.24,
+      "change": -0.02,
+      "change_pct": -1.59,
+      "prev_close": 1.26,
+      "metrics": {
+        "open": "1.26",
+        "low_high": "1.20 / 1.30",
+        "market_cap": "KES 459.8M"
+      },
+      "performance": {
+        "1WK": "-4.62%",
+        "4WK": "-5.34%",
+        "3MO": "-14.48%",
+        "6MO": "-13.29%",
+        "1YR": "-22.50%",
+        "YTD": "+9.73%"
+      },
+      "history_10d": []
+    },
+    "HAFR": {
+      "ticker": "HAFR",
+      "slug": "hafr",
+      "name": "Home Afrika Ltd.",
+      "volume": 201970,
+      "price": 1.01,
+      "change": 0.01,
+      "change_pct": 1.0,
+      "prev_close": 1.0,
+      "metrics": {
+        "deals": "9",
+        "turnover": "1,974.00",
+        "eps": "0.0844",
+        "open": "1.00",
+        "low_high": "0.99 / 1.03",
+        "market_cap": "KES 401.2M"
+      },
+      "performance": {
+        "1WK": "-0.98%",
+        "4WK": "+1.00%",
+        "3MO": "-8.18%",
+        "6MO": "-22.90%",
+        "1YR": "-10.62%",
+        "YTD": "-22.31%"
+      },
+      "history_10d": []
+    },
+    "FTGH": {
+      "ticker": "FTGH",
+      "slug": "ftgh",
+      "name": "Flame Tree Group Holdings Ltd",
+      "volume": 7886,
+      "price": 2.1,
+      "change": 0.04,
+      "change_pct": 1.94,
+      "prev_close": 2.06,
+      "metrics": {
+        "deals": "4",
+        "turnover": "208.28",
+        "eps": "0.3688",
+        "open": "2.08",
+        "low_high": "2.06 / 2.15",
+        "pe_ratio": "5.69",
+        "market_cap": "KES 375.7M"
+      },
+      "performance": {
+        "1WK": "-0.94%",
+        "4WK": "+2.44%",
+        "3MO": "+1.94%",
+        "6MO": "+2.44%",
+        "1YR": "+25.00%",
+        "YTD": "+32.91%"
+      },
+      "history_10d": []
     },
     "XPRS": {
       "ticker": "XPRS",
       "slug": "xprs",
       "name": "Express Kenya Ltd",
-      "volume": 21,
-      "price": 7.3,
-      "change": -0.36,
-      "change_pct": -4.7,
-      "prev_close": 7.66
+      "volume": 1373,
+      "price": 7.32,
+      "change": -0.08,
+      "change_pct": -1.08,
+      "prev_close": 7.4,
+      "metrics": {
+        "open": "7.30",
+        "low_high": "7.30 / 7.80",
+        "pe_ratio": "2.18",
+        "eps": "3.3630",
+        "market_cap": "KES 365.5M"
+      },
+      "performance": {
+        "1WK": "-4.94%",
+        "4WK": "-4.44%",
+        "3MO": "-0.54%",
+        "6MO": "+7.33%",
+        "1YR": "+1.67%",
+        "YTD": "-2.40%"
+      },
+      "history_10d": []
+    },
+    "OCH": {
+      "ticker": "OCH",
+      "slug": "och",
+      "name": "Olympia Capital Holdings Limited",
+      "volume": 3558,
+      "price": 8.74,
+      "change": 0.0,
+      "change_pct": 0.0,
+      "prev_close": 8.74,
+      "metrics": {
+        "open": "9.00",
+        "low_high": "8.44 / 9.60",
+        "pe_ratio": "66.06",
+        "eps": "0.1323",
+        "market_cap": "KES 355.2M"
+      },
+      "performance": {
+        "1WK": "-8.96%",
+        "4WK": "-28.07%",
+        "3MO": "+3.07%",
+        "6MO": "+28.15%",
+        "1YR": "+16.53%",
+        "YTD": "+1.63%"
+      },
+      "history_10d": []
+    },
+    "EVRD": {
+      "ticker": "EVRD",
+      "slug": "evrd",
+      "name": "Eveready East Africa PLC",
+      "volume": 71684,
+      "price": 0.92,
+      "change": -0.01,
+      "change_pct": -1.08,
+      "prev_close": 0.93,
+      "metrics": {
+        "deals": "19",
+        "turnover": "28,201.00",
+        "eps": "0.00",
+        "open": "0.87",
+        "low_high": "0.87 / 0.95",
+        "market_cap": "KES 189.0M"
+      },
+      "performance": {
+        "1WK": "-2.13%",
+        "4WK": "-2.13%",
+        "3MO": "-12.38%",
+        "6MO": "-12.38%",
+        "1YR": "-29.77%",
+        "YTD": "-32.85%"
+      },
+      "history_10d": []
+    },
+    "KURV": {
+      "ticker": "KURV",
+      "slug": "kurv",
+      "name": "Kurwitu Ventures Ltd",
+      "volume": 2,
+      "price": 1230.0,
+      "change": 0.0,
+      "change_pct": 0.0,
+      "prev_close": 1230.0,
+      "metrics": {
+        "open": "1,230.00",
+        "low_high": "1,230.00 / 1,230.00"
+      },
+      "performance": {
+        "1WK": "+0.82%",
+        "4WK": "-17.45%",
+        "3MO": "-17.45%",
+        "6MO": "-17.73%",
+        "1YR": "-18.00%",
+        "YTD": "-18.00%"
+      },
+      "history_10d": []
+    },
+    "WSAB": {
+      "ticker": "WSAB",
+      "slug": "wsab",
+      "name": "WSAB",
+      "volume": 981643,
+      "price": 49.5,
+      "change": 0.0,
+      "change_pct": 0.0,
+      "prev_close": 49.5,
+      "metrics": {
+        "open": "10.30",
+        "low_high": "10.30 / 55.00"
+      },
+      "performance": {
+        "YTD": "+380.58%"
+      },
+      "history_10d": []
+    },
+    "SMWF": {
+      "ticker": "SMWF",
+      "slug": "smwf",
+      "name": "Satrix MSCI World ETF",
+      "volume": 74,
+      "price": 925.0,
+      "change": 3.0,
+      "change_pct": 0.33,
+      "prev_close": 922.0,
+      "metrics": {
+        "open": "922.00",
+        "low_high": "922.00 / 940.00"
+      },
+      "performance": {
+        "1WK": "-3.34%",
+        "4WK": "-5.03%",
+        "3MO": "-6.57%",
+        "6MO": "-8.87%",
+        "1YR": "+7.93%",
+        "YTD": "+3.58%"
+      },
+      "history_10d": []
+    },
+    "TRFC": {
+      "ticker": "TRFC",
+      "slug": "trfc",
+      "name": "TRIFIC Green USD I-REIT",
+      "volume": 100000,
+      "price": 1.28,
+      "change": -0.03,
+      "change_pct": -2.29,
+      "prev_close": 1.31,
+      "metrics": {
+        "open": "1.28",
+        "low_high": "1.28 / 1.28"
+      },
+      "performance": {
+        "1WK": "-2.29%",
+        "4WK": "+0.79%",
+        "3MO": "+4.07%",
+        "6MO": "+4.07%",
+        "1YR": "+4.07%",
+        "YTD": "+4.07%"
+      },
+      "history_10d": []
+    },
+    "SKL": {
+      "ticker": "SKL",
+      "slug": "skl",
+      "name": "Shri Krishana Overseas Ltd",
+      "volume": 1231,
+      "price": 13.2,
+      "change": -0.2,
+      "change_pct": -1.49,
+      "prev_close": 13.4,
+      "metrics": {
+        "open": "13.50",
+        "low_high": "13.20 / 13.50"
+      },
+      "performance": {
+        "1WK": "-8.01%",
+        "4WK": "-5.71%",
+        "3MO": "-22.35%",
+        "6MO": "+39.83%",
+        "1YR": "+65.00%",
+        "YTD": "+61.37%"
+      },
+      "history_10d": []
+    },
+    "GLD": {
+      "ticker": "GLD",
+      "slug": "gld",
+      "name": "NEW GOLD ISSUER LTD.",
+      "volume": 99,
+      "price": 4550.0,
+      "change": 75.0,
+      "change_pct": 1.68,
+      "prev_close": 4475.0,
+      "metrics": {
+        "deals": "1",
+        "turnover": "22,750.00",
+        "open": "4,550.00",
+        "low_high": "4,500.00 / 4,550.00"
+      },
+      "performance": {
+        "1WK": "-2.78%",
+        "4WK": "-12.50%",
+        "3MO": "-15.35%",
+        "6MO": "-18.60%",
+        "1YR": "-9.27%",
+        "YTD": "-20.04%"
+      },
+      "history_10d": []
     }
-  },
-  "nasi_ytd": "+45.16 (24.2%)"
+  }
 }
