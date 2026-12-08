@@ -342,7 +342,10 @@ def api_analyst_ask():
     comp = companies.get(t)
     if not comp:
         return jsonify({"error": f"Ticker {t} not found"}), 404
-    news = fetch_company_news(t, comp["name"], limit=6)
+    q_low = question.lower()
+    # Only block on live Google News RSS fetch when user actually asks about news/catalysts/overview
+    need_live_news = any(w in q_low for w in ("news", "headline", "latest", "happening", "catalyst", "rumor")) or not q_low
+    news = fetch_company_news(t, comp["name"], limit=6) if need_live_news else []
     answer = answer_analyst_question(t, question, comp, comp.get("technical", {}), news)
     return jsonify(answer)
 

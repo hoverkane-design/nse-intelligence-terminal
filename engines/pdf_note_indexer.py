@@ -57,6 +57,19 @@ TOPIC_KEYWORDS: Dict[str, List[str]] = {
     "governance": [
         "directors' remuneration", "key management", "related party", "shareholding", "emoluments",
     ],
+    "cashflow": [
+        "statement of cash flows", "operating activities", "cash generated from operations",
+        "net cash from operating", "net cash flows from operating", "cash flows from operating",
+    ],
+    "npl": [
+        "non-performing", "expected credit loss", "stage 3", "impairment losses on loans",
+    ],
+    "capex": [
+        "purchase of property", "capital expenditure", "investing activities",
+    ],
+    "equity": [
+        "total equity", "net asset value", "shareholders funds", "earnings per share",
+    ],
 }
 
 
@@ -398,26 +411,44 @@ class PDFNoteIndexer:
         if not raw_q:
             return []
 
-        # Build clean FTS5 OR-query from meaningful tokens + topic expansions
+        # Build clean FTS5 OR-query from meaningful tokens + IFRS acronym/topic expansions
         q_low = raw_q.lower()
         terms: List[str] = []
 
-        # Expand common financial analyst questions to exact IFRS footnote vocabulary
-        if any(w in q_low for w in ["debt", "lender", "loan", "borrow", "interest", "bond", "bank"]):
+        # Expand common financial analyst questions & acronyms to exact IFRS footnote vocabulary
+        if re.search(r"\b(ocf|fcf|cash\s*flow|cashflow|operating\s*cash|cash\s*generated)\b", q_low):
+            terms.extend(TOPIC_KEYWORDS["cashflow"])
+        if any(w in q_low for w in ["debt", "lender", "loan", "borrow", "interest", "bond", "bank", "overdraft", "facility"]):
             terms.extend(TOPIC_KEYWORDS["debt"])
-        if any(w in q_low for w in ["profit", "drop", "loss", "margin", "earn", "why", "revenue"]):
+        if re.search(r"\b(pat|pbt|ebitda|eps|turnover|sales|net\s*profit|net\s*income)\b", q_low) or any(w in q_low for w in ["profit", "drop", "loss", "margin", "earn", "why", "revenue"]):
             terms.extend(TOPIC_KEYWORDS["profit"])
-        if any(w in q_low for w in ["dividend", "dps", "payout"]):
+        if re.search(r"\b(dps|div)\b", q_low) or any(w in q_low for w in ["dividend", "payout", "yield"]):
             terms.extend(TOPIC_KEYWORDS["dividend"])
-        if any(w in q_low for w in ["audit", "kam", "risk", "litigation", "contingent"]):
+        if re.search(r"\b(npl|npls|bad\s*loan|stage\s*3|ecl)\b", q_low):
+            terms.extend(TOPIC_KEYWORDS["npl"])
+        if re.search(r"\b(capex|capital\s*expenditure)\b", q_low):
+            terms.extend(TOPIC_KEYWORDS["capex"])
+        if re.search(r"\b(nav|book\s*value|total\s*equity|shareholders|roe)\b", q_low):
+            terms.extend(TOPIC_KEYWORDS["equity"])
+        if any(w in q_low for w in ["audit", "kam", "risk", "litigation", "contingent", "going concern"]):
             terms.extend(TOPIC_KEYWORDS["auditor"])
-        if any(w in q_low for w in ["director", "ceo", "governance", "related", "shareholder"]):
+        if any(w in q_low for w in ["director", "ceo", "chair", "governance", "related", "shareholder", "remuneration", "fee"]):
             terms.extend(TOPIC_KEYWORDS["governance"])
 
-        # Also add raw user keywords (>=3 chars, stripping punctuation & stop words)
-        stop = {"why", "did", "the", "and", "how", "much", "who", "are", "for", "with", "what", "does", "they", "this", "that", "from", "have"}
+        # Check if user explicitly asked for a specific year (e.g. "2024" or "FY24")
+        req_years = set(re.findall(r"\b(201[6-9]|202[0-6])\b", raw_q))
+        for m_fy in re.finditer(r"\bfy\s*['\-]?(1[6-9]|2[0-6])\b", q_low):
+            req_years.add(f"20{m_fy.group(1)}")
+
+        # Add raw user keywords (>=3 chars, stripping stop words, shorthand acronyms already expanded, and bare years)
+        stop = {
+            "why", "did", "the", "and", "how", "much", "who", "are", "for", "with", "what",
+            "was", "were", "does", "they", "this", "that", "from", "have", "has", "show",
+            "give", "tell", "about", "their", "its", "ocf", "pat", "pbt", "eps", "dps", "npl", "nav", "fcf",
+        }
         for tok in re.findall(r"[A-Za-z0-9]{3,}", raw_q):
-            if tok.lower() not in stop:
+            tl = tok.lower()
+            if tl not in stop and tok not in req_years:
                 terms.append(tok)
 
         if not terms:
@@ -427,9 +458,7 @@ class PDFNoteIndexer:
         uniq_terms = list(dict.fromkeys(terms))[:14]
         fts_expr = " OR ".join(f'"{t}"' for t in uniq_terms)
 
-        # Check if user explicitly asked for a specific year (e.g. "2022" or "FY23")
-        req_years = set(re.findall(r"\b(201[6-9]|202[0-6])\b", raw_q))
-        fetch_k = max(limit * 10, 50)
+        fetch_k = max(limit * 14, 70)
 
         rows = []
         with self._connect() as conn:
@@ -468,7 +497,10 @@ class PDFNoteIndexer:
                 score -= 0.45
             if req_years:
                 if yr_str in req_years:
-                    score -= 6.0
+                    score -= 10.0
+                elif str(yr - 1) in req_years:
+                    # Next year's annual report also carries audited prior-year comparatives
+                    score -= 4.0
             else:
                 # Favor newer annual reports (e.g. 2025/2026 over 2018/2019) while respecting strong BM25 hits
                 score -= (yr - 2015) * 0.55

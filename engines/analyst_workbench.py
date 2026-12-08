@@ -906,6 +906,86 @@ def answer_analyst_question(
                 "bullets": bullets,
             })
 
+    # Direct Specific-Metric & Year Lookup (e.g. "what is 2024 ocf", "2023 net profit", "2024 eps", "2025 revenue")
+    a7 = company.get("audited_7yr", {})
+    years_arr = [int(y) for y in (a7.get("years") or [])]
+    req_years = [int(y) for y in re.findall(r"\b(201[8-9]|202[0-6])\b", q)]
+    for m_fy in re.finditer(r"\bfy\s*['\-]?(1[8-9]|2[0-6])\b", q):
+        y_num = int(f"20{m_fy.group(1)}")
+        if y_num not in req_years:
+            req_years.append(y_num)
+
+    METRIC_DEFS = [
+        ("operating_cash_flow_kes_b", "Operating Cash Flow (OCF)", "KES {:.2f}B", r"\b(ocf|operating\s*cash\s*flow|cash\s*flow\s*from\s*operating|operating\s*cash|cash\s*flow|cash\s*generated)\b", "statement of cash flows operating activities cash generated from operations"),
+        ("revenue_kes_b", "Revenue / Total Income", "KES {:.2f}B", r"\b(revenue|turnover|sales|top\s*line)\b", "statement of profit or loss revenue"),
+        ("net_profit_kes_b", "Net Profit (PAT)", "KES {:.2f}B", r"\b(pat|net\s*profit|profit\s*after\s*tax|net\s*income|bottom\s*line)\b", "statement of profit or loss profit for the year"),
+        ("eps_kes", "Earnings Per Share (EPS)", "KES {:.2f}/sh", r"\b(eps|earnings\s*per\s*share)\b", "earnings per share"),
+        ("dps_kes", "Dividend Per Share (DPS)", "KES {:.2f}/sh", r"\b(dps|dividend\s*per\s*share)\b", "dividends per share proposed dividend"),
+        ("directors_fees_kes_m", "Directors' Fees & Emoluments", "KES {:.1f}M", r"\b(director[s']?\s*fees|emoluments|directors\s*remuneration)\b", "directors remuneration emoluments"),
+        ("npl_ratio_pct", "Non-Performing Loan (NPL) Ratio", "{:.1f}%", r"\b(npl|non[\-\s]performing|bad\s*loans)\b", "non-performing loans stage 3 expected credit loss"),
+    ]
+
+    matched_metric = None
+    for field_key, label, fmt, pat, pdf_q in METRIC_DEFS:
+        if re.search(pat, q):
+            matched_metric = (field_key, label, fmt, pdf_q)
+            break
+
+    # Trigger direct metric lookup when asking for OCF/EPS/NPL/Directors' fees directly, OR any metric with a specific year / "what is"
+    is_direct_metric_q = matched_metric is not None and (
+        bool(req_years)
+        or matched_metric[0] in ("operating_cash_flow_kes_b", "eps_kes", "directors_fees_kes_m", "npl_ratio_pct")
+        or any(p in q for p in ("what is", "what was", "how much", "show me", "history", "trend", "table"))
+    )
+    if is_direct_metric_q and matched_metric is not None and years_arr:
+        field_key, label, fmt, pdf_q = matched_metric
+        vals = a7.get(field_key) or []
+        spec_dps = a7.get("special_dps_kes") or [0.0] * len(years_arr)
+
+        # Search indexed PDFs specifically for this metric + requested year(s)!
+        yr_str_q = " ".join(str(y) for y in req_years)
+        metric_cits = indexer.search_citations(ticker, f"{yr_str_q} {pdf_q}".strip(), limit=5)
+        if metric_cits:
+            pdf_citations = metric_cits
+
+        focus_years = req_years if req_years else [years_arr[-1]]
+        bullets: List[str] = []
+        verdict_parts: List[str] = []
+
+        for fy in focus_years:
+            if fy in years_arr:
+                idx = years_arr.index(fy)
+                val = float(vals[idx])
+                if field_key == "dps_kes" and idx < len(spec_dps) and float(spec_dps[idx]) > 0:
+                    val_str = f"{fmt.format(val)} (+ KES {float(spec_dps[idx]):.2f} special = KES {val + float(spec_dps[idx]):.2f}/sh)"
+                else:
+                    val_str = fmt.format(val)
+                yoy_str = ""
+                if idx > 0 and abs(float(vals[idx - 1])) > 0.005:
+                    prev_v = float(vals[idx - 1])
+                    yoy = ((val - prev_v) / abs(prev_v)) * 100.0
+                    yoy_str = f" ({yoy:+.1f}% YoY vs FY{years_arr[idx - 1]}: {fmt.format(prev_v)})"
+                extra = ""
+                if field_key == "operating_cash_flow_kes_b":
+                    pat_v = float((a7.get("net_profit_kes_b") or [0])[idx])
+                    ratio = round(val / pat_v, 2) if abs(pat_v) > 0.01 else 0.0
+                    extra = f" | Net Profit FY{fy}: KES {pat_v:.2f}B | OCF/PAT Cash Conversion: {ratio:.2f}x"
+                verdict_parts.append(f"FY{fy} {label}: {val_str}{yoy_str}")
+                bullets.append(f"FY{fy} {label} (7-Yr Audited Dataset): {val_str}{yoy_str}{extra}")
+            else:
+                bullets.append(f"FY{fy} is outside the 2019–2025 summary CSV range — see verbatim audited PDF citations below directly from {ticker}'s official {fy} report.")
+
+        # Include compact 7-year history line for context
+        hist_str = " | ".join(f"{yr}: {fmt.format(float(vals[i]))}" for i, yr in enumerate(years_arr) if i < len(vals))
+        bullets.append(f"Full 7-Year {label} Trend: {hist_str}")
+
+        return _wrap({
+            "category": f"AUDITED METRIC LOOKUP — {label.upper()}",
+            "title": f"{ticker} ({name}) — {label}" + (f" ({', '.join('FY'+str(y) for y in focus_years)})" if focus_years else ""),
+            "verdict": " | ".join(verdict_parts) if verdict_parts else f"See verbatim {ticker} audited PDF extracts below for {', '.join(str(y) for y in focus_years)} {label}.",
+            "bullets": bullets,
+        })
+
     # Route intent like a buy-side analyst
     if any(w in q for w in ["why", "profit", "drop", "fell", "loss", "earn", "margin", "revenue", "income", "decline", "down"]):
         bullets = [bridge["headline"]]
