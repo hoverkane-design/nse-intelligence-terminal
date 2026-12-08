@@ -54,8 +54,22 @@ TOPIC_KEYWORDS: Dict[str, List[str]] = {
         "key audit matters", "independent auditor", "expected credit loss", "going concern",
         "contingent liabilities", "litigation",
     ],
+    "business_model": [
+        "segment reporting", "operating segments", "principal activities", "business model",
+        "revenue from contracts", "net interest income", "fee and commission", "geographical",
+    ],
+    "banking": [
+        "net interest income", "interest income", "interest expense", "fee and commission",
+        "loans and advances", "customer deposits", "non-performing", "capital adequacy",
+        "cost to income", "government securities",
+    ],
+    "insurance": [
+        "insurance revenue", "gross written premium", "insurance service result",
+        "claims", "reinsurance", "solvency", "combined ratio",
+    ],
     "governance": [
-        "directors' remuneration", "key management", "related party", "shareholding", "emoluments",
+        "directors' remuneration", "key management", "related party", "shareholding",
+        "major shareholders", "top ten", "emoluments",
     ],
     "cashflow": [
         "statement of cash flows", "operating activities", "cash generated from operations",
@@ -125,28 +139,86 @@ def _extract_pages_text(pdf_path: Path) -> List[Tuple[int, str]]:
     return []
 
 
-def _detect_note_heading(page_text: str) -> str:
-    """Detect the primary Financial Statement Note heading on a page, if present."""
-    for m in NOTE_HEADER_RE.finditer(page_text[:1400]):
-        num = m.group(1)
-        title = re.sub(r"\s+", " ", m.group(2)).strip(" .:-")
-        # Filter out date/year false positives like "2024 ..." or pure numbers
-        if len(title) >= 4 and not title[0].isdigit():
-            return f"Note {num}: {title}"
+_AGM_BOILERPLATE_RE = re.compile(
+    r"notice\s+of\s+(?:the\s+)?(?:\d+\w*\s+)?annual\s+general\s+meeting|form\s+of\s+proxy|instrument\s+appointing\s+a\s+proxy|"
+    r"to\s+read\s+the\s+notice|to\s+receive\s+and\s+adopt|to\s+re-?elect|determine\s+if\s+a\s+quorum|table\s+of\s+contents",
+    re.I,
+)
 
-    # Check major unnumbered report sections
-    head = page_text[:600].lower()
-    for label, kw in [
-        ("Key Audit Matters", "key audit matter"),
-        ("Independent Auditor's Report", "independent auditor"),
-        ("Borrowings & Debt Facilities", "borrowings"),
-        ("Finance Income & Costs", "finance costs"),
-        ("Related Party Transactions", "related party"),
-        ("Contingent Liabilities", "contingent liabilit"),
-        ("Directors' Remuneration", "directors' remuneration"),
+_VALID_IFRS_NOTE_KW = (
+    "revenue", "income", "interest", "fee", "commission", "cost of sales", "operating",
+    "expense", "staff", "employee", "finance", "tax", "earnings per share", "dividend",
+    "property", "plant", "equipment", "investment propert", "biological", "intangible",
+    "goodwill", "lease", "right-of-use", "right of use", "loans", "advances", "deposits",
+    "government securities", "treasury", "receivable", "inventor", "cash", "share capital",
+    "reserve", "equity", "borrowing", "debt", "deferred tax", "provision", "contingent",
+    "commitment", "litigation", "related part", "segment", "financial risk", "credit risk",
+    "liquidity risk", "market risk", "capital", "subsequent", "subsidiar", "associate",
+    "joint venture", "fair value", "impairment", "expected credit", "insurance", "claim",
+    "reinsurance", "premium", "remuneration", "emolument", "accounting polic", "reporting entity",
+    "basis of preparation", "going concern", "discontinued", "payables", "other assets",
+    "other liabilities", "foreign exchange", "currency", "financial instruments", "retirement",
+    "pension", "non-controlling", "revaluation", "depreciation", "amortisation",
+)
+
+_BAD_NOTE_TITLE_RE = re.compile(
+    r"^(?:to\s+(?:read|receive|approve|elect|re-?elect|appoint|consider|note|transact|authorise|confirm)|"
+    r"about\s+this\s+report|table\s+of\s+contents|contents|our\s+(?:vision|mission|purpose|journey|people|strategy)|"
+    r"the\s+instrument|in\s+accordance\s+with|a\s+member\s+entitled|proxy|agenda|screen\s+sector)",
+    re.I,
+)
+
+
+def _detect_note_heading(page_text: str) -> str:
+    """Detect genuine Primary Financial Statements & IFRS Financial Statement Note headings (filtering out AGM/TOC noise)."""
+    if not page_text:
+        return ""
+    head = page_text[:800].lower()
+
+    # Reject AGM notices, proxy forms, and Table of Contents pages
+    if _AGM_BOILERPLATE_RE.search(head):
+        return ""
+
+    # 1. Primary Financial Statements & Auditor Report (checked FIRST so Cash Flow / P&L aren't mislabeled!)
+    for label, pat in [
+        ("Independent Auditor's Report / KAMs", r"independent\s+auditor['’]?s?\s+report|key\s+audit\s+matter"),
+        ("Statement of Cash Flows", r"statement[s]?\s+of\s+cash\s*flows?"),
+        ("Statement of Profit or Loss", r"statement[s]?\s+of\s+profit\s+or\s+loss|consolidated\s+income\s+statement"),
+        ("Statement of Financial Position", r"statement[s]?\s+of\s+financial\s+position|consolidated\s+balance\s+sheet"),
+        ("Statement of Changes in Equity", r"statement[s]?\s+of\s+changes\s+in\s+equity"),
     ]:
-        if kw in head:
+        if re.search(pat, head):
             return label
+
+    # 2. Numbered IFRS Financial Statement Notes (strictly validated against real note context & vocabulary)
+    is_notes_page = bool(
+        re.search(r"notes?\s+to\s+the\s+(?:consolidated\s+|condensed\s+)?financial\s+statements|notes?\s*\(continued\)|kshs['’]?\s*000|shs['’]?\s*000|kshs\s*million", page_text[:1500], re.I)
+    )
+    for m in NOTE_HEADER_RE.finditer(page_text[:1600]):
+        num = int(m.group(1))
+        if num < 1 or num > 65:
+            continue
+        title = re.sub(r"\s+", " ", m.group(2)).strip(" .:-")
+        if len(title) < 4 or title[0].isdigit():
+            continue
+        if _BAD_NOTE_TITLE_RE.search(title):
+            continue
+        t_low = title.lower()
+        has_ifrs_kw = any(kw in t_low for kw in _VALID_IFRS_NOTE_KW)
+        if has_ifrs_kw and (is_notes_page or num <= 55):
+            return f"Note {num}: {title[:68]}"
+
+    # 3. Named Governance / Ownership / Remuneration sections (only on dedicated section headers)
+    for label, pat in [
+        ("Directors' Remuneration Report", r"directors['’]?\s+remuneration\s+report"),
+        ("Shareholding Structure / Top 10", r"(?:shareholding\s+structure|top\s+(?:ten|10)\s+shareholders|major\s+shareholders)"),
+        ("Related Party Transactions", r"(?:^|\n)\s*(?:\d+[\.\)]\s+)?related\s+part(?:y|ies)\s+(?:transactions|disclosures|balances)"),
+        ("Contingent Liabilities & Commitments", r"(?:^|\n)\s*(?:\d+[\.\)]\s+)?contingent\s+liabilities"),
+        ("Segment Reporting", r"(?:^|\n)\s*(?:\d+[\.\)]\s+)?(?:operating\s+)?segment(?:s|\s+reporting|\s+information)"),
+    ]:
+        if re.search(pat, head):
+            return label
+
     return ""
 
 
@@ -416,24 +488,43 @@ class PDFNoteIndexer:
         terms: List[str] = []
 
         # Expand common financial analyst questions & acronyms to exact IFRS footnote vocabulary
+        topic_heading_hints: List[str] = []
         if re.search(r"\b(ocf|fcf|cash\s*flow|cashflow|operating\s*cash|cash\s*generated)\b", q_low):
             terms.extend(TOPIC_KEYWORDS["cashflow"])
-        if any(w in q_low for w in ["debt", "lender", "loan", "borrow", "interest", "bond", "bank", "overdraft", "facility"]):
+            topic_heading_hints.extend(["cash flow", "operating activities"])
+        if re.search(r"\b(business\s*model|segment|how\s+does.*make\s+money|economic\s+engine|principal\s+activit)\b", q_low):
+            terms.extend(TOPIC_KEYWORDS["business_model"])
+            topic_heading_hints.extend(["segment", "revenue", "interest income", "operating"])
+        if re.search(r"\b(nii|nim|nfi|net\s*interest|deposit|casa|loan\s*book|cost[\-\s]to[\-\s]income|cost\s*of\s*risk|capital\s*adequacy)\b", q_low):
+            terms.extend(TOPIC_KEYWORDS["banking"])
+            topic_heading_hints.extend(["interest", "loans", "deposits", "capital", "profit or loss"])
+        if re.search(r"\b(gwp|premium|combined\s*ratio|underwriting|solvency|claims|reinsurance)\b", q_low):
+            terms.extend(TOPIC_KEYWORDS["insurance"])
+            topic_heading_hints.extend(["insurance", "claims", "premium", "solvency"])
+        if any(w in q_low for w in ["debt", "lender", "loan", "borrow", "interest", "bond", "overdraft", "facility", "covenant"]):
             terms.extend(TOPIC_KEYWORDS["debt"])
-        if re.search(r"\b(pat|pbt|ebitda|eps|turnover|sales|net\s*profit|net\s*income)\b", q_low) or any(w in q_low for w in ["profit", "drop", "loss", "margin", "earn", "why", "revenue"]):
+            topic_heading_hints.extend(["borrowing", "finance cost", "loan", "lease"])
+        if re.search(r"\b(pat|pbt|ebitda|eps|turnover|sales|net\s*profit|net\s*income|operating\s*income)\b", q_low) or any(w in q_low for w in ["profit", "drop", "loss", "margin", "earn", "why", "revenue"]):
             terms.extend(TOPIC_KEYWORDS["profit"])
+            topic_heading_hints.extend(["profit or loss", "revenue", "interest income", "finance"])
         if re.search(r"\b(dps|div)\b", q_low) or any(w in q_low for w in ["dividend", "payout", "yield"]):
             terms.extend(TOPIC_KEYWORDS["dividend"])
-        if re.search(r"\b(npl|npls|bad\s*loan|stage\s*3|ecl)\b", q_low):
+            topic_heading_hints.extend(["dividend", "equity"])
+        if re.search(r"\b(npl|npls|bad\s*loan|stage\s*3|ecl|impairment)\b", q_low):
             terms.extend(TOPIC_KEYWORDS["npl"])
+            topic_heading_hints.extend(["credit", "impairment", "loans", "receivable"])
         if re.search(r"\b(capex|capital\s*expenditure)\b", q_low):
             terms.extend(TOPIC_KEYWORDS["capex"])
-        if re.search(r"\b(nav|book\s*value|total\s*equity|shareholders|roe)\b", q_low):
+            topic_heading_hints.extend(["property", "cash flow"])
+        if re.search(r"\b(nav|book\s*value|total\s*equity|roe)\b", q_low):
             terms.extend(TOPIC_KEYWORDS["equity"])
-        if any(w in q_low for w in ["audit", "kam", "risk", "litigation", "contingent", "going concern"]):
+            topic_heading_hints.extend(["financial position", "equity", "investment propert"])
+        if any(w in q_low for w in ["audit", "kam", "risk", "litigation", "contingent", "going concern", "red flag", "forensic", "shenanigan"]):
             terms.extend(TOPIC_KEYWORDS["auditor"])
-        if any(w in q_low for w in ["director", "ceo", "chair", "governance", "related", "shareholder", "remuneration", "fee"]):
+            topic_heading_hints.extend(["auditor", "contingent", "risk", "related part"])
+        if any(w in q_low for w in ["director", "ceo", "chair", "governance", "related", "shareholder", "remuneration", "fee", "owner"]):
             terms.extend(TOPIC_KEYWORDS["governance"])
+            topic_heading_hints.extend(["remuneration", "sharehold", "related part", "director"])
 
         # Check if user explicitly asked for a specific year (e.g. "2024" or "FY24")
         req_years = set(re.findall(r"\b(201[6-9]|202[0-6])\b", raw_q))
@@ -482,27 +573,36 @@ class PDFNoteIndexer:
             except sqlite3.OperationalError:
                 rows = []
 
-        # Re-rank candidates: VERIFIED_OFFICIAL_PDF first, then requested year (if any) or recency + BM25
-        # Note: SQLite FTS5 bm25() returns negative scores (more negative = better match).
+        # Re-rank candidates: VERIFIED_OFFICIAL_PDF first, strongly boost matching IFRS headings, penalize AGM/TOC noise
+        want_agm = any(w in q_low for w in ("agm", "proxy", "resolution", "notice"))
+
         def _score_row(r: Tuple[Any, ...]) -> Tuple[int, float]:
-            fname, src_type, _page_num, heading, _excerpt, bm25_rank = r
+            fname, src_type, _page_num, heading, excerpt, bm25_rank = r
             is_dossier = 0 if src_type == "VERIFIED_OFFICIAL_PDF" else 1
             yr_m = re.search(r"(201[6-9]|202[0-6])", fname)
             yr = int(yr_m.group(1)) if yr_m else 2015
             yr_str = str(yr)
 
             score = float(bm25_rank or 0.0)
-            # Slight bonus when page has a detected Financial Statement Note heading
-            if heading:
-                score -= 0.45
+            h_low = (heading or "").lower()
+            e_low = (excerpt or "").lower()
+
+            # Penalize AGM notice / proxy / table-of-contents pages unless explicitly asked
+            if not want_agm and _AGM_BOILERPLATE_RE.search(e_low):
+                score += 12.0
+
+            # Strong bonus when the detected note heading directly matches the topic!
+            if h_low:
+                score -= 0.6
+                if topic_heading_hints and any(ht in h_low for ht in topic_heading_hints):
+                    score -= 4.5
+
             if req_years:
                 if yr_str in req_years:
                     score -= 10.0
                 elif str(yr - 1) in req_years:
-                    # Next year's annual report also carries audited prior-year comparatives
                     score -= 4.0
             else:
-                # Favor newer annual reports (e.g. 2025/2026 over 2018/2019) while respecting strong BM25 hits
                 score -= (yr - 2015) * 0.55
             return (is_dossier, score)
 

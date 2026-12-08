@@ -585,10 +585,19 @@ def build_profit_bridge(ticker: str, company: Dict[str, Any]) -> Dict[str, Any]:
         else ("WARNING (Accounting Profit > Cash Flow)" if pat1 > 0 else "LOSS YEAR (Watch OCF Survival)")
     )
 
+    sector = str(company.get("sector", ""))
+    is_bank = sector == "Banking"
+    is_insurer = sector == "Insurance"
+    topline_lbl = (
+        "Total Operating Income (NII + NFI)"
+        if is_bank
+        else ("Insurance Revenue / GWP" if is_insurer else "Revenue")
+    )
+
     direction = "DROPPED" if pat_delta < 0 else "ROSE"
     headline = (
         f"FY{y1} Net Profit {direction} by KES {pat_delta:+.2f}B ({pat_pct:+.1f}% YoY: "
-        f"KES {pat0:.2f}B → KES {pat1:.2f}B) as Revenue moved {rev_pct:+.1f}% and Net Margin shifted {margin_bps:+.0f} bps "
+        f"KES {pat0:.2f}B → KES {pat1:.2f}B) as {topline_lbl} moved {rev_pct:+.1f}% and Net Margin shifted {margin_bps:+.0f} bps "
         f"({margin0:.1f}% → {margin1:.1f}%)."
     )
 
@@ -596,10 +605,21 @@ def build_profit_bridge(ticker: str, company: Dict[str, Any]) -> Dict[str, Any]:
     for n in notes[:2]:
         drivers.append(f"[{n.get('relation', 'Note')}]: {n.get('finding', '')}")
 
+    step3_lbl = (
+        "Operating Expenses & Loan-Loss Provisions (IFRS 9 ECL)"
+        if is_bank
+        else ("Claims, Reserving & Investment Float Impact" if is_insurer else "Operating Costs, Interest & Fair-Value Impact")
+    )
+    step3_note = (
+        f"Deposit/DFI Funding & Impairment Impact (NPL Ratio: {float((a.get('npl_ratio_pct') or [0])[focus_idx]):.1f}%)"
+        if is_bank
+        else f"Interest burden ~KES {interest_drag_b:.2f}B/yr ({debt['interest_yoy_change_pct']:+.0f}% YoY)"
+    )
+
     waterfall = [
         {"step": f"FY{y0} Net Profit (Baseline)", "value_b": round(pat0, 2), "note": f"Net margin {margin0:.1f}%"},
-        {"step": "Top-Line Revenue Volume/Price Effect", "value_b": round(rev_effect, 2), "note": f"Revenue {rev0:.2f}B → {rev1:.2f}B ({rev_pct:+.1f}%)"},
-        {"step": "Operating Costs, Interest & Fair-Value Impact", "value_b": round(margin_cost_effect, 2), "note": f"Interest burden ~KES {interest_drag_b:.2f}B/yr ({debt['interest_yoy_change_pct']:+.0f}% YoY)"},
+        {"step": f"{topline_lbl} Growth Effect", "value_b": round(rev_effect, 2), "note": f"{topline_lbl}: {rev0:.2f}B → {rev1:.2f}B ({rev_pct:+.1f}%)"},
+        {"step": step3_lbl, "value_b": round(margin_cost_effect, 2), "note": step3_note},
         {"step": f"FY{y1} Reported Net Profit", "value_b": round(pat1, 2), "note": f"Net margin {margin1:.1f}% | OCF: KES {ocf1:.2f}B"},
     ]
 
@@ -801,8 +821,72 @@ def build_sector_peer_comps(
 
 
 # ==============================================================================
-# 5. INTERACTIVE "ASK THE FINANCIAL ANALYST" Q&A ENGINE
+# 5. KENYAN EQUITY HANDBOOK SECTOR PLAYBOOK & INTERACTIVE ANALYST Q&A ENGINE
 # ==============================================================================
+SECTOR_HANDBOOK_LENS: Dict[str, Dict[str, Any]] = {
+    "Banking": {
+        "economic_engine": "A commercial bank takes customer deposits and wholesale funding, lends or invests into government securities, earns Net Interest Income (NII) + Non-Funded Income (NFI: fees, commissions, FX trading), and absorbs IFRS 9 credit losses and operating costs. Banks do NOT report industrial 'Revenue' — top-line is Total Operating Income (NII + NFI), and liabilities (deposits) are the funding engine.",
+        "primary_kpis": ["Net Interest Margin (NIM) & Deposit Cost (CASA mix)", "Gross/Net NPL Ratio, Stage 3 Coverage & Cost of Risk", "Cost-to-Income Ratio (CIR)", "Core & Total Capital Adequacy vs CBK minimums", "Sustainable ROE vs Cost of Equity & Government Securities concentration"],
+        "valuation_methods": "Justified P/B anchored to Sustainable ROE vs Cost of Equity, Residual Income, and Dividend Discount Model (DDM). Do NOT apply industrial Net Debt/EBITDA or Current Ratio to banks.",
+        "sector_red_flags": ["Rapid loan growth with weakening underwriting or rising Stage 2/3 migration", "Restructured/evergreened loans masking borrower cash-flow distress", "Unusually low impairment charge relative to Kenyan banking cycle", "High sovereign T-bond concentration or expensive term-deposit funding squeeze"],
+    },
+    "Insurance": {
+        "economic_engine": "Collects policy premiums upfront, pays claims and underwriting expenses, and invests the policy float into government bonds, equities, and MMFs. Separate Life, General, Medical, and Reinsurance economics.",
+        "primary_kpis": ["Gross Written Premiums (GWP) & Net Earned Premiums / Insurance Revenue", "Combined Ratio (Loss Ratio + Expense Ratio < 100% = underwriting profit)", "Claims Reserve Development & IBNR adequacy", "IRA Regulatory Solvency Margin Buffer", "Investment Float Yield vs Underwriting Result"],
+        "valuation_methods": "P/B vs Sustainable ROE, Embedded Value (Life), Dividend Discount, or Sum-of-the-Parts (SOTP). Separate recurring float yield from one-off fair-value gains or reserve releases.",
+        "sector_red_flags": ["Medical/motor claims inflation outpacing repricing (Combined Ratio > 100%)", "Repeated prior-year reserve releases propping up headline profit", "Reinsurance recoverable disputes or asset-liability duration mismatch"],
+    },
+    "Agriculture": {
+        "economic_engine": "Plantation & agribusiness model driven by planted/mature acreage, weather/rainfall, harvest yields, auction/export USD/EUR prices, and processing cost per kg.",
+        "primary_kpis": ["Yield per hectare / harvest volume & quality grade mix", "Regional Rainfall & Irrigation water security (with crop lag)", "Realised Mombasa Auction / Export USD-EUR price & FX translation", "Cost per kg (labour, fertiliser, fuel/energy, freight)", "Cash Earnings vs Non-Cash IAS 41 Biological Asset Fair-Value Gains"],
+        "valuation_methods": "Normalised Mid-Cycle DCF, EV/EBITDA, and Land/Asset NAV cross-check (never value agricultural land at headline appraisal without checking title, encumbrances, and sale liquidity).",
+        "sector_red_flags": ["Headline profit driven by non-cash IAS 41 biological-asset revaluations while OCF lags", "Single-crop weather/drought shock or FX strengthening compressing USD export margins", "Land title, community, or export phytosanitary disputes"],
+    },
+    "Manufacturing & Allied": {
+        "economic_engine": "Converts raw materials and energy into branded consumer/industrial products. Economics hinge on plant utilisation, unit gross margin, pricing power, working-capital turns, and maintenance vs growth capex.",
+        "primary_kpis": ["Plant Capacity Utilisation & Volume vs Price/Mix Bridge", "Gross Margin vs Imported Raw Material & USD/KES FX costs", "Working Capital Cycle (DSO + DIO - DPO) & Inventory Ageing", "Maintenance Capex vs Free Cash Flow conversion", "Market Share, Brand Pricing Power & Route-to-Market"],
+        "valuation_methods": "EV/EBITDA, EV/EBIT, Normalised P/E, and DCF on through-cycle margins (avoid capitalising peak-cycle margins).",
+        "sector_red_flags": ["Inventory or receivables growing much faster than sales", "Profit rising while OCF repeatedly lags", "Heavy USD input exposure or short-term bank overdraft dependence"],
+    },
+    "Construction & Allied": {
+        "economic_engine": "Produces cement, paints, or building materials tied to real estate and infrastructure cycles. Sensitive to energy/clinker/resin input costs, plant utilisation, pricing competition, and credit collections.",
+        "primary_kpis": ["Capacity Utilisation & Market Share vs Regional Competitors", "Energy, Clinker / Imported Resin Input Costs & Gross Margin", "Trade Receivables Ageing & Expected Credit Losses", "Core Operating Cash Flow vs Non-Cash Land/Property Revaluations"],
+        "valuation_methods": "Normalised EV/EBITDA & DCF for operating manufacturers; Land/NAV only as secondary cross-check (never mistake paper property revaluations for operating cash flow).",
+        "sector_red_flags": ["Operating losses masked by investment-property fair-value gains", "Negative working capital or auditor Going Concern emphasis", "Uncollected hardware/contractor receivables"],
+    },
+    "Energy & Petroleum": {
+        "economic_engine": "Power generators/utilities earn regulated tariffs & PPA returns driven by hydrology/geothermal dispatch and system losses; downstream petroleum marketers earn EPRA-regulated per-litre margins plus high-margin lubricants.",
+        "primary_kpis": ["Generation Mix (Hydro/Geothermal) & Capacity Factor OR Fuel Volumes & Regulated Margin", "System Losses, Billing Collection Efficiency & GoK/Bulk Receivables", "FX Debt Mismatch vs Tariff/Sales Currency", "Inventory Holding Gains/Losses vs Underlying Operating Margin"],
+        "valuation_methods": "Regulated Asset Base / PPA DCF for power utilities & generators; Normalised EV/EBITDA & DCF for oil marketers stripping out inventory holding gains.",
+        "sector_red_flags": ["Ballooning government/utility receivables or tariff-review delays", "Foreign-currency debt mismatches when KES weakens", "One-off inventory gains mistaken for recurring margin expansion"],
+    },
+    "Telecommunications": {
+        "economic_engine": "Capital-intensive telecom & fintech network earning recurring ARPU across voice, mobile data, fibre, enterprise, and mobile-money (M-PESA) transaction take rates.",
+        "primary_kpis": ["Active Subscribers, Churn & ARPU (Data + Voice)", "Mobile-Money (M-PESA) Active Users, Transaction Value & Take Rate", "Capex Intensity (% of Revenue) & Free Cash Flow after Leases (IFRS 16)", "Regional Subsidiary Cash Burn / FX Translation (e.g. Ethiopia IAS 29)"],
+        "valuation_methods": "Sum-of-the-Parts (SOTP: Telecom + Fintech + Regional), DCF, and EV/EBITDA cross-checked against actual Free Cash Flow after capex & tower leases.",
+        "sector_red_flags": ["Strong headline EBITDA masking weak FCF due to heavy capex & tower leases", "Hyperinflation/FX devaluation in expansion markets", "Regulatory tariff or mobile-money interoperability intervention"],
+    },
+    "Investment": {
+        "economic_engine": "Holding & investment company owning listed/unlisted operating subsidiaries and real estate. Reported consolidated profit can diverge sharply from cash actually distributable to parent shareholders.",
+        "primary_kpis": ["Look-Through NAV per Share vs Market Price (Holding-Company Discount)", "Realised Cash Dividends & Exits vs Unrealised Fair-Value Gains", "Parent-Level Debt & Central Costs vs Subsidiary Look-Through Leverage", "Cash Access / Minority Leakage (NCI) across subsidiaries"],
+        "valuation_methods": "Sum-of-the-Parts (SOTP) / Look-Through NAV with transparent discount for tax, debt, liquidity, and governance (do not apply P/E blindly to volatile fair-value profits).",
+        "sector_red_flags": ["Profits dominated by unrealised property revaluations rather than cash exits", "High subsidiary project debt or cross-guarantees", "Persistent wide NAV discount without cash distributions"],
+    },
+    "Commercial & Services": {
+        "economic_engine": "Diverse service businesses (Media: ad yield + digital subscriptions; Hospitality: occupancy, ADR & RevPAR; Exchange/Market Infra: trading turnover + listing/data fees). Model each unit economic driver directly.",
+        "primary_kpis": ["Unit Economics (Occupancy/ADR/RevPAR for hotels; Digital vs Print ad yield for media; Turnover/Listing fees for exchanges)", "Fixed-Cost Operating Leverage & Lease Liabilities", "Trade Receivables Collection (especially Government ad/service arrears)", "Maintenance/Refurbishment Capex & Going-Concern Liquidity"],
+        "valuation_methods": "Normalised EV/EBITDA, DCF, or Asset Replacement cross-check (never compare unrelated service models on one multiple).",
+        "sector_red_flags": ["Secular print/legacy revenue contraction outpacing digital pivot", "Government receivable write-offs (ECL) and negative working capital", "High USD debt sensitivity to tourism/demand shocks"],
+    },
+    "Automobiles & Accessories": {
+        "economic_engine": "Regional franchise distributor of motorcycles, three-wheelers, power generation, and aftermarket parts/service, augmented by property and fintech/JV associates.",
+        "primary_kpis": ["Unit Sales by Category & Recurring Aftermarket Parts/Service Margin", "Franchise/Brand Exclusivity & Associate Earnings (e.g. Cummins/Watu)", "Inventory Ageing, Floor-Plan Trade Finance & USD/FX Sensitivity", "Investment Property NAV vs Core Distribution Margin"],
+        "valuation_methods": "Normalised EV/EBITDA + SOTP (Distribution + Associates + Real Estate) adjusted for working-capital seasonality and FX.",
+        "sector_red_flags": ["FX translation shocks on imported vehicle inventory", "Rider credit tightening slowing two/three-wheeler demand", "High short-term trade-finance working-capital swings"],
+    },
+}
+
+
 def answer_analyst_question(
     ticker: str,
     question: str,
@@ -906,7 +990,17 @@ def answer_analyst_question(
                 "bullets": bullets,
             })
 
-    # Direct Specific-Metric & Year Lookup (e.g. "what is 2024 ocf", "2023 net profit", "2024 eps", "2025 revenue")
+    sector = str(company.get("sector", ""))
+    is_bank = sector == "Banking"
+    is_insurer = sector == "Insurance"
+    topline_lbl = (
+        "Total Operating Income (NII + NFI)"
+        if is_bank
+        else ("Insurance Revenue / GWP" if is_insurer else "Revenue")
+    )
+    handbook = SECTOR_HANDBOOK_LENS.get(sector, SECTOR_HANDBOOK_LENS["Manufacturing & Allied"])
+
+    # Direct Specific-Metric & Year Lookup (e.g. "what is 2024 ocf", "2023 net profit", "2024 eps", "2025 total operating income")
     a7 = company.get("audited_7yr", {})
     years_arr = [int(y) for y in (a7.get("years") or [])]
     req_years = [int(y) for y in re.findall(r"\b(201[8-9]|202[0-6])\b", q)]
@@ -917,7 +1011,7 @@ def answer_analyst_question(
 
     METRIC_DEFS = [
         ("operating_cash_flow_kes_b", "Operating Cash Flow (OCF)", "KES {:.2f}B", r"\b(ocf|operating\s*cash\s*flow|cash\s*flow\s*from\s*operating|operating\s*cash|cash\s*flow|cash\s*generated)\b", "statement of cash flows operating activities cash generated from operations"),
-        ("revenue_kes_b", "Revenue / Total Income", "KES {:.2f}B", r"\b(revenue|turnover|sales|top\s*line)\b", "statement of profit or loss revenue"),
+        ("revenue_kes_b", topline_lbl, "KES {:.2f}B", r"\b(revenue|turnover|sales|top\s*line|operating\s*income|total\s*income|nii|net\s*interest\s*income|gwp|premiums?)\b", "net interest income fee and commission total operating income" if is_bank else "statement of profit or loss revenue"),
         ("net_profit_kes_b", "Net Profit (PAT)", "KES {:.2f}B", r"\b(pat|net\s*profit|profit\s*after\s*tax|net\s*income|bottom\s*line)\b", "statement of profit or loss profit for the year"),
         ("eps_kes", "Earnings Per Share (EPS)", "KES {:.2f}/sh", r"\b(eps|earnings\s*per\s*share)\b", "earnings per share"),
         ("dps_kes", "Dividend Per Share (DPS)", "KES {:.2f}/sh", r"\b(dps|dividend\s*per\s*share)\b", "dividends per share proposed dividend"),
@@ -932,7 +1026,7 @@ def answer_analyst_question(
             break
 
     # Trigger direct metric lookup when asking for OCF/EPS/NPL/Directors' fees directly, OR any metric with a specific year / "what is"
-    is_direct_metric_q = matched_metric is not None and (
+    is_direct_metric_q = matched_metric is not None and not any(w in q for w in ("business model", "how does", "red flag", "checklist", "kpi")) and (
         bool(req_years)
         or matched_metric[0] in ("operating_cash_flow_kes_b", "eps_kes", "directors_fees_kes_m", "npl_ratio_pct")
         or any(p in q for p in ("what is", "what was", "how much", "show me", "history", "trend", "table"))
@@ -951,6 +1045,12 @@ def answer_analyst_question(
         focus_years = req_years if req_years else [years_arr[-1]]
         bullets: List[str] = []
         verdict_parts: List[str] = []
+
+        if is_bank and field_key == "revenue_kes_b":
+            rc = company.get("revenue_composition", {})
+            bullets.append(
+                f"Banking Accounting Note: Banks do not report industrial 'Revenue' — {ticker}'s top-line is Total Operating Income = Net Interest Income (~{rc.get('nii_pct', 65)}%) + Non-Funded Income (~{rc.get('nfi_pct', 35)}%)."
+            )
 
         for fy in focus_years:
             if fy in years_arr:
@@ -983,6 +1083,123 @@ def answer_analyst_question(
             "category": f"AUDITED METRIC LOOKUP — {label.upper()}",
             "title": f"{ticker} ({name}) — {label}" + (f" ({', '.join('FY'+str(y) for y in focus_years)})" if focus_years else ""),
             "verdict": " | ".join(verdict_parts) if verdict_parts else f"See verbatim {ticker} audited PDF extracts below for {', '.join(str(y) for y in focus_years)} {label}.",
+            "bullets": bullets,
+        })
+
+    # === HANDBOOK ANALYST ROUTES (aligned to Kenyan Equity Fundamental Analysis Handbook) ===
+
+    # A. BUSINESS MODEL & ECONOMIC ENGINE ("what is the business model", "how does it make money", "moat", "segments")
+    if any(w in q for w in ["business model", "how does", "make money", "earn money", "economic engine", "what does", "moat", "competitive", "segment", "customers", "products"]):
+        bm_cits = indexer.search_citations(ticker, "segment reporting operating segments principal activities revenue net interest income", limit=5)
+        if bm_cits:
+            pdf_citations = bm_cits
+        rc = company.get("revenue_composition", {})
+        sc = company.get("supply_chain", {})
+        mix_lbl = f"NII {rc.get('nii_pct', 0)}% / NFI {rc.get('nfi_pct', 0)}%" if is_bank else f"Primary {rc.get('nii_pct', 0)}% / Secondary {rc.get('nfi_pct', 0)}%"
+        bullets = [
+            f"Company Economic Engine ({sector}): {company.get('customer_dna', '')}",
+            f"Sector Playbook Lens: {handbook['economic_engine']}",
+            f"Income / Mix Breakdown ({mix_lbl}): High-Margin Driver -> {rc.get('high_margin_segment', 'N/A')} | High-Volume Driver -> {rc.get('high_volume_segment', 'N/A')}",
+            f"Upstream Inputs / Funding: {', '.join(sc.get('upstream_inputs') or [])}",
+            f"Downstream Customers / Payers: {', '.join(sc.get('downstream_buyers') or [])}",
+            f"Cyclicality & Macro Sensitivities: {', '.join(sc.get('macro_sensitivities') or [])}",
+            f"5 Management Questions to Ask: (1) Top 3 margin drivers? (2) Maintenance capex required? (3) Assumptions that break strategy? (4) Where is capital earning < cost of capital? (5) What triggers project pause?",
+        ]
+        return _wrap({
+            "category": f"BUSINESS MODEL & ECONOMIC ENGINE ({sector.upper()})",
+            "title": f"How {ticker} ({name}) Actually Makes Money",
+            "verdict": f"{sector} Model ({mix_lbl}): {rc.get('high_margin_segment', company.get('customer_dna', '')[:120])}",
+            "bullets": bullets,
+        })
+
+    # B. EARNINGS QUALITY, ACCOUNTING FORENSICS & RED FLAGS
+    if any(w in q for w in ["red flag", "earnings quality", "forensic", "shenanigan", "reconcile", "cash conversion", "one-off", "fair value", "audit", "kam", "accounting"]):
+        fq_cits = indexer.search_citations(ticker, "independent auditor key audit matters impairment related party operating activities", limit=5)
+        if fq_cits:
+            pdf_citations = fq_cits
+        aud = forensic.get("auditor_kams", {})
+        ceo = forensic.get("ceo_chairman_statement", {})
+        notes_rel = forensic.get("notes_cross_relations", [])
+        bullets = [
+            f"Auditor First (Handbook Reading Order): {aud.get('auditor', 'N/A')} — Opinion: {aud.get('opinion', 'Clean')}",
+            f"Key Audit Matters (KAMs): {' | '.join(aud.get('key_audit_matters') or ['See Auditor Report citations below'])}",
+            f"Cash Conversion Test: OCF / PAT = {fm.get('cash_conversion_25', 0)}x ({bridge.get('cash_quality', 'N/A')}) — verifies whether accounting profit turns into cash.",
+            f"Governance Spread (2-Yr PAT Growth vs Director Fees Growth): PAT {fm.get('pat_growth_2yr_pct', 0):+.1f}% vs Director Fees {fm.get('dfee_growth_2yr_pct', 0):+.1f}% (Spread: {fm.get('governance_spread_pct', 0):+.1f}%).",
+            f"Management Credibility ({ceo.get('truth_score', 80)}/100): {ceo.get('skeptical_verdict', '')}",
+        ]
+        for nr in notes_rel[:2]:
+            bullets.append(f"Note Cross-Check [{nr.get('edge_type', 'CHECK')}]: {nr.get('relation', '')} -> {nr.get('finding', '')}")
+        bullets.append(f"Sector-Specific Red Flags to Watch ({sector}): {'; '.join(handbook['sector_red_flags'][:3])}")
+        return _wrap({
+            "category": "EARNINGS QUALITY & ACCOUNTING FORENSICS",
+            "title": f"{ticker} ({name}) — Forensic Audit & Red-Flag Screen",
+            "verdict": f"Auditor: {aud.get('auditor', 'N/A')} ({aud.get('opinion', 'Clean')}) | Cash Conv: {fm.get('cash_conversion_25', 0)}x | Truth Score: {ceo.get('truth_score', 80)}/100",
+            "bullets": bullets,
+        })
+
+    # C. BEAR CASE, RISKS, STRESS TEST & THESIS CHALLENGE
+    if any(w in q for w in ["bear case", "what can go wrong", "what could go wrong", "risk", "challenge", "disconfirm", "short seller", "prove", "wrong", "downside", "stress test", "threat"]):
+        rk_cits = indexer.search_citations(ticker, "financial risk management contingent liabilities litigation going concern impairment", limit=5)
+        if rk_cits:
+            pdf_citations = rk_cits
+        sc = company.get("supply_chain", {})
+        ceo = forensic.get("ceo_chairman_statement", {})
+        aud = forensic.get("auditor_kams", {})
+        bullets = [
+            f"Strongest Bear Argument / Skeptical Verdict: {ceo.get('skeptical_verdict', '')}",
+            f"Macro Stress-Test Vulnerabilities: {', '.join(sc.get('macro_sensitivities') or [])}",
+            f"Credit & Balance-Sheet Risk: {debt['credit_verdict']}",
+            f"Sector Structural Traps ({sector}): {'; '.join(handbook['sector_red_flags'])}",
+            f"Auditor Focus Areas: {'; '.join(aud.get('key_audit_matters') or ['Inspect Auditor Report below'])}",
+            f"Technical Thesis Invalidation: {company.get('invalidation_label') or 'Break below 1D structural support'} | Strategy Target KES {company.get('fair_value_kes', 0):.2f} ({fm.get('upside_to_fair_value_pct', 0):+.1f}%)",
+        ]
+        return _wrap({
+            "category": "BEAR CASE, STRESS TEST & THESIS CHALLENGE",
+            "title": f"What Could Prove a {ticker} ({name}) Thesis Wrong?",
+            "verdict": f"Key Risks: {', '.join((sc.get('macro_sensitivities') or ['Macro/Execution'])[:2])} | Stop: {company.get('invalidation_label') or 'See 1D Structure'}",
+            "bullets": bullets,
+        })
+
+    # D. GOVERNANCE, OWNERSHIP, DIRECTORS & RELATED PARTIES
+    if any(w in q for w in ["governance", "director", "board", "owner", "shareholder", "related part", "insider", "management", "promise", "who owns", "who controls"]):
+        gov_cits = indexer.search_citations(ticker, "major shareholders top ten directors remuneration related party transactions", limit=5)
+        if gov_cits:
+            pdf_citations = gov_cits
+        ds = forensic.get("directors_section", {})
+        ceo = forensic.get("ceo_chairman_statement", {})
+        ft = company.get("family_tree", {})
+        bullets = [
+            f"Controlling Shareholders & Key Principals: {', '.join(ds.get('key_principals') or [])}",
+            f"Insider Alignment Signal: {ds.get('insider_signal', '')}",
+            f"Management Promise vs Delivery: {ceo.get('promise_vs_delivery', '')}",
+            f"Director Pay vs Profit Alignment: 2-Yr PAT {fm.get('pat_growth_2yr_pct', 0):+.1f}% vs Directors' Fees {fm.get('dfee_growth_2yr_pct', 0):+.1f}% (Governance Spread: {fm.get('governance_spread_pct', 0):+.1f}%).",
+            f"Narrative Credibility Score: {ceo.get('truth_score', 80)}/100 — {ceo.get('stated_narrative', '')}",
+        ]
+        return _wrap({
+            "category": "GOVERNANCE, OWNERSHIP & INSIDER ALIGNMENT",
+            "title": f"{ticker} ({name}) — Ownership, Board & Related-Party Read",
+            "verdict": f"Principals: {', '.join((ds.get('key_principals') or ['See AR'])[:3])} | Truth Score {ceo.get('truth_score', 80)}/100",
+            "bullets": bullets,
+        })
+
+    # E. SECTOR KPIs, CHECKLIST & VALUATION MODEL SELECTION
+    if any(w in q for w in ["kpi", "checklist", "what to check", "what to analyse", "nim", "cost of risk", "cost to income", "casa", "combined ratio", "arpu", "occupancy", "utilisation", "how to value", "valuation model", "dcf", "p/b", "sotp", "nav", "margin of safety", "memo", "investment memo"]):
+        kpi_cits = indexer.search_citations(ticker, f"{question} {' '.join(handbook['primary_kpis'][:2])}", limit=5)
+        if kpi_cits:
+            pdf_citations = kpi_cits
+        lm = company.get("live_metrics") or {}
+        tgt_pct = float(fm.get("upside_to_fair_value_pct", 0.0))
+        bullets = [
+            f"Recommended Valuation Framework ({sector}): {handbook['valuation_methods']}",
+            f"Live Market Snapshot: Spot KES {company.get('price_kes', 0):.2f} | Strategy Target KES {company.get('fair_value_kes', 0):.2f} ({tgt_pct:+.1f}%) | Live P/E: {lm.get('pe_ratio', 'N/A')} | Div Yield: {fm.get('div_yield_pct', 0)}% | MCap: {lm.get('market_cap', 'N/A')}",
+            f"Mandatory {sector} KPIs to Verify in the Annual Report: " + " • ".join(handbook["primary_kpis"]),
+            f"Earnings Quality & Cash Check: OCF/PAT {fm.get('cash_conversion_25', 0)}x | {bridge['headline']}",
+            f"Technical Structure Overlay: {tech.get('confluence', 'NEUTRAL')} (5-TF Score {tech.get('score', 0.0):+.1f}/8.0, Signal {tech.get('signal', '--')}, {company.get('target_basis', '')})",
+        ]
+        return _wrap({
+            "category": f"{sector.upper()} KPI DASHBOARD & VALUATION PLAYBOOK",
+            "title": f"{ticker} ({name}) — Sector KPIs & Institutional Valuation Lens",
+            "verdict": f"{sector} Valuation: {handbook['valuation_methods'][:130]}",
             "bullets": bullets,
         })
 

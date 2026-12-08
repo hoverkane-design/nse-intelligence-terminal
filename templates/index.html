@@ -371,17 +371,21 @@
         <div class="card" style="border-color:var(--amber);">
           <h3 style="margin-bottom:6px;">Ask the Financial Analyst — Instant Company Interrogation (<span id="aw-ask-ticker"></span>)</h3>
           <div style="display:flex; gap:8px; margin-bottom:8px;">
-            <input id="aw-question-input" type="text" placeholder="Ask anything: e.g. Why did profit drop? Who are the lenders and how much debt? Is the dividend safe?"
+            <input id="aw-question-input" type="text" placeholder="Ask anything: e.g. What is the business model? What is 2024 OCF? Red flags? Bear case? Sector KPIs? Who are the lenders?"
                    onkeydown="if(event.key==='Enter') askAnalyst()"
                    style="flex:1; padding:8px 10px; background:#080b11; color:#fff; border:1px solid var(--border); border-radius:4px; font-family:inherit;" />
             <button class="btn" onclick="askAnalyst()">Ask Analyst</button>
           </div>
           <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px;">
-            <button class="tab-btn" style="padding:4px 9px; font-size:11px;" onclick="quickAsk('Why did profit drop or move?')">Why did profit drop?</button>
-            <button class="tab-btn" style="padding:4px 9px; font-size:11px;" onclick="quickAsk('Who are the lenders and how much debt do they owe?')">Who are the lenders &amp; debt?</button>
-            <button class="tab-btn" style="padding:4px 9px; font-size:11px;" onclick="quickAsk('Show all subsidiaries and how much profit each sub made')">Subsidiaries &amp; sub profit</button>
-            <button class="tab-btn" style="padding:4px 9px; font-size:11px;" onclick="quickAsk('Is the dividend safe?')">Is the dividend safe?</button>
-            <button class="tab-btn" style="padding:4px 9px; font-size:11px;" onclick="quickAsk('What is the latest news and catalyst?')">Latest news &amp; catalysts</button>
+            <button class="tab-btn" style="padding:4px 9px; font-size:11px;" onclick="quickAsk('What is the business model and how does it make money?')">Business Model</button>
+            <button class="tab-btn" style="padding:4px 9px; font-size:11px;" onclick="quickAsk('What are the red flags and earnings quality?')">Red Flags &amp; Forensics</button>
+            <button class="tab-btn" style="padding:4px 9px; font-size:11px;" onclick="quickAsk('What is the bear case and what could go wrong?')">Bear Case &amp; Risks</button>
+            <button class="tab-btn" style="padding:4px 9px; font-size:11px;" onclick="quickAsk('What are the sector KPIs and how should I value this company?')">Sector KPIs &amp; Valuation</button>
+            <button class="tab-btn" style="padding:4px 9px; font-size:11px;" onclick="quickAsk('Who owns this company and how is governance?')">Governance &amp; Owners</button>
+            <button class="tab-btn" style="padding:4px 9px; font-size:11px;" onclick="quickAsk('What is 2024 OCF?')">2024 OCF</button>
+            <button class="tab-btn" style="padding:4px 9px; font-size:11px;" onclick="quickAsk('Why did profit drop or move?')">Why Profit Moved</button>
+            <button class="tab-btn" style="padding:4px 9px; font-size:11px;" onclick="quickAsk('Who are the lenders and how much debt do they owe?')">Lenders &amp; Debt</button>
+            <button class="tab-btn" style="padding:4px 9px; font-size:11px;" onclick="quickAsk('Show all subsidiaries and how much profit each sub made')">Subsidiaries</button>
             <button class="tab-btn" style="padding:4px 9px; font-size:11px;" onclick="quickAsk('Should I buy or sell now combining fundamentals and technicals?')">Buy / Sell Confluence</button>
           </div>
           <div id="aw-qa-output" style="background:#080b11; border:1px solid var(--border); border-left:3px solid var(--cyan); border-radius:4px; padding:10px 12px;"></div>
@@ -490,7 +494,7 @@
             <div style="font-size:10px; color:var(--muted); margin-top:2px;" id="kpi-target-basis"></div>
           </div>
           <div class="kpi-box">
-            <div class="kpi-label">Revenue Split (Primary / Secondary)</div>
+            <div class="kpi-label" id="kpi-rev-split-lbl">Revenue Split (Primary / Secondary)</div>
             <div class="kpi-val" id="kpi-rev-split"></div>
             <div style="font-size:11px; color:var(--muted); margin-top:3px;" id="kpi-live-vol"></div>
           </div>
@@ -954,6 +958,13 @@
         basisEl.innerText = `${c.target_basis || 'Market Structure Strategy'}${inv}`;
       }
 
+      const isBank = c.sector === 'Banking';
+      const isInsurer = c.sector === 'Insurance';
+      const topLineLabel = isBank ? 'Total Operating Income (NII + NFI, KES B)' : (isInsurer ? 'Insurance Revenue / GWP (KES B)' : 'Revenue (KES B)');
+      const splitLblEl = document.getElementById('kpi-rev-split-lbl');
+      if (splitLblEl) {
+        splitLblEl.innerText = isBank ? 'Operating Income Split (NII / NFI)' : (isInsurer ? 'Income Split (Underwriting / Float)' : 'Revenue Split (Primary / Secondary)');
+      }
       document.getElementById('kpi-rev-split').innerText = `${c.revenue_composition.nii_pct}% / ${c.revenue_composition.nfi_pct}%`;
       document.getElementById('kpi-live-vol').innerText = `Session Volume: ${(c.live_volume || 0).toLocaleString()} shares`;
 
@@ -975,7 +986,7 @@
       // 7-Year Chart
       const a = c.audited_7yr;
       Plotly.newPlot('chart-7yr', [
-        { x: a.years, y: a.revenue_kes_b, name: 'Revenue (KES B)', type: 'bar', marker: { color: '#1e3a8a' } },
+        { x: a.years, y: a.revenue_kes_b, name: topLineLabel, type: 'bar', marker: { color: '#1e3a8a' } },
         { x: a.years, y: a.operating_cash_flow_kes_b, name: 'Operating Cash Flow (KES B)', type: 'scatter', mode: 'lines+markers', line: { color: '#06b6d4', width: 3 } },
         { x: a.years, y: a.net_profit_kes_b, name: 'Net Profit (KES B)', type: 'scatter', mode: 'lines+markers', line: { color: '#10b981', width: 3 } },
         { x: a.years, y: a.dps_kes.map((d, i) => d + a.special_dps_kes[i]), name: 'Total Dividend/Share (KES)', yaxis: 'y2', type: 'scatter', mode: 'lines+markers', line: { color: '#f59e0b', width: 2, dash: 'dot' } }
@@ -1010,16 +1021,19 @@
         htbl += `</tbody>`;
         document.getElementById('table-10d-live').innerHTML = htbl;
       } else {
-        document.getElementById('table-10d-live').innerHTML = `<thead><tr><th>Session</th><th>Live Price (KES)</th><th>Volume</th><th>Daily Change</th></tr></thead><tbody><tr><td>Nov 5, 2026 (Live)</td><td style="color:var(--amber);font-weight:700;">KES ${c.price_kes.toFixed(2)}</td><td>${(c.live_volume || 0).toLocaleString()}</td><td>${chg >= 0 ? '+' : ''}${chg.toFixed(2)} (${chgPct.toFixed(2)}%)</td></tr></tbody>`;
+        document.getElementById('table-10d-live').innerHTML = `<thead><tr><th>Session</th><th>Live Price (KES)</th><th>Volume</th><th>Daily Change</th></tr></thead><tbody><tr><td>Latest NSE Session (Live)</td><td style="color:var(--amber);font-weight:700;">KES ${c.price_kes.toFixed(2)}</td><td>${(c.live_volume || 0).toLocaleString()}</td><td>${chg >= 0 ? '+' : ''}${chg.toFixed(2)} (${chgPct.toFixed(2)}%)</td></tr></tbody>`;
       }
 
       // 7-Year Table
       let tbl = `<thead><tr><th>Audited Line Item</th>${a.years.map(y => `<th>FY${y}</th>`).join('')}</tr></thead><tbody>`;
-      tbl += `<tr><td><strong>Revenue (KES B)</strong></td>${a.revenue_kes_b.map(v => `<td>${v}</td>`).join('')}</tr>`;
+      tbl += `<tr><td><strong>${topLineLabel}</strong></td>${a.revenue_kes_b.map(v => `<td>${v}</td>`).join('')}</tr>`;
       tbl += `<tr><td><strong>Net Profit (KES B)</strong></td>${a.net_profit_kes_b.map(v => `<td style="color:#10b981;font-weight:700;">${v}</td>`).join('')}</tr>`;
       tbl += `<tr><td><strong>Operating Cash Flow (KES B)</strong></td>${a.operating_cash_flow_kes_b.map(v => `<td style="color:#06b6d4;">${v}</td>`).join('')}</tr>`;
       tbl += `<tr><td><strong>EPS (KES)</strong></td>${a.eps_kes.map(v => `<td>${v}</td>`).join('')}</tr>`;
       tbl += `<tr><td><strong>Total DPS (Normal + Special)</strong></td>${a.dps_kes.map((v, i) => `<td style="color:#f59e0b;font-weight:700;">${(v + a.special_dps_kes[i]).toFixed(2)}</td>`).join('')}</tr>`;
+      if (isBank && a.npl_ratio_pct) {
+        tbl += `<tr><td><strong>Gross NPL Ratio (%)</strong></td>${a.npl_ratio_pct.map(v => `<td style="color:#ef4444;">${v}%</td>`).join('')}</tr>`;
+      }
       tbl += `<tr><td><strong>Directors' Emoluments (KES M)</strong></td>${a.directors_fees_kes_m.map(v => `<td>${v}</td>`).join('')}</tr>`;
       tbl += `</tbody>`;
       document.getElementById('table-7yr').innerHTML = tbl;
