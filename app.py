@@ -59,6 +59,18 @@ from engines.technical_bridge import (
     get_technical_snapshot,
     launch_chart_terminal,
 )
+from engines.alert_engine import (
+    dispatch_new_alerts,
+    evaluate_live_alerts,
+    load_alert_history,
+    load_alerts_config,
+    public_alerts_config,
+    save_alerts_config,
+    send_email_alert,
+    send_ntfy_push,
+)
+import threading
+import time as _time
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 app = Flask(__name__, template_folder="templates", static_folder="static")
@@ -67,7 +79,14 @@ app = Flask(__name__, template_folder="templates", static_folder="static")
 MASTER_CSV_PATH = export_7yr_audited_reports(BASE_DIR)
 
 
-def build_enriched_company_payload() -> dict:
+_ENRICHED_CACHE = {"ts": 0.0, "data": None}
+_ENRICHED_TTL_SEC = 60.0
+
+
+def build_enriched_company_payload(force_refresh: bool = False) -> dict:
+    now = _time.time()
+    if not force_refresh and _ENRICHED_CACHE["data"] is not None and (now - _ENRICHED_CACHE["ts"]) < _ENRICHED_TTL_SEC:
+        return _ENRICHED_CACHE["data"]
     companies = get_all_active_companies()
     pdf_manifest = load_pdf_manifest(companies)
     comp_pdfs = pdf_manifest.get("company_pdfs", {})
@@ -75,8 +94,24 @@ def build_enriched_company_payload() -> dict:
     enriched = {}
     for ticker, comp in companies.items():
         c_copy = dict(comp)
-        # 1. Run Top-Down Nested-Fractal Market Structure Strategy first using live spot price
-        tech = get_technical_snapshot(ticker, fundamental_alpha=0.0, live_price=float(c_copy.get("price_kes", 0)))
+        # 1. Run Top-Down Nested-Fractal Market Structure Strategy first using live spot price + today's live candle
+        lm = c_copy.get("live_metrics") or {}
+        live_bar = {"volume": c_copy.get("live_volume") or 0}
+        try:
+            if lm.get("open"):
+                live_bar["open"] = float(str(lm["open"]).replace(",", ""))
+            if lm.get("low_high") and "/" in str(lm["low_high"]):
+                lo_s, hi_s = str(lm["low_high"]).split("/", 1)
+                live_bar["low"] = float(lo_s.replace(",", "").strip())
+                live_bar["high"] = float(hi_s.replace(",", "").strip())
+        except Exception:
+            pass
+        tech = get_technical_snapshot(
+            ticker,
+            fundamental_alpha=0.0,
+            live_price=float(c_copy.get("price_kes", 0)),
+            live_bar=live_bar,
+        )
         if tech.get("tv_close") and not c_copy.get("live_synced"):
             c_copy["price_kes"] = tech["tv_close"]
             c_copy["current_price"] = tech["tv_close"]
@@ -140,6 +175,8 @@ def build_enriched_company_payload() -> dict:
             }
         ])
         enriched[ticker] = c_copy
+    _ENRICHED_CACHE["ts"] = _time.time()
+    _ENRICHED_CACHE["data"] = enriched
     return enriched
 
 
@@ -197,6 +234,8 @@ def api_family_tree(ticker: str):
 @app.route("/api/sync_live_nse", methods=["POST", "GET"])
 def api_sync_live_nse():
     snap = sync_all_live_nse_data()
+    _ENRICHED_CACHE["ts"] = 0.0
+    _ENRICHED_CACHE["data"] = None
     tickers_payload = {}
     for sym, info in (snap.get("tickers") or {}).items():
         tickers_payload[sym] = {
@@ -388,7 +427,100 @@ def download_audited_csv(filename: str):
     return send_from_directory(audited_dir, filename, as_attachment=True)
 
 
+@app.route("/api/alerts/state")
+def api_alerts_state():
+    cfg = load_alerts_config()
+    companies = build_enriched_company_payload()
+    news = fetch_live_kenyan_market_news(force=False)
+    live_alerts = evaluate_live_alerts(companies, news, cfg)
+    return jsonify({
+        "config": public_alerts_config(cfg),
+        "live_alerts": live_alerts,
+        "history": load_alert_history()[:40],
+    })
+
+
+@app.route("/api/alerts/config", methods=["POST"])
+def api_alerts_config():
+    payload = request.get_json(force=True) or {}
+    cfg = save_alerts_config(payload)
+    return jsonify({"status": "saved", "config": public_alerts_config(cfg)})
+
+
+@app.route("/api/alerts/watchlist", methods=["POST"])
+def api_alerts_watchlist():
+    payload = request.get_json(force=True) or {}
+    action = str(payload.get("action", "upsert")).lower()
+    sym = str(payload.get("ticker", "")).strip().upper()
+    if not sym:
+        return jsonify({"error": "Missing ticker"}), 400
+    cfg = load_alerts_config()
+    wl = dict(cfg.get("watchlist") or {})
+    if action == "remove":
+        wl.pop(sym, None)
+    else:
+        above = payload.get("above")
+        below = payload.get("below")
+        wl[sym] = {
+            "above": float(above) if (above is not None and str(above).strip() != "") else None,
+            "below": float(below) if (below is not None and str(below).strip() != "") else None,
+            "note": str(payload.get("note") or "").strip()[:120],
+        }
+    cfg = save_alerts_config({"watchlist": wl})
+    return jsonify({"status": "ok", "watchlist": cfg["watchlist"]})
+
+
+@app.route("/api/alerts/scan", methods=["POST"])
+def api_alerts_scan():
+    payload = request.get_json(silent=True) or {}
+    send_now = bool(payload.get("send_notifications", True))
+    ignore_cd = bool(payload.get("ignore_cooldown", False))
+    sync_all_live_nse_data()
+    companies = build_enriched_company_payload()
+    news = fetch_live_kenyan_market_news(force=True)
+    res = dispatch_new_alerts(companies, news, send_notifications=send_now, ignore_cooldown=ignore_cd)
+    return jsonify({"status": "ok", **res})
+
+
+@app.route("/api/alerts/test_email", methods=["POST"])
+def api_alerts_test_email():
+    payload = request.get_json(silent=True) or {}
+    if payload:
+        save_alerts_config(payload)
+    cfg = load_alerts_config()
+    subj = "[NSE Terminal] Test Phone/Email Alert — Outbound Connection Verified"
+    txt = "Your local NSE Intelligence Terminal outbound email alert is working! Zero inbound ports exposed."
+    html = (
+        '<div style="font-family:Segoe UI,Arial,sans-serif;background:#020617;color:#e2e8f0;padding:18px;border-radius:8px;">'
+        '<h2 style="color:#10b981;margin-top:0;">NSE Intelligence Terminal — Outbound Alert Verified ✓</h2>'
+        '<p>Your local terminal can now email live NSE 5-TF Strategy BUY/SELL signals, price target hits, and breaking Business Daily articles straight to your phone with zero inbound server exposure.</p>'
+        "</div>"
+    )
+    ok_e, msg_e = send_email_alert(subj, html, txt, cfg) if cfg.get("email_enabled") else (False, "Email disabled")
+    ok_n, msg_n = send_ntfy_push(subj, txt, "", cfg) if (cfg.get("ntfy_enabled") and cfg.get("ntfy_topic")) else (False, "ntfy disabled")
+    return jsonify({"ok": ok_e or ok_n, "email": msg_e, "ntfy": msg_n})
+
+
+def _alert_monitor_loop() -> None:
+    """Background outbound-only alert monitor (runs only when user enables auto-monitor in Tab 6)."""
+    while True:
+        try:
+            cfg = load_alerts_config()
+            interval_s = max(120, int(cfg.get("interval_minutes") or 10) * 60)
+            if cfg.get("enabled"):
+                sync_all_live_nse_data()
+                companies = build_enriched_company_payload()
+                news = fetch_live_kenyan_market_news(force=True)
+                dispatch_new_alerts(companies, news, send_notifications=True, ignore_cooldown=False)
+            _time.sleep(interval_s)
+        except Exception as exc:
+            print(f"[alert_monitor_loop warning]: {exc}")
+            _time.sleep(300)
+
+
 if __name__ == "__main__":
+    _mon_thread = threading.Thread(target=_alert_monitor_loop, daemon=True)
+    _mon_thread.start()
     print("=" * 88)
     print("  KENYA NSE 'AXE & TAYLOR' EQUITY INTELLIGENCE & FORENSIC TERMINAL (v2 LIVE)")
     print(f"  7-Year Audited CSV Vault : {MASTER_CSV_PATH}")

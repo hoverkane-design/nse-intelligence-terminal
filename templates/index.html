@@ -351,6 +351,7 @@
         <button class="tab-btn" onclick="openTab('tab-forensics', this)">3. Annual Report Forensics + PDFs</button>
         <button class="tab-btn" onclick="openTab('tab-taylor', this)">4. KMD Rains + EPRA Simulator</button>
         <button class="tab-btn" onclick="openTab('tab-news', this)">5. Market Wire + Report Paste</button>
+        <button class="tab-btn" onclick="openTab('tab-alerts', this)">6. Watchlist &amp; Phone/Email Alerts</button>
       </div>
 
       <!-- TAB 0: BUY-SIDE FINANCIAL ANALYST WORKBENCH -->
@@ -787,6 +788,115 @@
           </div>
         </div>
       </div>
+
+      <!-- TAB 6: ZERO-EXPOSURE OUTBOUND WATCHLIST & PHONE/EMAIL ALERTS -->
+      <div id="tab-alerts" class="tab-pane">
+        <div class="card" style="border-color:var(--green); margin-bottom:12px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <div>
+              <h3 style="margin:0; color:var(--green);">Zero-Exposure Outbound Phone &amp; Email Alert Desk</h3>
+              <div style="font-size:11px; color:var(--muted); margin-top:3px;">
+                100% outbound-only (zero open ports on your PC). Sends instant NSE 5-TF Strategy BUY/SELL flips, custom price triggers, 1D HL support pullbacks &amp; breaking news straight to your phone via Gmail/Email or optional ntfy push.
+              </div>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-cyan" onclick="runAlertScan(this, false)">⟳ Scan Live Alerts Now</button>
+              <button class="btn" onclick="runAlertScan(this, true)">✉ Scan &amp; Email Alerts Now</button>
+            </div>
+          </div>
+          <div id="alerts-scan-status" style="margin-top:8px; font-size:11px; color:var(--cyan);"></div>
+        </div>
+
+        <div class="grid-2">
+          <!-- LEFT: WATCHLIST & LIVE ALERTS -->
+          <div>
+            <div class="card">
+              <h3>Personal NSE Watchlist &amp; Price Triggers</h3>
+              <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px;">
+                <select id="wl-ticker" style="background:#080b11; color:#fff; border:1px solid var(--border); padding:6px; border-radius:4px; font-family:inherit; font-size:12px;">
+                  {% for c in ranked_list|sort(attribute='ticker') %}
+                  <option value="{{ c.ticker }}">{{ c.ticker }} — {{ c.name[:22] }}</option>
+                  {% endfor %}
+                </select>
+                <input id="wl-above" type="number" step="0.05" placeholder="Alert Above KES" style="width:120px; background:#080b11; color:#fff; border:1px solid var(--border); padding:6px; border-radius:4px; font-size:12px;" />
+                <input id="wl-below" type="number" step="0.05" placeholder="Alert Below KES" style="width:120px; background:#080b11; color:#fff; border:1px solid var(--border); padding:6px; border-radius:4px; font-size:12px;" />
+                <input id="wl-note" type="text" placeholder="Note (e.g. pullback entry)" style="flex:1; min-width:120px; background:#080b11; color:#fff; border:1px solid var(--border); padding:6px; border-radius:4px; font-size:12px;" />
+                <button class="btn" onclick="saveWatchlistItem()">+ Watch</button>
+              </div>
+              <div id="wl-table" style="font-size:12px;"></div>
+            </div>
+
+            <div class="card">
+              <h3>Live Triggered Alerts (<span id="live-alerts-count">0</span> Active)</h3>
+              <div id="live-alerts-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+            </div>
+          </div>
+
+          <!-- RIGHT: OUTBOUND EMAIL / PHONE SETTINGS -->
+          <div>
+            <div class="card">
+              <h3>Outbound Email &amp; Phone Push Configuration (Stored Locally Only)</h3>
+              <p style="font-size:11px; color:var(--muted); margin-bottom:10px;">
+                <strong>Gmail setup (2 mins, safest method):</strong> Turn on 2-Step Verification on your Google Account → create a 16-character <em>App Password</em> → paste it below. Credentials stay strictly in gitignored <code>data/alerts_config.json</code> on this PC.
+              </p>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; font-size:12px;">
+                <div>
+                  <label style="color:var(--muted); font-size:11px;">Your Gmail / SMTP Login</label>
+                  <input id="cfg-smtp-user" type="email" placeholder="you@gmail.com" style="width:100%; background:#080b11; color:#fff; border:1px solid var(--border); padding:6px; border-radius:4px; margin-top:2px;" />
+                </div>
+                <div>
+                  <label style="color:var(--muted); font-size:11px;">Gmail App Password (16 chars)</label>
+                  <input id="cfg-smtp-pass" type="password" placeholder="xxxx xxxx xxxx xxxx" style="width:100%; background:#080b11; color:#fff; border:1px solid var(--border); padding:6px; border-radius:4px; margin-top:2px;" />
+                </div>
+                <div>
+                  <label style="color:var(--muted); font-size:11px;">Alert Recipient Email (Phone Inbox)</label>
+                  <input id="cfg-recipient" type="email" placeholder="you@gmail.com" style="width:100%; background:#080b11; color:#fff; border:1px solid var(--border); padding:6px; border-radius:4px; margin-top:2px;" />
+                </div>
+                <div>
+                  <label style="color:var(--muted); font-size:11px;">SMTP Host &amp; Port</label>
+                  <div style="display:flex; gap:4px; margin-top:2px;">
+                    <input id="cfg-smtp-host" type="text" value="smtp.gmail.com" style="flex:1; background:#080b11; color:#fff; border:1px solid var(--border); padding:6px; border-radius:4px;" />
+                    <input id="cfg-smtp-port" type="number" value="587" style="width:70px; background:#080b11; color:#fff; border:1px solid var(--border); padding:6px; border-radius:4px;" />
+                  </div>
+                </div>
+              </div>
+
+              <div style="margin-top:10px; padding-top:10px; border-top:1px solid var(--border); display:grid; grid-template-columns:1fr 1fr; gap:8px; font-size:12px;">
+                <div>
+                  <label style="color:var(--muted); font-size:11px;">Optional ntfy.sh Phone Push Topic</label>
+                  <input id="cfg-ntfy-topic" type="text" placeholder="e.g. alex-nse-private-9821" style="width:100%; background:#080b11; color:#fff; border:1px solid var(--border); padding:6px; border-radius:4px; margin-top:2px;" />
+                </div>
+                <div>
+                  <label style="color:var(--muted); font-size:11px;">Check Interval (min) / Cooldown (hrs)</label>
+                  <div style="display:flex; gap:6px; margin-top:2px;">
+                    <input id="cfg-interval" type="number" value="10" min="2" style="width:50%; background:#080b11; color:#fff; border:1px solid var(--border); padding:6px; border-radius:4px;" />
+                    <input id="cfg-cooldown" type="number" value="6" min="1" style="width:50%; background:#080b11; color:#fff; border:1px solid var(--border); padding:6px; border-radius:4px;" />
+                  </div>
+                </div>
+              </div>
+
+              <div style="margin-top:10px; display:flex; flex-direction:column; gap:6px; font-size:12px;">
+                <label><input id="cfg-enabled" type="checkbox" /> <strong>Enable Background Auto-Monitor</strong> (automatically checks &amp; emails alerts while terminal runs)</label>
+                <label><input id="cfg-email-enabled" type="checkbox" checked /> Send Outbound Email Alerts (SMTP TLS)</label>
+                <label><input id="cfg-ntfy-enabled" type="checkbox" /> Also Send Instant ntfy.sh Mobile Push (install free <em>ntfy</em> app on phone &amp; subscribe to your private topic)</label>
+                <label><input id="cfg-scan-all" type="checkbox" checked /> Alert on Strict 5-TF BUY (&ge;+5.0) / SELL (&le;-5.0) across all 41 NSE stocks</label>
+                <label><input id="cfg-news" type="checkbox" checked /> Alert when breaking Business Daily / Capital FM / KWS news hits watched tickers</label>
+              </div>
+
+              <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
+                <button class="btn" onclick="saveAlertConfig()">Save Alert Settings</button>
+                <button class="btn btn-cyan" onclick="sendTestAlertEmail(this)">✉ Send Test Email / Push</button>
+              </div>
+              <div id="cfg-save-msg" style="margin-top:8px; font-size:11px; color:var(--green);"></div>
+            </div>
+
+            <div class="card">
+              <h3>Recent Dispatched Alert Log</h3>
+              <div id="alerts-history-list" style="font-size:11px; color:var(--muted); max-height:240px; overflow-y:auto;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -801,6 +911,9 @@
       btn.classList.add('active');
       if (tabId === 'tab-network') {
         renderCompanyFamilyTree(CURRENT_TICKER);
+      }
+      if (tabId === 'tab-alerts') {
+        loadAlertsState();
       }
     }
 
@@ -1539,6 +1652,170 @@
 
     // Auto-poll live NSE prices every 90 seconds so prices & volumes stay fresh automatically
     setInterval(() => syncLiveNSE(null, true), 90000);
+
+    // ================= TAB 6: WATCHLIST & OUTBOUND ALERTS =================
+    function renderAlertsList(alerts) {
+      document.getElementById('live-alerts-count').innerText = alerts.length;
+      const box = document.getElementById('live-alerts-list');
+      if (!alerts.length) {
+        box.innerHTML = `<div style="color:var(--muted);">No active alerts triggered right now.</div>`;
+        return;
+      }
+      box.innerHTML = alerts.map(a => {
+        const bCol = a.severity === 'BULLISH' ? 'var(--green)' : (a.severity === 'BEARISH' ? 'var(--red)' : (a.severity === 'WARNING' ? 'var(--amber)' : 'var(--cyan)'));
+        const tagCls = a.severity === 'BULLISH' ? 'green' : (a.severity === 'BEARISH' ? 'red' : 'amber');
+        return `
+          <div style="background:#080b11; border:1px solid var(--border); border-left:4px solid ${bCol}; border-radius:4px; padding:8px 10px;">
+            <div style="display:flex; justify-content:space-between; gap:6px; flex-wrap:wrap;">
+              <span class="tag ${tagCls}" style="font-size:10px;">${a.type} • ${a.ticker}</span>
+              <span style="font-size:10px; color:var(--muted);">${a.watched ? '★ WATCHED' : 'MARKET SCAN'}</span>
+            </div>
+            <div style="font-weight:700; margin-top:4px; font-size:12px;">${a.title}</div>
+            <div style="font-size:11px; color:var(--muted); margin-top:3px;">${a.detail}</div>
+            ${a.url ? `<div style="margin-top:4px;"><a href="${a.url}" target="_blank" rel="noopener noreferrer" style="color:var(--cyan); font-size:11px;">Open Direct Article ↗</a></div>` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderWatchlistTable(wl) {
+      const box = document.getElementById('wl-table');
+      const syms = Object.keys(wl || {}).sort();
+      if (!syms.length) {
+        box.innerHTML = `<div style="color:var(--muted);">Watchlist is empty. Add any NSE ticker above.</div>`;
+        return;
+      }
+      const rows = syms.map(sym => {
+        const r = wl[sym] || {};
+        const c = COMPANIES[sym];
+        const spot = c ? `KES ${c.price_kes.toFixed(2)}` : '--';
+        const tgt = c ? `KES ${c.fair_value_kes.toFixed(2)} (${c.forensic_metrics.upside_to_fair_value_pct >= 0 ? '+' : ''}${c.forensic_metrics.upside_to_fair_value_pct}%)` : '--';
+        const sc = c && c.technical ? `${Number(c.technical.score || 0).toFixed(1)}` : '--';
+        return `
+          <tr>
+            <td><strong style="color:var(--amber); cursor:pointer;" onclick="selectCompany('${sym}')">${sym}</strong></td>
+            <td>${spot}</td>
+            <td>${tgt}</td>
+            <td>${sc}</td>
+            <td>${r.above != null ? '≥ ' + r.above : '—'} / ${r.below != null ? '≤ ' + r.below : '—'}</td>
+            <td style="color:var(--muted);">${r.note || ''}</td>
+            <td><button class="btn" style="background:var(--red); color:#fff; padding:2px 7px; font-size:10px;" onclick="removeWatchlistItem('${sym}')">✕</button></td>
+          </tr>
+        `;
+      }).join('');
+      box.innerHTML = `<table><thead><tr><th>Ticker</th><th>Live Spot</th><th>Strategy Target</th><th>5-TF</th><th>Above / Below</th><th>Note</th><th></th></tr></thead><tbody>${rows}</tbody></table>`;
+    }
+
+    async function loadAlertsState() {
+      try {
+        const resp = await fetch('/api/alerts/state');
+        const data = await resp.json();
+        const cfg = data.config || {};
+        document.getElementById('cfg-smtp-user').value = cfg.smtp_user || '';
+        document.getElementById('cfg-smtp-pass').value = cfg.smtp_pass || '';
+        document.getElementById('cfg-recipient').value = cfg.recipient_email || '';
+        document.getElementById('cfg-smtp-host').value = cfg.smtp_host || 'smtp.gmail.com';
+        document.getElementById('cfg-smtp-port').value = cfg.smtp_port || 587;
+        document.getElementById('cfg-ntfy-topic').value = cfg.ntfy_topic || '';
+        document.getElementById('cfg-interval').value = cfg.interval_minutes || 10;
+        document.getElementById('cfg-cooldown').value = cfg.cooldown_hours || 6;
+        document.getElementById('cfg-enabled').checked = !!cfg.enabled;
+        document.getElementById('cfg-email-enabled').checked = cfg.email_enabled !== false;
+        document.getElementById('cfg-ntfy-enabled').checked = !!cfg.ntfy_enabled;
+        document.getElementById('cfg-scan-all').checked = cfg.scan_entire_market_signals !== false;
+        document.getElementById('cfg-news').checked = cfg.alert_on_news !== false;
+
+        renderWatchlistTable(cfg.watchlist || {});
+        renderAlertsList(data.live_alerts || []);
+
+        const hist = data.history || [];
+        document.getElementById('alerts-history-list').innerHTML = hist.length
+          ? hist.map(h => `<div style="padding:5px 0; border-bottom:1px solid var(--border);"><strong style="color:var(--text);">${h.ticker}</strong> [${h.type}] ${h.title} <span style="color:var(--cyan);">(${h.triggered_at || ''} — ${h.delivery || ''})</span></div>`).join('')
+          : 'No alerts dispatched yet.';
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    async function saveWatchlistItem() {
+      const payload = {
+        action: 'upsert',
+        ticker: document.getElementById('wl-ticker').value,
+        above: document.getElementById('wl-above').value,
+        below: document.getElementById('wl-below').value,
+        note: document.getElementById('wl-note').value,
+      };
+      await fetch('/api/alerts/watchlist', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+      document.getElementById('wl-above').value = '';
+      document.getElementById('wl-below').value = '';
+      document.getElementById('wl-note').value = '';
+      loadAlertsState();
+    }
+
+    async function removeWatchlistItem(sym) {
+      await fetch('/api/alerts/watchlist', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'remove', ticker: sym }) });
+      loadAlertsState();
+    }
+
+    function collectAlertConfigPayload() {
+      return {
+        smtp_user: document.getElementById('cfg-smtp-user').value.trim(),
+        smtp_pass: document.getElementById('cfg-smtp-pass').value.trim(),
+        recipient_email: document.getElementById('cfg-recipient').value.trim(),
+        smtp_host: document.getElementById('cfg-smtp-host').value.trim() || 'smtp.gmail.com',
+        smtp_port: Number(document.getElementById('cfg-smtp-port').value || 587),
+        ntfy_topic: document.getElementById('cfg-ntfy-topic').value.trim(),
+        interval_minutes: Number(document.getElementById('cfg-interval').value || 10),
+        cooldown_hours: Number(document.getElementById('cfg-cooldown').value || 6),
+        enabled: document.getElementById('cfg-enabled').checked,
+        email_enabled: document.getElementById('cfg-email-enabled').checked,
+        ntfy_enabled: document.getElementById('cfg-ntfy-enabled').checked,
+        scan_entire_market_signals: document.getElementById('cfg-scan-all').checked,
+        alert_on_news: document.getElementById('cfg-news').checked,
+      };
+    }
+
+    async function saveAlertConfig() {
+      const resp = await fetch('/api/alerts/config', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(collectAlertConfigPayload()) });
+      const d = await resp.json();
+      document.getElementById('cfg-save-msg').innerText = d.status === 'saved' ? '✓ Alert settings saved locally to data/alerts_config.json (gitignored).' : 'Save error.';
+      loadAlertsState();
+    }
+
+    async function sendTestAlertEmail(btn) {
+      const orig = btn.innerText;
+      btn.innerText = 'Sending...';
+      btn.disabled = true;
+      try {
+        const resp = await fetch('/api/alerts/test_email', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(collectAlertConfigPayload()) });
+        const d = await resp.json();
+        document.getElementById('cfg-save-msg').style.color = d.ok ? 'var(--green)' : 'var(--amber)';
+        document.getElementById('cfg-save-msg').innerText = `Email: ${d.email} | ntfy: ${d.ntfy}`;
+      } finally {
+        btn.innerText = orig;
+        btn.disabled = false;
+      }
+    }
+
+    async function runAlertScan(btn, sendNow) {
+      const orig = btn.innerText;
+      btn.innerText = 'Scanning...';
+      btn.disabled = true;
+      try {
+        const resp = await fetch('/api/alerts/scan', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ send_notifications: sendNow, ignore_cooldown: sendNow })
+        });
+        const d = await resp.json();
+        renderAlertsList(d.alerts || []);
+        document.getElementById('alerts-scan-status').innerText = `Scanned at ${d.scanned_at}: ${d.total_active_alerts} active alert(s), ${d.new_alerts_count} new. ${d.delivery && d.delivery.length ? 'Delivery: ' + d.delivery.join(' | ') : ''}`;
+        loadAlertsState();
+      } finally {
+        btn.innerText = orig;
+        btn.disabled = false;
+      }
+    }
 
     async function syncKMDRains(btn) {
       const orig = btn.innerText;

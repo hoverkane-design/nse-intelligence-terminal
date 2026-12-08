@@ -481,7 +481,7 @@ MORE_NSE_COMPANIES: Dict[str, Dict[str, Any]] = {
                 "insider_signal": "72% locked by Sameer Investments; historical retained loss deficit is now cleared, legally unlocking dividend payouts.",
             },
             "auditor_kams": {
-                "auditor": "PwC / Ernst & Young",
+                "auditor": "RSM Eastern Africa LLP (FY2024 AR p. 33)",
                 "opinion": "Unqualified (Clean)",
                 "key_audit_matters": [
                     "KAM 1 (Note 13 - Valuation & Classification of Investment Properties on Mombasa Road).",
@@ -550,7 +550,7 @@ MORE_NSE_COMPANIES: Dict[str, Dict[str, Any]] = {
                 "insider_signal": "Zero debt, KES 1.2B+ in cash/T-bonds on the balance sheet.",
             },
             "auditor_kams": {
-                "auditor": "Deloitte & Touche",
+                "auditor": "PKF Kenya LLP (FY2025 IR p. 104)",
                 "opinion": "Unqualified (Clean)",
                 "key_audit_matters": [
                     "KAM 1 (Note 15 - Valuation of Associate Investment in Central Depository & Settlement Corp - CDSC).",
@@ -904,7 +904,7 @@ MORE_NSE_COMPANIES: Dict[str, Dict[str, Any]] = {
                 "insider_signal": "Verified FY2026 Annual Report (p. 65): Billionaire investor John Kibunga Kimani increased his Centum stake from 10.43% to 11.51% (+7.19M shares in FY2026); Centum also holds 10.84M treasury shares (1.63%) from its completed buyback programme (closed Mar 2026, p. 33).",
             },
             "auditor_kams": {
-                "auditor": "PwC Kenya",
+                "auditor": "KPMG Kenya (FY2026 IR p. 131)",
                 "opinion": "Unqualified (Clean)",
                 "key_audit_matters": [
                     "KAM 1 (Note 19 - Valuation of Investment Properties at Two Rivers & Vipingo).",
@@ -971,7 +971,7 @@ MORE_NSE_COMPANIES: Dict[str, Dict[str, Any]] = {
                 "insider_signal": "Foreign controlling parent favors generous annual cash dividends.",
             },
             "auditor_kams": {
-                "auditor": "Deloitte Kenya",
+                "auditor": "PricewaterhouseCoopers LLP (PwC) (FY2025 FS p. 24)",
                 "opinion": "Unqualified (Clean)",
                 "key_audit_matters": ["KAM 1 (IAS 41 Biological Assets Valuation)."],
             },
@@ -1035,7 +1035,7 @@ MORE_NSE_COMPANIES: Dict[str, Dict[str, Any]] = {
                 "insider_signal": "Strong SA institutional parent governance.",
             },
             "auditor_kams": {
-                "auditor": "KPMG Kenya",
+                "auditor": "PricewaterhouseCoopers LLP (PwC) (FY2025 AR p. 17)",
                 "opinion": "Unqualified (Clean)",
                 "key_audit_matters": ["KAM 1 (IFRS 17 Actuarial Insurance Contract Liabilities)."],
             },
@@ -1364,7 +1364,7 @@ MORE_NSE_COMPANIES: Dict[str, Dict[str, Any]] = {
                 "insider_signal": "Aggressive rights issue participation in 2021 cleaned up debt and funded modern automated factories.",
             },
             "auditor_kams": {
-                "auditor": "Deloitte / Grant Thornton Kenya",
+                "auditor": "Ernst & Young LLP (EY) (FY2025 AR p. 47)",
                 "opinion": "Unqualified (Clean)",
                 "key_audit_matters": ["KAM 1 (Expected Credit Losses on Hardware Trade Receivables & Regional Subsidiary Recoverability)."],
             },

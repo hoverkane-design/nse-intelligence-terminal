@@ -1,6 +1,6 @@
 {
-  "scraped_at": "2026-12-08 05:21:30 EAT",
-  "scraped_epoch": 1796696490.4139078,
+  "scraped_at": "2026-12-08 05:55:33 EAT",
+  "scraped_epoch": 1796698533.1515772,
   "source": "TradingView Live NSEKE Exchange Feed",
   "nasi_index": 231.74,
   "nasi_change": "+0.45%",
@@ -1522,26 +1522,26 @@
       },
       "history_10d": []
     },
-    "TRFC": {
-      "ticker": "TRFC",
-      "slug": "trfc",
-      "name": "TRIFIC Green USD I-REIT",
-      "volume": 100000,
-      "price": 1.28,
-      "change": -0.03,
-      "change_pct": -2.29,
-      "prev_close": 1.31,
+    "KURV": {
+      "ticker": "KURV",
+      "slug": "kurv",
+      "name": "Kurwitu Ventures Ltd",
+      "volume": 2,
+      "price": 1230.0,
+      "change": 0.0,
+      "change_pct": 0.0,
+      "prev_close": 1230.0,
       "metrics": {
-        "open": "1.28",
-        "low_high": "1.28 / 1.28"
+        "open": "1,230.00",
+        "low_high": "1,230.00 / 1,230.00"
       },
       "performance": {
-        "1WK": "-2.29%",
-        "4WK": "+0.79%",
-        "3MO": "+4.07%",
-        "6MO": "+4.07%",
-        "1YR": "+4.07%",
-        "YTD": "+4.07%"
+        "1WK": "+0.82%",
+        "4WK": "-17.45%",
+        "3MO": "-17.45%",
+        "6MO": "-17.73%",
+        "1YR": "-18.00%",
+        "YTD": "-18.00%"
       },
       "history_10d": []
     },
@@ -1568,26 +1568,26 @@
       },
       "history_10d": []
     },
-    "KURV": {
-      "ticker": "KURV",
-      "slug": "kurv",
-      "name": "Kurwitu Ventures Ltd",
-      "volume": 2,
-      "price": 1230.0,
-      "change": 0.0,
-      "change_pct": 0.0,
-      "prev_close": 1230.0,
+    "TRFC": {
+      "ticker": "TRFC",
+      "slug": "trfc",
+      "name": "TRIFIC Green USD I-REIT",
+      "volume": 100000,
+      "price": 1.28,
+      "change": -0.03,
+      "change_pct": -2.29,
+      "prev_close": 1.31,
       "metrics": {
-        "open": "1,230.00",
-        "low_high": "1,230.00 / 1,230.00"
+        "open": "1.28",
+        "low_high": "1.28 / 1.28"
       },
       "performance": {
-        "1WK": "+0.82%",
-        "4WK": "-17.45%",
-        "3MO": "-17.45%",
-        "6MO": "-17.73%",
-        "1YR": "-18.00%",
-        "YTD": "-18.00%"
+        "1WK": "-2.29%",
+        "4WK": "+0.79%",
+        "3MO": "+4.07%",
+        "6MO": "+4.07%",
+        "1YR": "+4.07%",
+        "YTD": "+4.07%"
       },
       "history_10d": []
     },

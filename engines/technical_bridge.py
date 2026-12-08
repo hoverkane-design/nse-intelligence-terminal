@@ -175,10 +175,13 @@ def get_technical_snapshot(
     ticker: str,
     fundamental_alpha: float = 0.0,
     live_price: Optional[float] = None,
+    live_bar: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
     """
     Return latest technical price, RSI(14), 5-TF structure states, strict >5.0 signal,
     strategy-derived Target Price (upside or downside), and confluence verdict for `ticker`.
+    Automatically appends today's live NSEKE candle onto `df_1d` when live data is newer
+    than the last cached candle in `nse_data.db`.
     """
     sym = ticker.strip().upper()
     if not _init_bridge():
@@ -199,6 +202,31 @@ def get_technical_snapshot(
         sc, sig, cached_tfs = _SCORE_FN(_LOADER, sym, threshold=5.0)
         df_1d = _LOADER.load_cached(sym, "1D")
         df_1w = _LOADER.load_cached(sym, "1W")
+
+        # Merge today's live TradingView NSEKE bar onto df_1d if newer than cached DB date
+        live_candle_merged = False
+        if df_1d is not None and not df_1d.empty and live_price and float(live_price) > 0:
+            now_ts = int(pd.Timestamp.utcnow().timestamp())
+            last_ts = int(df_1d["timestamp"].iloc[-1])
+            if now_ts - last_ts >= 43200:  # >= 12 hours newer than last cached Daily bar
+                lp = float(live_price)
+                lo = float((live_bar or {}).get("open") or lp)
+                lh = float((live_bar or {}).get("high") or max(lo, lp))
+                ll = float((live_bar or {}).get("low") or min(lo, lp))
+                lv = float((live_bar or {}).get("volume") or 0)
+                new_row = pd.DataFrame(
+                    [{
+                        "timestamp": now_ts,
+                        "open": lo,
+                        "high": max(lh, lo, lp),
+                        "low": min(ll, lo, lp),
+                        "close": lp,
+                        "volume": lv,
+                        "time": pd.to_datetime(now_ts, unit="s"),
+                    }]
+                )
+                df_1d = pd.concat([df_1d, new_row], ignore_index=True)
+                live_candle_merged = True
 
         tv_close: Optional[float] = None
         tv_date: Optional[str] = None
@@ -263,6 +291,7 @@ def get_technical_snapshot(
             "tv_close": tv_close,
             "tv_chg_1d_pct": chg_1d_pct,
             "tv_date": tv_date,
+            "live_candle_merged": live_candle_merged,
             "tf_states": tf_states,
             "confluence": confluence,
         }

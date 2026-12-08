@@ -517,7 +517,7 @@ NSE_COMPANY_DNA_VAULT: Dict[str, Dict[str, Any]] = {
                 "insider_signal": "Gideon Muriuki holds over 115M shares personally — every KES 0.50 dividend hike pays him ~KES 57M.",
             },
             "auditor_kams": {
-                "auditor": "EY (Ernst & Young)",
+                "auditor": "KPMG Kenya (FY2025 AR p. 149)",
                 "opinion": "Unqualified (Clean)",
                 "key_audit_matters": [
                     "KAM 1 (Note 19 - ECL on Check-Off & Kingdom Bank Pre-Acquisition Book).",
@@ -586,7 +586,7 @@ NSE_COMPANY_DNA_VAULT: Dict[str, Dict[str, Any]] = {
                 "insider_signal": "EAGH bought new shares at a premium to market price (KES 48.42 subscription price) — massive insider floor signal!",
             },
             "auditor_kams": {
-                "auditor": "KPMG Kenya",
+                "auditor": "PricewaterhouseCoopers LLP (PwC) (FY2025 IR p. 139)",
                 "opinion": "Unqualified (Clean)",
                 "key_audit_matters": [
                     "KAM 1 (Note 18 - Valuation of Commercial Real Estate Collateral on Corporate Loans).",
@@ -801,7 +801,7 @@ NSE_COMPANY_DNA_VAULT: Dict[str, Dict[str, Any]] = {
                 "insider_signal": "94% locked by French parent; very tight public float (~6%) makes technical support/resistance bounces super clean.",
             },
             "auditor_kams": {
-                "auditor": "KPMG Kenya",
+                "auditor": "Ernst & Young LLP (EY) (FY2025 AR p. 139)",
                 "opinion": "Unqualified (Clean)",
                 "key_audit_matters": [
                     "KAM 1 (Note 17 - Inventory Valuation & NRV): Lag between cargo import cost and EPRA 14th-of-month pump price formula.",
@@ -1086,7 +1086,7 @@ NSE_COMPANY_DNA_VAULT: Dict[str, Dict[str, Any]] = {
                 "insider_signal": "89% of shares are locked up by the Williamson group; UK parent extracts cash via Special Dividends.",
             },
             "auditor_kams": {
-                "auditor": "Deloitte & Touche",
+                "auditor": "PricewaterhouseCoopers LLP (PwC) (FY2026 AR p. 24)",
                 "opinion": "Unqualified (Clean)",
                 "key_audit_matters": [
                     "KAM 1 (Note 14 - IAS 41 Biological Assets Fair Value): Non-cash revaluation of tea bushes & timber trees distorts headline EPS.",

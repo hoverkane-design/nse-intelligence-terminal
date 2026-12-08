@@ -104,7 +104,7 @@ COMPANY_SPECIFIC_TREES: Dict[str, Dict[str, Any]] = {
             {"name": "Macloud Malonza", "role": "Vice Chairman (Co-opholdings)", "archetype": "SACCO Movement Representative", "cross_links": "Ensures SACCO delegates receive uninterrupted dividend flow"},
             {"name": "Patrick Nyaga", "role": "Group Finance & Strategy Director", "archetype": "Treasury Bond & Cost-to-Income Manager", "cross_links": "Manages KES 200B+ government securities portfolio"},
         ],
-        "auditor": {"name": "Ernst & Young (EY)", "kam_focus": "Kingdom Bank subsidiary valuation & MSME/Personal check-off loan book provisioning"},
+        "auditor": {"name": "KPMG Kenya (FY2025 AR p. 149)", "kam_focus": "Kingdom Bank subsidiary valuation & MSME/Personal check-off loan book provisioning"},
         "supply_chain": [
             {"name": "Kingdom Bank Ltd (90% Subsidiary)", "type": "SUBSIDIARY", "link": "Niche MSME & Asset Finance Subsidiary (Zero Tax via Carry-Forward Losses)"},
             {"name": "CIC Insurance Group (CIC)", "type": "AFFILIATE", "link": "Co-operative EcosystemBancassurance & Asset Management Partner"},
@@ -176,7 +176,7 @@ COMPANY_SPECIFIC_TREES: Dict[str, Dict[str, Any]] = {
             {"name": "Kihara Maina", "role": "Regional CEO", "archetype": "Barclays/Absa Tanzania Veteran | Regional Integration Operator", "cross_links": "Driving 'Ni Sisi' retail push (Zero M-Pesa transfer fees) to lower cost of funds"},
             {"name": "Gul Khan", "role": "CEO - I&M Bank Kenya", "archetype": "Ex-HSBC / Airtel Money Fintech & Retail Growth Operator", "cross_links": "Scaling retail deposits to dilute high-cost corporate term deposits"},
         ],
-        "auditor": {"name": "KPMG Kenya", "kam_focus": "Goodwill impairment on Orient Bank Uganda & corporate real estate collateral valuation"},
+        "auditor": {"name": "PricewaterhouseCoopers LLP (PwC) (FY2025 IR p. 139)", "kam_focus": "Goodwill impairment on Orient Bank Uganda & corporate real estate collateral valuation"},
         "supply_chain": [
             {"name": "Bank One (Mauritius) & I&M Rwanda", "type": "SUBSIDIARY", "link": "Offshore Private Wealth & Regional Corporate Corridors"},
             {"name": "Industrial & HNW Family Conglomerates", "type": "CUSTOMER_DNA", "link": "High-Ticket Working Capital + Expanding Retail Zero-Fee M-Pesa Base"},
@@ -381,7 +381,7 @@ COMPANY_SPECIFIC_TREES: Dict[str, Dict[str, Any]] = {
             {"name": "Mrs. Mary Wangari Wamae", "role": "Non-Executive Director", "archetype": "Governance & Financial Services Leader (Ex-Equity Group ED)", "cross_links": "Appointed to Centum Board in FY2026 (FY26 IR p. 23)"},
             {"name": "Mr. Richard Kiplagat", "role": "Independent Non-Executive Director", "archetype": "East Africa Infrastructure & Energy Adviser", "cross_links": "Joined Board July 2025 (FY26 IR p. 27)"},
         ],
-        "auditor": {"name": "PricewaterhouseCoopers (PwC)", "kam_focus": "Valuation of Two Rivers & Vipingo Investment Properties and Subsidiary Borrowings"},
+        "auditor": {"name": "KPMG Kenya (FY2026 IR p. 131)", "kam_focus": "Valuation of Two Rivers & Vipingo Investment Properties and Subsidiary Borrowings"},
         "supply_chain": [
             {"name": "Two Rivers SEZ & Vipingo Development", "type": "SUBSIDIARY", "link": "Flagship Real Estate Land Bank & Mixed-Use Monetization"},
             {"name": "Centum Capital & Marketable Securities", "type": "ASSET_CORE", "link": "Private Equity Exits & Debt-Free Holding Balance Sheet"},
@@ -413,7 +413,7 @@ COMPANY_SPECIFIC_TREES: Dict[str, Dict[str, Any]] = {
             {"name": "Dr. Evans Kidero / Board Chair", "role": "Non-Executive Chairman", "archetype": "Corporate & Agribusiness Governance Veteran", "cross_links": "Shared board governance with Williamson Tea Kenya (WTK)"},
             {"name": "Alan Carmichael", "role": "Managing Director", "archetype": "Multi-Generational Tea Plantation Operator", "cross_links": "Runs both Kapchorua (Nandi Hills) and Williamson Tea (Kericho/Nandi) estates"},
         ],
-        "auditor": {"name": "Deloitte & Touche", "kam_focus": "IAS 41 Biological Asset (Tea Bushes & Timber Fuelwood) valuation & Mombasa USD auction FX"},
+        "auditor": {"name": "PricewaterhouseCoopers LLP (PwC) (FY2026 AR p. 24)", "kam_focus": "IAS 41 Biological Asset (Tea Bushes & Timber Fuelwood) valuation & Mombasa USD auction FX"},
         "supply_chain": [
             {"name": "Nandi Hills Tea Estates (KMD West Rift Rains)", "type": "PLANTATION", "link": "KMD Rains Drive Green-Leaf Flush; Solar + Eucalypt Fuelwood Cut Factory Costs"},
             {"name": "Mombasa Tea Auction & UK Blenders", "type": "BUYER", "link": "100% USD-Linked Export Revenue"},
@@ -428,7 +428,7 @@ COMPANY_SPECIFIC_TREES: Dict[str, Dict[str, Any]] = {
             {"name": "Philip Magor", "role": "Non-Executive Director (UK Principal)", "archetype": "5th-Generation Williamson Magor Tea Patriarch", "cross_links": "Controls London tea marketing & UK distribution channel"},
             {"name": "Alan Carmichael", "role": "Managing Director", "archetype": "Plantation Efficiency & Solar Energy Operator", "cross_links": "Also Managing Director of Kapchorua Tea (KAPC) — WTK owns 49.6% of KAPC"},
         ],
-        "auditor": {"name": "Deloitte & Touche", "kam_focus": "Valuation of 49.6% associate stake in Kapchorua Tea (KAPC) & IAS 41 biological assets"},
+        "auditor": {"name": "PricewaterhouseCoopers LLP (PwC) (FY2025 FS p. 24)", "kam_focus": "Valuation of 49.6% associate stake in Kapchorua Tea (KAPC) & IAS 41 biological assets"},
         "supply_chain": [
             {"name": "Kapchorua Tea Kenya Plc (49.6% Owned)", "type": "SUBSIDIARY_LINK", "link": "WTK Receives Half of All Dividends Paid by KAPC"},
             {"name": "Changoi, Tinderet & Kaimosi Estates", "type": "PLANTATION", "link": "Direct Beneficiary of KMD West Rift / Kericho Rainfall"},
@@ -490,7 +490,7 @@ COMPANY_SPECIFIC_TREES: Dict[str, Dict[str, Any]] = {
             {"name": "TotalEnergies Africa Regional Chair", "role": "Non-Executive Chairman", "archetype": "Paris / Regional Downstream Oil Executive", "cross_links": "Integrates Kenya aviation, LPG & lubricants with East African supply corridor"},
             {"name": "Eric Fanchini / Managing Director", "role": "Managing Director", "archetype": "Downstream Logistics, Lubricants & Solarization Operator", "cross_links": "Grows unregulated high-margin Quartz Lubricants & TotalGaz LPG"},
         ],
-        "auditor": {"name": "Ernst & Young (EY) / KPMG", "kam_focus": "Inventory valuation under EPRA price cycles & Kenya Pipeline (KPC) stock reconciliations"},
+        "auditor": {"name": "Ernst & Young LLP (EY) (FY2025 AR p. 139)", "kam_focus": "Inventory valuation under EPRA price cycles & Kenya Pipeline (KPC) stock reconciliations"},
         "supply_chain": [
             {"name": "Kenya Pipeline Company (KPC) & G2G Import Deal", "type": "SUPPLIER", "link": "G2G Petroleum Credit Eliminated FX Shock; KPC Transports Fuel Inland"},
             {"name": "EPRA Monthly 14th Price Formula", "type": "REGULATOR", "link": "Caps Retail Pump Margin -> Unregulated Lubricants & Aviation Fuel Drive Alpha"},

@@ -825,16 +825,43 @@ def answer_analyst_question(
 
     # Pull real verbatim PDF Note citations from SQLite FTS5 index!
     indexer = get_pdf_indexer()
-    pdf_citations = indexer.search_citations(ticker, question or "profit borrowings", limit=4)
+    pdf_citations = indexer.search_citations(ticker, question or "profit borrowings", limit=5)
     pdf_status = indexer.get_ticker_pdf_status(ticker)
     has_official = pdf_status.get("has_official_pdf", False)
+    off_files = [f for f in (pdf_status.get("files") or []) if f.get("source_type") == "VERIFIED_OFFICIAL_PDF"]
+    off_pages = sum(int(f.get("pages") or 0) for f in off_files)
     source_tag = (
-        "VERIFIED OFFICIAL AUDITED PDF INDEXED"
+        f"VERIFIED OFFICIAL AUDITED PDFs ({len(off_files)} Reports • {off_pages:,}p)"
         if has_official
         else "CURATED ANALYST MODEL (Upload Official Audited PDF for Verbatim Note Citations)"
     )
 
+    def _extract_pdf_evidence_bullets(cits: List[Dict[str, Any]]) -> List[str]:
+        """Synthesize concise, figure-rich audited snippets from top multi-year PDF hits."""
+        ev: List[str] = []
+        seen_files = set()
+        for ct in cits:
+            if ct.get("source_type") != "VERIFIED_OFFICIAL_PDF":
+                continue
+            fn = ct.get("filename", "")
+            yr_m = re.search(r"(201[6-9]|202[0-6])", fn)
+            yr = yr_m.group(1) if yr_m else "AR"
+            if fn in seen_files and len(ev) >= 2:
+                continue
+            seen_files.add(fn)
+            quote = re.sub(r"\[\[|\]\]", "", ct.get("quote") or "")
+            quote = re.sub(r"\s+", " ", quote).strip()
+            heading = ct.get("note_heading") or f"p. {ct.get('page')}"
+            if quote:
+                ev.append(f"[Audited {yr} PDF • p. {ct.get('page')} • {heading}]: \"{quote[:220]}\"")
+            if len(ev) >= 3:
+                break
+        return ev
+
     def _wrap(res: Dict[str, Any]) -> Dict[str, Any]:
+        ev_bullets = _extract_pdf_evidence_bullets(pdf_citations)
+        if ev_bullets:
+            res["bullets"] = list(res.get("bullets") or []) + ev_bullets
         res["pdf_citations"] = pdf_citations
         res["source_tag"] = source_tag
         res["has_official_pdf"] = has_official
@@ -947,21 +974,24 @@ def answer_analyst_question(
             "bullets": bullets,
         })
 
-    if any(w in q for w in ["buy", "sell", "entry", "signal", "technical", "chart", "trade", "worth", "valuation"]):
+    if any(w in q for w in ["buy", "sell", "entry", "signal", "technical", "chart", "trade", "worth", "valuation", "target"]):
         tech_sig = tech.get("signal", "--")
         tech_sc = tech.get("score", 0.0)
         conf = tech.get("confluence", "NEUTRAL")
+        tgt_pct = float(fm.get("upside_to_fair_value_pct", 0.0))
+        tgt_basis = company.get("target_basis", "Market Structure Strategy")
+        inv_lbl = company.get("invalidation_label", "")
         bullets = [
             f"Combined Fundamental + Technical Verdict: {conf}",
-            f"Fundamental Alpha Score: {fm.get('alpha_score', 0)}/99 | Spot KES {company.get('price_kes', 0):.2f} vs Fair Value KES {company.get('fair_value_kes', 0):.2f} (+{fm.get('upside_to_fair_value_pct', 0)}%)",
+            f"Live Spot KES {company.get('price_kes', 0):.2f} → Strategy Target KES {company.get('fair_value_kes', 0):.2f} ({tgt_pct:+.1f}%) | Basis: {tgt_basis}" + (f" | Stop: {inv_lbl}" if inv_lbl else ""),
             f"5-Timeframe Technical Structure Score: {tech_sc:+.1f}/8.0 ({tech.get('cached_tfs', 0)}/5 TFs) -> Strict >5.0 Signal: {tech_sig} | Daily RSI(14): {tech.get('rsi_14', 'N/A')}",
-            f"Profit & Debt Check: {bridge['headline']}",
+            f"Fundamental Alpha Score: {fm.get('alpha_score', 0)}/99 | Profit Read: {bridge['headline']}",
             f"Credit Check: {debt['credit_verdict']}",
         ]
         return _wrap({
             "category": "BUY / SELL CONFLUENCE VERDICT",
             "title": f"{ticker} ({name}) Fundamental + Technical Trade Read",
-            "verdict": f"{conf} | Alpha {fm.get('alpha_score', 0)}/99 | Tech {tech_sc:+.1f} ({tech_sig})",
+            "verdict": f"{conf} | Target KES {company.get('fair_value_kes', 0):.2f} ({tgt_pct:+.1f}%) | Tech {tech_sc:+.1f} ({tech_sig})",
             "bullets": bullets,
         })
 
