@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>NSE AXE & TAYLOR TERMINAL — Live Nov 2026 Prices • Company Family Tree • KMD Future Rains • Audited PDFs</title>
-  <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+  <title>NSE AXE & TAYLOR TERMINAL — Live NSE Prices • Company Family Tree • KMD Future Rains • Audited PDFs</title>
+  <script src="{{ url_for('static', filename='plotly-2.27.0.min.js') }}"></script>
   <style>
     :root {
       --bg: #080b11;
@@ -289,7 +289,7 @@
   <header>
     <div>
       <div class="brand">NSE "AXE & TAYLOR" EQUITY INTELLIGENCE TERMINAL</div>
-      <div class="sub-brand">Live Nov 2026 NSE Prices • Per-Company Director Family Tree • KMD Future Rains Auto-Ingest • 7-Yr Audited PDFs</div>
+      <div class="sub-brand">Live NSE Prices • Per-Company Director Family Tree • KMD Future Rains Auto-Ingest • 7-Yr Audited PDFs</div>
     </div>
     <div class="market-bar">
       <div class="nasi-pill" id="nasi-banner">
@@ -317,12 +317,10 @@
         <div class="stock-top">
           <span><span class="ticker-badge">{{ c.ticker }}</span> — {{ c.name[:19] }}</span>
           <span style="display:flex; gap:4px; align-items:center;">
-            {% if c.technical and c.technical.signal and c.technical.signal != '--' %}
-              <span style="font-size:10px; font-weight:700; padding:1px 5px; border-radius:3px; background:{% if 'BUY' in c.technical.signal %}rgba(16,185,129,0.22);color:var(--green);border:1px solid var(--green){% else %}rgba(239,68,68,0.22);color:var(--red);border:1px solid var(--red){% endif %};">
-                {{ c.technical.signal }}
-              </span>
-            {% endif %}
-            <span class="alpha-pill">EDGE {{ c.forensic_metrics.alpha_score }}</span>
+            <span id="sig-{{ c.ticker }}" style="font-size:10px; font-weight:700; padding:1px 5px; border-radius:3px; {% if c.technical and c.technical.signal and c.technical.signal != '--' %}background:{% if 'BUY' in c.technical.signal %}rgba(16,185,129,0.22);color:var(--green);border:1px solid var(--green){% else %}rgba(239,68,68,0.22);color:var(--red);border:1px solid var(--red){% endif %};{% else %}display:none;{% endif %}">
+              {% if c.technical and c.technical.signal and c.technical.signal != '--' %}{{ c.technical.signal }}{% endif %}
+            </span>
+            <span id="edge-{{ c.ticker }}" class="alpha-pill">EDGE {{ c.forensic_metrics.alpha_score }}</span>
           </span>
         </div>
         <div class="stock-meta">
@@ -332,11 +330,11 @@
               ({{ "%+.2f"|format(c.live_change or 0) }} / {{ "%+.2f"|format(c.live_change_pct or 0) }}%)
             </span>
           </span>
-          <span>Target: <strong style="color:{% if c.fair_value_kes >= c.price_kes %}var(--green){% else %}var(--red){% endif %};">{{ "%.2f"|format(c.fair_value_kes) }} ({{ "%+.1f"|format(c.forensic_metrics.upside_to_fair_value_pct) }}%)</strong></span>
+          <span>Target: <strong id="target-{{ c.ticker }}" style="color:{% if c.fair_value_kes >= c.price_kes %}var(--green){% else %}var(--red){% endif %};">{{ "%.2f"|format(c.fair_value_kes) }} ({{ "%+.1f"|format(c.forensic_metrics.upside_to_fair_value_pct) }}%)</strong></span>
         </div>
         <div class="stock-meta">
           <span id="vol-{{ c.ticker }}">Vol: {{ "{:,}".format(c.live_volume or 0) }}</span>
-          <span>Div Yield: {{ c.forensic_metrics.div_yield_pct }}%</span>
+          <span id="yield-{{ c.ticker }}">Div Yield: {{ c.forensic_metrics.div_yield_pct }}%</span>
         </div>
       </div>
       {% endfor %}
@@ -352,6 +350,9 @@
         <button class="tab-btn" onclick="openTab('tab-taylor', this)">4. KMD Rains + EPRA Simulator</button>
         <button class="tab-btn" onclick="openTab('tab-news', this)">5. Market Wire + Report Paste</button>
         <button class="tab-btn" onclick="openTab('tab-alerts', this)">6. Watchlist &amp; Phone/Email Alerts</button>
+        <button class="tab-btn" onclick="openTab('tab-seasonality', this)">7. Seasonality &amp; Calendar Edge</button>
+        <button class="tab-btn" onclick="openTab('tab-portfolio', this)">8. My Portfolio &amp; Fee Tracker</button>
+        <button class="tab-btn" onclick="openTab('tab-accumulate', this)">9. Accumulate This Month (Auto Clock)</button>
       </div>
 
       <!-- TAB 0: BUY-SIDE FINANCIAL ANALYST WORKBENCH -->
@@ -366,6 +367,12 @@
             <button class="btn" onclick="loadCompanyNews(CURRENT_TICKER, true)">⟳ Refresh Company News</button>
           </div>
         </div>
+
+        <!-- WHERE TO BUY — STRUCTURAL TRADE PLAN STRIP -->
+        <div id="aw-buy-plan-strip" class="card" style="margin-bottom:10px; padding:10px 12px; display:none;"></div>
+
+        <!-- 10-YEAR CALENDAR SEASONALITY EDGE STRIP -->
+        <div id="aw-seasonality-strip" class="card" style="margin-bottom:10px; padding:9px 12px; border-color:var(--purple); display:none;"></div>
 
         <!-- INTERACTIVE "ASK THE FINANCIAL ANALYST" BOX -->
         <div class="card" style="border-color:var(--amber);">
@@ -890,12 +897,262 @@
           </div>
         </div>
       </div>
+
+      <!-- TAB 7: 10-YEAR NSE SEASONALITY & CALENDAR EDGE -->
+      <div id="tab-seasonality" class="tab-pane">
+        <div class="card" style="border-color:var(--purple);">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+            <div>
+              <h3 style="color:var(--amber); margin-bottom:2px;">10-Year Monthly Seasonality Heatmap — <span id="seas-ticker-title"></span></h3>
+              <div id="seas-subtitle" style="font-size:11px; color:var(--muted);"></div>
+            </div>
+            <div id="seas-signal-badge"></div>
+          </div>
+
+          <div id="seas-month-grid" style="display:grid; grid-template-columns:repeat(6, 1fr); gap:6px; margin-bottom:12px;"></div>
+
+          <div class="grid-2" style="margin-bottom:0;">
+            <div>
+              <div style="font-size:11px; color:var(--cyan); font-weight:700; margin-bottom:4px;">AVERAGE vs MEDIAN MONTHLY RETURN (%)</div>
+              <div id="chart-seasonality" style="height:240px;"></div>
+            </div>
+            <div>
+              <div style="font-size:11px; color:var(--amber); font-weight:700; margin-bottom:6px;">BEST CALENDAR WINDOWS &amp; YEAR-BY-YEAR PROOF</div>
+              <div id="seas-highlights" style="margin-bottom:8px; font-size:12px;"></div>
+              <div style="max-height:175px; overflow-y:auto; border:1px solid var(--border); border-radius:4px;">
+                <table id="seas-yearly-table" style="font-size:11px;"></table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ALL-NSE MONTHLY SEASONAL MOVERS RADAR -->
+        <div class="card" style="border-color:var(--cyan);">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+            <div>
+              <h3 style="color:var(--cyan); margin-bottom:2px;">All-NSE Calendar Radar — Spot Repeating Seasonal Dips &amp; Rallies</h3>
+              <div id="seas-radar-sub" style="font-size:11px; color:var(--muted);">Pick any month below to scan all cached NSE stocks for accumulation setups, strong rally months, and historical dump traps.</div>
+            </div>
+          </div>
+
+          <div id="seas-month-pills" style="display:flex; gap:5px; flex-wrap:wrap; margin-bottom:12px;"></div>
+
+          <div class="grid-3">
+            <div style="background:#080b11; border:1px solid var(--cyan); border-radius:5px; padding:9px;">
+              <div style="color:var(--cyan); font-weight:700; font-size:11.5px; margin-bottom:6px;" id="seas-acc-title">ACCUMULATION SETUPS (Dip Now → Rally Next Month)</div>
+              <div id="seas-acc-list" style="font-size:11.5px;"></div>
+            </div>
+            <div style="background:#080b11; border:1px solid var(--green); border-radius:5px; padding:9px;">
+              <div style="color:var(--green); font-weight:700; font-size:11.5px; margin-bottom:6px;" id="seas-strong-title">STRONGEST THIS MONTH (High Win Rate)</div>
+              <div id="seas-strong-list" style="font-size:11.5px;"></div>
+            </div>
+            <div style="background:#080b11; border:1px solid var(--red); border-radius:5px; padding:9px;">
+              <div style="color:var(--red); font-weight:700; font-size:11.5px; margin-bottom:6px;" id="seas-danger-title">SEASONAL DANGER / DUMP MONTHS</div>
+              <div id="seas-danger-list" style="font-size:11.5px;"></div>
+            </div>
+          </div>
+
+          <div style="max-height:290px; overflow-y:auto; margin-top:10px; border:1px solid var(--border); border-radius:4px;">
+            <table id="seas-all-table" style="font-size:11.5px;"></table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 8: PERSONAL NSE PORTFOLIO & FEE-AWARE POSITION TRACKER -->
+      <div id="tab-portfolio" class="tab-pane">
+        <div class="kpi-grid" style="grid-template-columns:repeat(5, 1fr);">
+          <div class="kpi-box">
+            <div class="kpi-label">Total Invested (incl. Buy Fees)</div>
+            <div class="kpi-val" id="pf-kpi-invested">KES 0</div>
+            <div style="font-size:10.5px; color:var(--muted);" id="pf-kpi-fees">Buy Fees: KES 0</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Net Liquidation Value</div>
+            <div class="kpi-val" style="color:var(--cyan);" id="pf-kpi-value">KES 0</div>
+            <div style="font-size:10.5px; color:var(--muted);" id="pf-kpi-sellfee">After est. sell fees</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Honest Net P&amp;L (After All Fees)</div>
+            <div class="kpi-val" id="pf-kpi-pnl">KES 0 (0.0%)</div>
+            <div style="font-size:10.5px; color:var(--muted);" id="pf-kpi-realized">Realized: KES 0</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Est. Annual Net Dividends</div>
+            <div class="kpi-val" style="color:var(--green);" id="pf-kpi-div">KES 0 / yr</div>
+            <div style="font-size:10.5px; color:var(--muted);" id="pf-kpi-divyld">Net after 5% WHT</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Position Alerts</div>
+            <div class="kpi-val" id="pf-kpi-alerts">0</div>
+            <div style="font-size:10.5px; color:var(--muted);" id="pf-kpi-count">0 open positions</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <!-- LEFT: ADD POSITION + BROKER FEE SETTINGS -->
+          <div class="card" style="border-color:var(--green);">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
+              <h3 style="color:var(--green); margin:0;">+ Log NSE Buy Position</h3>
+              <button class="btn btn-cyan" style="padding:4px 8px; font-size:11px;" onclick="prefillPortfolioFromActive()">Use Active Stock (<span id="pf-active-sym"></span>)</button>
+            </div>
+            <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin-bottom:8px;">
+              <div>
+                <label style="font-size:10.5px; color:var(--muted);">Ticker</label>
+                <input id="pf-in-ticker" type="text" placeholder="e.g. COOP" style="width:100%; padding:6px 8px; background:#080b11; color:#fff; border:1px solid var(--border); border-radius:4px; font-family:inherit; text-transform:uppercase;" />
+              </div>
+              <div>
+                <label style="font-size:10.5px; color:var(--muted);">Shares</label>
+                <input id="pf-in-shares" type="number" min="1" step="1" placeholder="e.g. 100" style="width:100%; padding:6px 8px; background:#080b11; color:#fff; border:1px solid var(--border); border-radius:4px; font-family:inherit;" />
+              </div>
+              <div>
+                <label style="font-size:10.5px; color:var(--muted);">Buy Price (KES)</label>
+                <input id="pf-in-price" type="number" step="0.01" placeholder="e.g. 4.00" style="width:100%; padding:6px 8px; background:#080b11; color:#fff; border:1px solid var(--border); border-radius:4px; font-family:inherit;" />
+              </div>
+            </div>
+            <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:8px; margin-bottom:8px;">
+              <div>
+                <label style="font-size:10.5px; color:var(--muted);">Buy Date</label>
+                <input id="pf-in-date" type="date" style="width:100%; padding:6px 7px; background:#080b11; color:#fff; border:1px solid var(--border); border-radius:4px; font-family:inherit;" />
+              </div>
+              <div>
+                <label style="font-size:10.5px; color:var(--muted);">Buy Fee (auto if blank)</label>
+                <input id="pf-in-fee" type="number" step="0.01" placeholder="Auto" style="width:100%; padding:6px 8px; background:#080b11; color:#fff; border:1px solid var(--border); border-radius:4px; font-family:inherit;" />
+              </div>
+              <div>
+                <label style="font-size:10.5px; color:var(--muted);">Stop-Loss (opt)</label>
+                <input id="pf-in-stop" type="number" step="0.01" placeholder="Auto HL" style="width:100%; padding:6px 8px; background:#080b11; color:#fff; border:1px solid var(--border); border-radius:4px; font-family:inherit;" />
+              </div>
+              <div>
+                <label style="font-size:10.5px; color:var(--muted);">Target (opt)</label>
+                <input id="pf-in-target" type="number" step="0.01" placeholder="Auto BOS" style="width:100%; padding:6px 8px; background:#080b11; color:#fff; border:1px solid var(--border); border-radius:4px; font-family:inherit;" />
+              </div>
+            </div>
+            <div style="display:flex; gap:8px; align-items:center;">
+              <input id="pf-in-notes" type="text" placeholder="Note (e.g. Long-term dividend / May->Jun seasonal play)..." style="flex:1; padding:6px 8px; background:#080b11; color:#fff; border:1px solid var(--border); border-radius:4px; font-family:inherit;" />
+              <button class="btn" onclick="submitPortfolioPosition()">Add Position</button>
+            </div>
+            <div id="pf-add-msg" style="font-size:11px; margin-top:6px;"></div>
+
+            <div style="margin-top:10px; padding-top:10px; border-top:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+              <div style="font-size:11.5px;">
+                <strong style="color:var(--amber);">Kenya Broker Fee Model:</strong>
+                <select id="pf-fee-mode" onchange="savePortfolioFeeSettings()" style="margin-left:6px; background:#080b11; color:#fff; border:1px solid var(--border); padding:4px 7px; border-radius:4px; font-family:inherit; font-size:11.5px;">
+                  <option value="percentage">Pure Percentage (~2.1% all-in, no min)</option>
+                  <option value="min_100">Traditional Broker (KES 100 min + VAT + levies)</option>
+                </select>
+              </div>
+              <span style="font-size:10.5px; color:var(--muted);">Stored privately in data/portfolio.json</span>
+            </div>
+          </div>
+
+          <!-- RIGHT: BEFORE-YOU-BUY BUDGET & FEE SIZING CALCULATOR -->
+          <div class="card" style="border-color:var(--amber);">
+            <h3 style="color:var(--amber);">Before-You-Buy Fee &amp; Break-Even Calculator</h3>
+            <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-bottom:8px;">
+              <div>
+                <label style="font-size:10.5px; color:var(--muted);">Ticker</label>
+                <input id="calc-ticker" type="text" value="COOP" oninput="runFeeCalculator()" style="width:100%; padding:6px 8px; background:#080b11; color:#fff; border:1px solid var(--border); border-radius:4px; font-family:inherit; text-transform:uppercase;" />
+              </div>
+              <div>
+                <label style="font-size:10.5px; color:var(--muted);">Budget (KES)</label>
+                <input id="calc-budget" type="number" value="1200" min="10" step="50" oninput="runFeeCalculator()" style="width:100%; padding:6px 8px; background:#080b11; color:#fff; border:1px solid var(--border); border-radius:4px; font-family:inherit;" />
+              </div>
+              <div>
+                <label style="font-size:10.5px; color:var(--muted);">Custom Price (opt)</label>
+                <input id="calc-price" type="number" step="0.01" placeholder="Live spot" oninput="runFeeCalculator()" style="width:100%; padding:6px 8px; background:#080b11; color:#fff; border:1px solid var(--border); border-radius:4px; font-family:inherit;" />
+              </div>
+            </div>
+            <div id="calc-output" style="background:#080b11; border:1px solid var(--border); border-radius:5px; padding:9px 11px; font-size:12px; line-height:1.6;"></div>
+          </div>
+        </div>
+
+        <!-- OPEN POSITIONS TABLE -->
+        <div class="card" style="border-color:var(--cyan);">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+            <h3 style="color:var(--cyan); margin:0;">Open NSE Positions (Live Break-Even, Net P&amp;L &amp; Alerts)</h3>
+            <button class="btn btn-cyan" style="padding:4px 9px; font-size:11px;" onclick="loadPortfolio()">⟳ Refresh Portfolio</button>
+          </div>
+          <div style="overflow-x:auto;">
+            <table id="pf-positions-table" style="font-size:11.5px;"></table>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Sector Allocation (KES)</h3>
+            <div id="chart-pf-sectors" style="height:220px;"></div>
+          </div>
+          <div class="card">
+            <h3>Realized Closed Trades Log</h3>
+            <div style="max-height:220px; overflow-y:auto;">
+              <table id="pf-closed-table" style="font-size:11.5px;"></table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 9: AUTO-CLOCK MONTHLY ACCUMULATION RADAR (READS PC CMOS CLOCK) -->
+      <div id="tab-accumulate" class="tab-pane">
+        <div class="card" style="border-color:var(--green); background:linear-gradient(135deg, #0d1522 0%, #0f141f 100%);">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <div>
+              <h3 style="color:var(--green); margin-bottom:3px; font-size:15px;">🗓️ STOCKS TO ACCUMULATE THIS MONTH — AUTO CMOS CLOCK RADAR</h3>
+              <div id="acc-clock-banner" style="font-size:12px; color:var(--amber); font-weight:700;">Reading PC system clock...</div>
+              <div id="acc-sub-banner" style="font-size:11px; color:var(--muted); margin-top:2px;">Automatically combines 10-Yr Calendar Seasonality (this month's dip → next 1–2 months' rally) + 4-TF Structure/AOI + Fundamental EDGE &amp; Dividend Yield.</div>
+            </div>
+            <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+              <label style="font-size:11.5px; color:#cbd5e1; cursor:pointer;">
+                <input id="acc-inc-spec" type="checkbox" onchange="loadMonthlyAccumulation()" /> Include Speculative Penny Stocks
+              </label>
+              <button class="btn btn-cyan" onclick="loadMonthlyAccumulation()">⟳ Refresh Clock Scan</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TIER 1: PRIME ACCUMULATE NOW -->
+        <div class="card" style="border-color:var(--green);">
+          <h3 style="color:var(--green);" id="acc-prime-title">TIER 1 — PRIME ACCUMULATE NOW (Calendar Edge + Bullish / Neutral Structure + Fundamentals)</h3>
+          <div id="acc-prime-grid" style="display:grid; grid-template-columns:repeat(2, 1fr); gap:10px;"></div>
+        </div>
+
+        <!-- TIER 2: SEASONAL WATCHLIST (WAIT FOR 2H BULLISH ENTRY) -->
+        <div class="card" style="border-color:var(--amber);">
+          <h3 style="color:var(--amber);" id="acc-watch-title">TIER 2 — STRONG UPCOMING SEASONALITY (Wait for 2H / 4H Bullish Alignment Before Buying)</h3>
+          <div style="overflow-x:auto;">
+            <table id="acc-watch-table" style="font-size:11.5px;"></table>
+          </div>
+        </div>
+
+        <!-- AVOID THIS MONTH -->
+        <div class="card" style="border-color:var(--red);">
+          <h3 style="color:var(--red);" id="acc-avoid-title">DO NOT ACCUMULATE THIS MONTH (Historical Dump / Ex-Div Danger Months)</h3>
+          <div id="acc-avoid-list" style="display:grid; grid-template-columns:repeat(2, 1fr); gap:8px; font-size:11.5px;"></div>
+        </div>
+      </div>
     </div>
   </div>
 
   <script>
     const COMPANIES = {{ companies | tojson }};
     let CURRENT_TICKER = "{{ ranked_list[0].ticker }}";
+
+    function safePlotlyNewPlot(elId, traces, layout, config) {
+      const el = document.getElementById(elId);
+      if (typeof Plotly === 'undefined' || !Plotly || typeof Plotly.newPlot !== 'function') {
+        if (el) {
+          el.innerHTML = `<div style="display:flex;align-items:center;justify-content:center;height:100%;color:var(--muted);font-size:12px;text-align:center;padding:12px;">Chart renderer unavailable — tables and analytics remain fully functional offline.</div>`;
+        }
+        return;
+      }
+      try {
+        Plotly.newPlot(elId, traces, layout, config);
+      } catch (err) {
+        console.error('Plotly render error on ' + elId, err);
+        if (el) {
+          el.innerHTML = `<div style="display:flex;align-items:center;justify-content:center;height:100%;color:var(--muted);font-size:12px;">Chart render skipped (${err.message || err}).</div>`;
+        }
+      }
+    }
 
     function openTab(tabId, btn) {
       document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
@@ -908,9 +1165,21 @@
       if (tabId === 'tab-alerts') {
         loadAlertsState();
       }
+      if (tabId === 'tab-seasonality') {
+        renderSeasonalityTab(CURRENT_TICKER);
+        if (!window.__seasRadarLoaded) {
+          loadSeasonalityScanner(null);
+        }
+      }
+      if (tabId === 'tab-portfolio') {
+        loadPortfolio();
+      }
+      if (tabId === 'tab-accumulate') {
+        loadMonthlyAccumulation();
+      }
     }
 
-    function selectCompany(ticker, rowEl) {
+    function selectCompany(ticker, rowEl, silentRefresh = false) {
       CURRENT_TICKER = ticker;
       document.querySelectorAll('.stock-row').forEach(r => r.classList.remove('active'));
       const targetRow = rowEl || document.getElementById(`row-${ticker}`);
@@ -974,7 +1243,7 @@
 
       // 7-Year Chart
       const a = c.audited_7yr;
-      Plotly.newPlot('chart-7yr', [
+      safePlotlyNewPlot('chart-7yr', [
         { x: a.years, y: a.revenue_kes_b, name: topLineLabel, type: 'bar', marker: { color: '#1e3a8a' } },
         { x: a.years, y: a.operating_cash_flow_kes_b, name: 'Operating Cash Flow (KES B)', type: 'scatter', mode: 'lines+markers', line: { color: '#06b6d4', width: 3 } },
         { x: a.years, y: a.net_profit_kes_b, name: 'Net Profit (KES B)', type: 'scatter', mode: 'lines+markers', line: { color: '#10b981', width: 3 } },
@@ -1052,9 +1321,14 @@
         </div>
       `).join('');
 
-      // Always update the Company-Specific Family Tree AND Buy-Side Analyst Workbench!
-      renderCompanyFamilyTree(ticker);
-      renderAnalystWorkbench(ticker);
+      // Always update the Company-Specific Family Tree, Buy-Side Analyst Workbench & Seasonality!
+      if (!silentRefresh) {
+        renderCompanyFamilyTree(ticker);
+      }
+      renderAnalystWorkbench(ticker, silentRefresh);
+      renderSeasonalityTab(ticker);
+      const pfAct = document.getElementById('pf-active-sym');
+      if (pfAct) pfAct.innerText = ticker;
     }
 
     function filterSidebar(q) {
@@ -1065,7 +1339,7 @@
       });
     }
 
-    function renderAnalystWorkbench(ticker) {
+    function renderAnalystWorkbench(ticker, silentRefresh = false) {
       const c = COMPANIES[ticker];
       if (!c) return;
       document.getElementById('aw-header').innerText = `${c.ticker} — ${c.name} (${c.sector}) | Spot: KES ${c.price_kes.toFixed(2)}`;
@@ -1101,6 +1375,84 @@
         (t.rsi_14 ? `<span class="tag purple">RSI(14): ${t.rsi_14}</span> ` : '') +
         tfBadges;
 
+      // Where to Buy — Structural Trade Plan Strip
+      const bpEl = document.getElementById('aw-buy-plan-strip');
+      const tp = t.trade_plan || {};
+      if (bpEl && tp.action_label) {
+        const colMap = {
+          green: { border: '#10b981', tag: 'green', text: '#34d399' },
+          blue:  { border: '#38bdf8', tag: 'cyan',  text: '#7dd3fc' },
+          amber: { border: '#f59e0b', tag: 'amber', text: '#fcd34d' },
+          red:   { border: '#ef4444', tag: 'red',   text: '#fca5a5' },
+        };
+        const pal = colMap[tp.action_color] || { border: '#475569', tag: '', text: '#cbd5e1' };
+        const hasZone = tp.buy_low != null && tp.buy_high != null;
+        const zoneTxt = hasZone
+          ? `KES ${Number(tp.buy_low).toFixed(2)} – ${Number(tp.buy_high).toFixed(2)}`
+          : (tp.breakout_trigger != null ? `Only on close > KES ${Number(tp.breakout_trigger).toFixed(2)}` : '--');
+        const brkNote = (hasZone && tp.breakout_trigger != null)
+          ? ` <span style="color:#94a3b8; font-weight:400;">(Breakout &gt; ${Number(tp.breakout_trigger).toFixed(2)})</span>` : '';
+        const slTxt = tp.stop_loss != null
+          ? `KES ${Number(tp.stop_loss).toFixed(2)}${tp.risk_pct != null ? ' (-' + Number(tp.risk_pct).toFixed(1) + '%)' : ''}` : '--';
+        const tp1Txt = tp.target_1 != null
+          ? `KES ${Number(tp.target_1).toFixed(2)}${tp.upside_pct != null ? ' (+' + Number(tp.upside_pct).toFixed(1) + '%)' : ''}` : '--';
+        const rrTxt = tp.rr_ratio != null ? `1 : ${Number(tp.rr_ratio).toFixed(1)}` : '--';
+
+        bpEl.style.display = 'block';
+        bpEl.style.borderColor = pal.border;
+        bpEl.style.borderLeft = `4px solid ${pal.border}`;
+        bpEl.innerHTML =
+          `<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px;">` +
+            `<strong style="color:#f8fafc; font-size:12px;">🎯 WHERE TO BUY — STRUCTURAL TRADE PLAN (${tp.tf || '1D'})</strong>` +
+            `<span class="tag ${pal.tag}" style="font-weight:700;">${tp.action_label}</span>` +
+          `</div>` +
+          `<div style="display:flex; flex-wrap:wrap; gap:14px; font-size:12px; margin-bottom:6px;">` +
+            `<span><span style="color:#94a3b8;">Buy Zone:</span> <strong style="color:${pal.text};">${zoneTxt}</strong>${brkNote}</span>` +
+            `<span><span style="color:#94a3b8;">Stop-Loss:</span> <strong style="color:#f87171;">${slTxt}</strong></span>` +
+            `<span><span style="color:#94a3b8;">Target 1:</span> <strong style="color:#38bdf8;">${tp1Txt}</strong>${tp.target_2 != null ? ` <span style="color:#94a3b8;">(TP2: ${Number(tp.target_2).toFixed(2)})</span>` : ''}</span>` +
+            `<span><span style="color:#94a3b8;">R:R:</span> <strong style="color:#fbbf24;">${rrTxt}</strong></span>` +
+          `</div>` +
+          `<div style="font-size:11px; color:#cbd5e1; line-height:1.45;">${tp.reason || ''}</div>`;
+      } else if (bpEl) {
+        bpEl.style.display = 'none';
+      }
+
+      // 10-Year Calendar Seasonality Edge Strip inside Tab 0
+      const seasStrip = document.getElementById('aw-seasonality-strip');
+      const seas = c.seasonality || {};
+      if (seasStrip && seas.available && (seas.months || []).length === 12) {
+        const sColorMap = { green: 'green', cyan: 'cyan', amber: 'amber', red: 'red', slate: '' };
+        const sTag = sColorMap[seas.signal_color] || '';
+        const bcp = seas.best_calendar_play;
+        const bcpTxt = bcp
+          ? `Best Calendar Play: Buy <strong style="color:var(--cyan);">${bcp.buy_month}</strong> (${bcp.buy_avg_pct >= 0 ? '+' : ''}${bcp.buy_avg_pct}%) → Rally <strong style="color:var(--green);">${bcp.rally_month}</strong> (${bcp.rally_avg_pct >= 0 ? '+' : ''}${bcp.rally_avg_pct}%, ${Math.round(bcp.rally_win_rate_pct)}%W)`
+          : '';
+        const miniCells = seas.months.map(m => {
+          const isCur = m.month === seas.ref_month;
+          const bg = m.avg_pct >= 3.0 ? 'rgba(16,185,129,0.28)' : (m.avg_pct > 0 ? 'rgba(16,185,129,0.12)' : (m.avg_pct <= -2.0 ? 'rgba(239,68,68,0.28)' : 'rgba(239,68,68,0.12)'));
+          const fg = m.avg_pct >= 0 ? '#34d399' : '#f87171';
+          const bdr = isCur ? '1px solid var(--amber)' : '1px solid #1e293b';
+          return `<div title="${m.label}: Avg ${m.avg_pct >= 0 ? '+' : ''}${m.avg_pct}% | Med ${m.median_pct >= 0 ? '+' : ''}${m.median_pct}% | Win ${m.win_rate_pct}% (${m.samples}y)" style="background:${bg};border:${bdr};border-radius:3px;padding:3px 2px;text-align:center;">
+            <div style="font-size:9.5px;color:${isCur ? 'var(--amber)' : '#cbd5e1'};font-weight:${isCur ? '700' : '400'};">${m.label}</div>
+            <div style="font-size:10px;font-weight:700;color:${fg};">${m.avg_pct >= 0 ? '+' : ''}${m.avg_pct.toFixed(1)}%</div>
+            <div style="font-size:9px;color:#94a3b8;">${Math.round(m.win_rate_pct)}%W</div>
+          </div>`;
+        }).join('');
+        seasStrip.style.display = 'block';
+        seasStrip.innerHTML =
+          `<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px;">` +
+            `<strong style="color:#e9d5ff; font-size:11.5px;">📅 CALENDAR SEASONALITY EDGE (${seas.years_span})</strong>` +
+            `<span class="tag ${sTag}" style="font-weight:700;">${seas.signal_label}</span>` +
+          `</div>` +
+          `<div style="display:grid; grid-template-columns:repeat(12, 1fr); gap:4px; margin-bottom:5px;">${miniCells}</div>` +
+          `<div style="font-size:11px; color:var(--muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px;">` +
+            `<span>${bcpTxt}</span>` +
+            `<span style="color:var(--cyan); cursor:pointer; text-decoration:underline;" onclick="openTab('tab-seasonality', document.querySelectorAll('.tab-btn')[7])">Open Full Heatmap &amp; All-NSE Radar →</span>` +
+          `</div>`;
+      } else if (seasStrip) {
+        seasStrip.style.display = 'none';
+      }
+
       // Profit Attribution Bridge
       const pb = c.profit_bridge || {};
       document.getElementById('aw-profit-headline').innerText = pb.headline || 'N/A';
@@ -1118,7 +1470,10 @@
 
       // Debt & Lender X-Ray
       const dp = c.debt_profile || {};
+      const srcTagCls = dp.source_type === 'SECTOR_ESTIMATE' ? 'amber' : 'green';
+      const srcBadge = dp.source_label ? `<span class="tag ${srcTagCls}" style="font-weight:700;">${dp.source_label}</span>` : '';
       document.getElementById('aw-debt-kpis').innerHTML = `
+        ${srcBadge}
         <span class="tag ${dp.total_debt_kes_m > 0 ? 'red' : 'green'}">Total Debt: KES ${(dp.total_debt_kes_m || 0).toLocaleString()}M</span>
         <span class="tag green">Cash: KES ${(dp.cash_kes_m || 0).toLocaleString()}M</span>
         <span class="tag amber">Interest/Yr: KES ${(dp.annual_interest_kes_m || 0).toLocaleString()}M (${dp.interest_yoy_change_pct >= 0 ? '+' : ''}${dp.interest_yoy_change_pct || 0}% YoY)</span>
@@ -1126,31 +1481,42 @@
         <span class="tag purple">FX Debt: ${dp.fx_debt_pct || 0}%</span>
       `;
       document.getElementById('aw-debt-verdict').innerText = dp.credit_verdict || '';
-      const lRows = (dp.lenders || []).map(ld => `
+      const lRows = (dp.lenders || []).map(ld => {
+        const amtTxt = ld.amount_kes_m != null
+          ? `KES ${Number(ld.amount_kes_m).toLocaleString()}M <span style="color:var(--muted);">(${ld.currency || ''})</span>`
+          : `<span style="color:var(--cyan);">${ld.currency || 'In PDF Note'}</span>`;
+        const pdfLink = (ld.pdf_file && ld.pdf_page)
+          ? ` • <a href="/download/pdf/${ld.pdf_file}#page=${ld.pdf_page}" target="_blank" style="color:var(--cyan); text-decoration:underline;">Open ${ld.pdf_file} (p.${ld.pdf_page}) ↗</a>`
+          : '';
+        return `
         <tr style="border-bottom:1px solid var(--border);">
           <td style="padding:5px 4px; font-weight:700; color:var(--amber);">${ld.lender}</td>
-          <td style="padding:5px 4px; text-align:right;">KES ${(ld.amount_kes_m || 0).toLocaleString()}M <span style="color:var(--muted);">(${ld.currency})</span></td>
-          <td style="padding:5px 4px; color:var(--cyan);">${ld.rate}</td>
-          <td style="padding:5px 4px;">${ld.maturity}</td>
+          <td style="padding:5px 4px; text-align:right;">${amtTxt}</td>
+          <td style="padding:5px 4px; color:var(--cyan);">${ld.rate || 'See PDF'}</td>
+          <td style="padding:5px 4px;">${ld.maturity || 'See PDF'}</td>
         </tr>
         <tr style="border-bottom:1px solid #1a2234;">
-          <td colspan="4" style="padding:2px 4px 6px; color:var(--muted); font-size:10.5px;">${ld.facility} • Security: ${ld.security}</td>
+          <td colspan="4" style="padding:2px 4px 6px; color:var(--muted); font-size:10.5px;">${ld.facility || ''} • ${ld.security || ''}${pdfLink}</td>
         </tr>
-      `).join('');
+      `;
+      }).join('');
       document.getElementById('aw-lenders-table').innerHTML =
-        `<thead><tr style="border-bottom:1px solid var(--border); color:var(--muted);"><th style="text-align:left; padding:4px;">Lender</th><th style="text-align:right; padding:4px;">Principal</th><th style="text-align:left; padding:4px;">Rate</th><th style="text-align:left; padding:4px;">Maturity</th></tr></thead><tbody>${lRows}</tbody>`;
+        `<thead><tr style="border-bottom:1px solid var(--border); color:var(--muted);"><th style="text-align:left; padding:4px;">Who Owns the Debt (Creditor / Lender)</th><th style="text-align:right; padding:4px;">Principal / CCY</th><th style="text-align:left; padding:4px;">Rate</th><th style="text-align:left; padding:4px;">Maturity</th></tr></thead><tbody>${lRows}</tbody>`;
 
-      // Default analyst summary in Q&A box + fetch live company-specific news
-      document.getElementById('aw-qa-output').innerHTML =
-        `<div style="color:var(--amber); font-weight:700; margin-bottom:4px;">ANALYST QUICK BRIEF — ${c.ticker}</div>` +
-        `<div style="margin-bottom:4px;"><strong>Profit:</strong> ${pb.headline || ''}</div>` +
-        `<div><strong>Debt:</strong> ${dp.credit_verdict || ''}</div>` +
-        `<div style="margin-top:5px; color:var(--muted); font-size:11px;">Click any prompt button above or type your own question (e.g. "Why did profit drop?" or "Who are the lenders?").</div>`;
+      // On silent 90s price refresh, preserve active Q&A output and avoid redundant external news/PDF/peer fetches
+      if (!silentRefresh) {
+        // Default analyst summary in Q&A box + fetch live company-specific news
+        document.getElementById('aw-qa-output').innerHTML =
+          `<div style="color:var(--amber); font-weight:700; margin-bottom:4px;">ANALYST QUICK BRIEF — ${c.ticker}</div>` +
+          `<div style="margin-bottom:4px;"><strong>Profit:</strong> ${pb.headline || ''}</div>` +
+          `<div><strong>Debt:</strong> ${dp.credit_verdict || ''}</div>` +
+          `<div style="margin-top:5px; color:var(--muted); font-size:11px;">Click any prompt button above or type your own question (e.g. "Why did profit drop?" or "Who are the lenders?").</div>`;
 
-      loadCompanyNews(ticker, false);
-      loadPDFNotesStatus(ticker);
-      loadSectorPeerComps(ticker);
-      renderSubsidiaryTree(ticker);
+        loadCompanyNews(ticker, false);
+        loadPDFNotesStatus(ticker);
+        loadSectorPeerComps(ticker);
+        renderSubsidiaryTree(ticker);
+      }
     }
 
     function renderSubsidiaryTree(ticker) {
@@ -1221,7 +1587,7 @@
         edgeY.push(rootY, sy, null);
       });
 
-      Plotly.newPlot('chart-sub-tree', [
+      safePlotlyNewPlot('chart-sub-tree', [
         { x: edgeX, y: edgeY, mode: 'lines', line: { color: '#334155', width: 1.8 }, hoverinfo: 'none' },
         {
           x: xs, y: ys, mode: 'markers+text',
@@ -1587,7 +1953,7 @@
         }
       };
 
-      Plotly.newPlot('chart-network', [edgeTrace, nodeTrace], {
+      safePlotlyNewPlot('chart-network', [edgeTrace, nodeTrace], {
         paper_bgcolor: '#0f141f', plot_bgcolor: '#0f141f',
         font: { color: '#e2e8f0', family: 'Consolas, monospace', size: 10.5 },
         showlegend: false,
@@ -1610,19 +1976,31 @@
         banner.innerText = `LIVE NSE: NASI ${data.nasi_index || '231.74'} (${data.nasi_change || '0.00%'}) • MCap: ${data.market_cap || 'KES 4.0Tr'} • Synced: ${data.scraped_at || 'Live'}`;
       }
       const ticks = data.tickers || {};
+      const enriched = data.enriched || {};
       Object.keys(COMPANIES).forEach(sym => {
+        const en = enriched[sym];
         const lookup = sym === 'HFCK' ? 'HFCB' : sym;
         const info = ticks[lookup] || ticks[sym];
-        if (!info || !info.price) return;
-        const p = Number(info.price);
-        const chg = Number(info.change || 0);
-        const pct = Number(info.change_pct || 0);
-        const vol = Number(info.volume || 0);
-        COMPANIES[sym].price_kes = p;
-        COMPANIES[sym].current_price = p;
-        COMPANIES[sym].live_change = chg;
-        COMPANIES[sym].live_change_pct = pct;
-        COMPANIES[sym].live_volume = vol;
+
+        if (en) {
+          Object.assign(COMPANIES[sym], en);
+        } else if (info && info.price) {
+          const p = Number(info.price);
+          COMPANIES[sym].price_kes = p;
+          COMPANIES[sym].current_price = p;
+          COMPANIES[sym].live_change = Number(info.change || 0);
+          COMPANIES[sym].live_change_pct = Number(info.change_pct || 0);
+          COMPANIES[sym].live_volume = Number(info.volume || 0);
+        }
+
+        const c = COMPANIES[sym];
+        const p = Number(c.price_kes || 0);
+        const chg = Number(c.live_change || 0);
+        const pct = Number(c.live_change_pct || 0);
+        const vol = Number(c.live_volume || 0);
+        const fv = Number(c.fair_value_kes || 0);
+        const fm = c.forensic_metrics || {};
+        const tech = c.technical || {};
 
         const pEl = document.getElementById(`price-${sym}`);
         if (pEl) pEl.innerText = `KES ${p.toFixed(2)}`;
@@ -1633,7 +2011,51 @@
         }
         const vEl = document.getElementById(`vol-${sym}`);
         if (vEl) vEl.innerText = `Vol: ${vol.toLocaleString()}`;
+
+        const tEl = document.getElementById(`target-${sym}`);
+        if (tEl && fv > 0) {
+          const upPct = Number(fm.upside_to_fair_value_pct || 0);
+          tEl.style.color = fv >= p ? 'var(--green)' : 'var(--red)';
+          tEl.innerText = `${fv.toFixed(2)} (${upPct >= 0 ? '+' : ''}${upPct.toFixed(1)}%)`;
+        }
+        const yEl = document.getElementById(`yield-${sym}`);
+        if (yEl && fm.div_yield_pct != null) {
+          yEl.innerText = `Div Yield: ${fm.div_yield_pct}%`;
+        }
+        const eEl = document.getElementById(`edge-${sym}`);
+        if (eEl && fm.alpha_score != null) {
+          eEl.innerText = `EDGE ${fm.alpha_score}`;
+        }
+        const sEl = document.getElementById(`sig-${sym}`);
+        if (sEl) {
+          const sig = tech.signal || '--';
+          if (sig && sig !== '--') {
+            sEl.style.display = 'inline-block';
+            sEl.innerText = sig;
+            if (sig.includes('BUY')) {
+              sEl.style.background = 'rgba(16,185,129,0.22)';
+              sEl.style.color = 'var(--green)';
+              sEl.style.border = '1px solid var(--green)';
+            } else {
+              sEl.style.background = 'rgba(239,68,68,0.22)';
+              sEl.style.color = 'var(--red)';
+              sEl.style.border = '1px solid var(--red)';
+            }
+          } else {
+            sEl.style.display = 'none';
+            sEl.innerText = '';
+          }
+        }
       });
+
+      // Refresh the currently open company panel (KPIs, Trade Plan, Tech Confluence, 7-Yr Chart)
+      if (CURRENT_TICKER && COMPANIES[CURRENT_TICKER]) {
+        selectCompany(CURRENT_TICKER, null, true);
+      }
+      const pfTab = document.getElementById('tab-portfolio');
+      if (pfTab && pfTab.classList.contains('active')) {
+        loadPortfolio();
+      }
     }
 
     async function syncLiveNSE(btn, silent = false) {
@@ -1643,7 +2065,8 @@
         btn.disabled = true;
       }
       try {
-        const resp = await fetch('/api/sync_live_nse', { method: 'POST' });
+        const url = silent ? '/api/sync_live_nse' : '/api/sync_live_nse?force_nasi=1';
+        const resp = await fetch(url, { method: 'POST' });
         const data = await resp.json();
         if (data.status === 'ok') {
           applyLiveMarketUpdate(data);
@@ -1931,6 +2354,523 @@
     window.onload = () => {
       selectCompany(CURRENT_TICKER, document.querySelector('.stock-row'));
     };
+
+    // ================= TAB 7: 10-YEAR NSE SEASONALITY & CALENDAR RADAR =================
+    const SEAS_MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    let CURRENT_SEAS_MONTH = null;
+
+    function renderSeasonalityTab(ticker) {
+      const c = COMPANIES[ticker];
+      const titleEl = document.getElementById('seas-ticker-title');
+      if (!c || !titleEl) return;
+      const seas = c.seasonality || {};
+      titleEl.innerText = `${c.ticker} — ${c.name}`;
+
+      const subEl = document.getElementById('seas-subtitle');
+      const badgeEl = document.getElementById('seas-signal-badge');
+      const gridEl = document.getElementById('seas-month-grid');
+      const hiEl = document.getElementById('seas-highlights');
+      const yrTbl = document.getElementById('seas-yearly-table');
+
+      if (!seas.available || !(seas.months || []).length) {
+        subEl.innerText = 'Not enough multi-year daily history in nse_data.db yet (< 24 months).';
+        badgeEl.innerHTML = '<span class="tag">NO SEASONAL HISTORY</span>';
+        gridEl.innerHTML = '';
+        hiEl.innerHTML = '<div style="color:var(--muted);">Open this ticker in NSE Pro Charting App or wait for multi-year trading history to build seasonality stats.</div>';
+        yrTbl.innerHTML = '';
+        const ch = document.getElementById('chart-seasonality');
+        if (ch) ch.innerHTML = '<div style="color:var(--muted);padding:24px;text-align:center;">No 12-month history available.</div>';
+        return;
+      }
+
+      subEl.innerText = `Computed offline from ${seas.total_months} monthly closes (${seas.years_span}) • Highlighted border = current month (${seas.ref_month_label})`;
+      const tagMap = { green: 'green', cyan: 'cyan', amber: 'amber', red: 'red', slate: '' };
+      badgeEl.innerHTML = `<span class="tag ${tagMap[seas.signal_color] || ''}" style="font-weight:700;">${seas.signal_label}</span>`;
+
+      gridEl.innerHTML = seas.months.map(m => {
+        const isCur = m.month === seas.ref_month;
+        const bg = m.avg_pct >= 4.0 ? 'rgba(16,185,129,0.32)' : (m.avg_pct > 0 ? 'rgba(16,185,129,0.14)' : (m.avg_pct <= -2.5 ? 'rgba(239,68,68,0.32)' : 'rgba(239,68,68,0.14)'));
+        const fg = m.avg_pct >= 0 ? '#34d399' : '#f87171';
+        const bdr = isCur ? '2px solid var(--amber)' : '1px solid #1e293b';
+        return `
+          <div style="background:${bg}; border:${bdr}; border-radius:5px; padding:7px 6px; text-align:center;">
+            <div style="font-weight:700; font-size:12px; color:${isCur ? 'var(--amber)' : '#f8fafc'};">${m.label}${isCur ? ' ★' : ''}</div>
+            <div style="font-size:14px; font-weight:700; color:${fg}; margin-top:2px;">${m.avg_pct >= 0 ? '+' : ''}${m.avg_pct.toFixed(1)}%</div>
+            <div style="font-size:10.5px; color:#cbd5e1;">Med: ${m.median_pct >= 0 ? '+' : ''}${m.median_pct.toFixed(1)}%</div>
+            <div style="font-size:10.5px; color:var(--cyan);">${Math.round(m.win_rate_pct)}% Win (${m.samples}y)</div>
+          </div>
+        `;
+      }).join('');
+
+      const bestTxt = (seas.best_months || []).map(m => `<span class="tag green">${m.label}: ${m.avg_pct >= 0 ? '+' : ''}${m.avg_pct}% (${Math.round(m.win_rate_pct)}%W)</span>`).join('') || '<span class="tag">None</span>';
+      const badTxt = (seas.danger_months || []).map(m => `<span class="tag red">${m.label}: ${m.avg_pct}% (${Math.round(m.win_rate_pct)}%W)</span>`).join('') || '<span class="tag">None</span>';
+      const bcp = seas.best_calendar_play;
+      const playBox = bcp
+        ? `<div style="margin-top:6px; padding:7px 9px; background:#080b11; border-left:3px solid var(--cyan); border-radius:4px;">
+             <strong style="color:var(--cyan);">Best Repeating Calendar Play:</strong> Accumulate in <strong>${bcp.buy_month}</strong> (${bcp.buy_avg_pct >= 0 ? '+' : ''}${bcp.buy_avg_pct}%) → Ride <strong>${bcp.rally_month}</strong> (<strong style="color:var(--green);">${bcp.rally_avg_pct >= 0 ? '+' : ''}${bcp.rally_avg_pct}%</strong>, ${Math.round(bcp.rally_win_rate_pct)}% win rate).
+           </div>`
+        : '';
+      hiEl.innerHTML =
+        `<div style="margin-bottom:5px;"><strong style="color:var(--green);">Best Rally Months:</strong> ${bestTxt}</div>` +
+        `<div><strong style="color:var(--red);">Danger / Dip Months:</strong> ${badTxt}</div>` +
+        playBox;
+
+      // Year-by-year table for current month + next month
+      const curHist = (seas.current_month && seas.current_month.history) || [];
+      const nxtHist = (seas.next_month && seas.next_month.history) || [];
+      const yrMap = {};
+      curHist.forEach(h => { yrMap[h.year] = yrMap[h.year] || {}; yrMap[h.year].cur = h.ret_pct; });
+      nxtHist.forEach(h => { yrMap[h.year] = yrMap[h.year] || {}; yrMap[h.year].nxt = h.ret_pct; });
+      const yrs = Object.keys(yrMap).map(Number).sort((a, b) => b - a);
+      const fmtCell = v => v == null ? '<span style="color:var(--muted);">--</span>' : `<strong style="color:${v >= 0 ? 'var(--green)' : 'var(--red)'};">${v >= 0 ? '+' : ''}${Number(v).toFixed(1)}%</strong>`;
+      yrTbl.innerHTML =
+        `<thead><tr><th>Year</th><th>${seas.ref_month_label} Return</th><th>${seas.next_month_label} Return</th></tr></thead>` +
+        `<tbody>${yrs.map(y => `<tr><td>${y}</td><td>${fmtCell(yrMap[y].cur)}</td><td>${fmtCell(yrMap[y].nxt)}</td></tr>`).join('')}</tbody>`;
+
+      safePlotlyNewPlot('chart-seasonality', [
+        {
+          x: seas.months.map(m => m.label),
+          y: seas.months.map(m => m.avg_pct),
+          name: 'Avg Return (%)',
+          type: 'bar',
+          marker: { color: seas.months.map(m => m.avg_pct >= 0 ? '#10b981' : '#ef4444') }
+        },
+        {
+          x: seas.months.map(m => m.label),
+          y: seas.months.map(m => m.median_pct),
+          name: 'Median (%)',
+          type: 'scatter',
+          mode: 'lines+markers',
+          line: { color: '#f59e0b', width: 2 }
+        }
+      ], {
+        paper_bgcolor: '#0f141f', plot_bgcolor: '#0f141f',
+        font: { color: '#e2e8f0', family: 'Consolas, monospace', size: 11 },
+        margin: { l: 42, r: 16, t: 18, b: 28 },
+        legend: { orientation: 'h', y: 1.15 },
+        yaxis: { title: '% Return', gridcolor: '#1e293b', zerolinecolor: '#475569' }
+      }, { responsive: true, displayModeBar: false });
+    }
+
+    async function loadSeasonalityScanner(monthNum) {
+      window.__seasRadarLoaded = true;
+      const url = monthNum ? `/api/seasonality/scanner?month=${monthNum}` : '/api/seasonality/scanner';
+      try {
+        const resp = await fetch(url);
+        const data = await resp.json();
+        CURRENT_SEAS_MONTH = data.month;
+
+        const pillsEl = document.getElementById('seas-month-pills');
+        if (pillsEl) {
+          pillsEl.innerHTML = SEAS_MONTHS.map((lbl, idx) => {
+            const mo = idx + 1;
+            const active = mo === data.month;
+            return `<button class="tab-btn ${active ? 'active' : ''}" style="padding:4px 10px; font-size:11px;" onclick="loadSeasonalityScanner(${mo})">${lbl}</button>`;
+          }).join('');
+        }
+
+        document.getElementById('seas-radar-sub').innerText =
+          `Scanned ${data.total_scanned} active NSE equities for ${data.month_label} (looking ahead to ${data.next_month_label}) • Click any ticker to inspect its full 10-yr profile.`;
+        document.getElementById('seas-acc-title').innerText =
+          `ACCUMULATION (${data.month_label} Dip → ${data.next_month_label} Rally)`;
+        document.getElementById('seas-strong-title').innerText =
+          `STRONGEST IN ${data.month_label.toUpperCase()} (High Win Rate)`;
+        document.getElementById('seas-danger-title').innerText =
+          `SEASONAL DANGER IN ${data.month_label.toUpperCase()}`;
+
+        const jumpRow = (r, extra) =>
+          `<div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid #1e293b;cursor:pointer;" onclick="selectCompany('${r.ticker}')">
+            <span><strong style="color:var(--amber);">${r.ticker}</strong> <span style="color:var(--muted);font-size:10.5px;">${(r.name || '').slice(0, 14)}</span></span>
+            <span>${extra}</span>
+          </div>`;
+
+        document.getElementById('seas-acc-list').innerHTML = (data.accumulation_setups || []).length
+          ? data.accumulation_setups.slice(0, 8).map(r =>
+              jumpRow(r, `<span style="color:#94a3b8;">${r.cur_avg_pct >= 0 ? '+' : ''}${r.cur_avg_pct.toFixed(1)}%</span> → <strong style="color:var(--green);">${r.next_avg_pct >= 0 ? '+' : ''}${r.next_avg_pct.toFixed(1)}%</strong> (${Math.round(r.next_win_rate_pct)}%W)`)
+            ).join('')
+          : '<div style="color:var(--muted);">No strong accumulation setups for this month.</div>';
+
+        document.getElementById('seas-strong-list').innerHTML = (data.strong_this_month || []).length
+          ? data.strong_this_month.slice(0, 8).map(r =>
+              jumpRow(r, `<strong style="color:var(--green);">${r.cur_median_pct >= 0 ? '+' : ''}${r.cur_median_pct.toFixed(1)}% med</strong> (${Math.round(r.cur_win_rate_pct)}%W)`)
+            ).join('')
+          : '<div style="color:var(--muted);">No high-conviction rally leaders for this month.</div>';
+
+        document.getElementById('seas-danger-list').innerHTML = (data.danger_this_month || []).length
+          ? data.danger_this_month.slice(0, 8).map(r =>
+              jumpRow(r, `<strong style="color:var(--red);">${r.cur_avg_pct.toFixed(1)}%</strong> (only ${Math.round(r.cur_win_rate_pct)}%W)`)
+            ).join('')
+          : '<div style="color:var(--muted);">No major seasonal danger traps this month.</div>';
+
+        const allRows = (data.all_rows || []).map(r => {
+          const cCol = r.cur_median_pct >= 0 ? 'var(--green)' : 'var(--red)';
+          const nCol = r.next_avg_pct >= 0 ? 'var(--green)' : 'var(--red)';
+          const bp = r.best_calendar_play ? `${r.best_calendar_play.buy_month} → ${r.best_calendar_play.rally_month} (+${r.best_calendar_play.rally_avg_pct}%)` : '--';
+          return `<tr style="cursor:pointer;" onclick="selectCompany('${r.ticker}')">
+            <td><strong style="color:var(--amber);">${r.ticker}</strong></td>
+            <td>${(r.name || '').slice(0, 24)}</td>
+            <td style="color:${cCol};font-weight:700;">${r.cur_avg_pct >= 0 ? '+' : ''}${r.cur_avg_pct.toFixed(1)}%</td>
+            <td style="color:${cCol};">${r.cur_median_pct >= 0 ? '+' : ''}${r.cur_median_pct.toFixed(1)}%</td>
+            <td>${Math.round(r.cur_win_rate_pct)}% (${r.cur_samples}y)</td>
+            <td style="color:${nCol};font-weight:700;">${r.next_avg_pct >= 0 ? '+' : ''}${r.next_avg_pct.toFixed(1)}% (${Math.round(r.next_win_rate_pct)}%W)</td>
+            <td style="color:var(--cyan);">${bp}</td>
+          </tr>`;
+        }).join('');
+        document.getElementById('seas-all-table').innerHTML =
+          `<thead><tr><th>Ticker</th><th>Company</th><th>${data.month_label} Avg</th><th>${data.month_label} Med</th><th>${data.month_label} Win%</th><th>Next (${data.next_month_label})</th><th>Best Annual Play</th></tr></thead><tbody>${allRows}</tbody>`;
+      } catch (e) {
+        console.error('Seasonality scanner error:', e);
+      }
+    }
+
+    // ================= TAB 8: PERSONAL NSE PORTFOLIO & FEE TRACKER =================
+    let PORTFOLIO_STATE = null;
+
+    function prefillPortfolioFromActive() {
+      const c = COMPANIES[CURRENT_TICKER];
+      if (!c) return;
+      document.getElementById('pf-in-ticker').value = c.ticker;
+      document.getElementById('pf-in-price').value = Number(c.price_kes || 0).toFixed(2);
+      const tp = (c.technical && c.technical.trade_plan) || {};
+      document.getElementById('pf-in-stop').value = tp.stop_loss != null ? Number(tp.stop_loss).toFixed(2) : '';
+      document.getElementById('pf-in-target').value = c.fair_value_kes != null ? Number(c.fair_value_kes).toFixed(2) : '';
+      document.getElementById('calc-ticker').value = c.ticker;
+      document.getElementById('calc-price').value = '';
+      runFeeCalculator();
+    }
+
+    function calcFeeLocal(tradeVal, mode) {
+      const v = Math.max(0, Number(tradeVal || 0));
+      if (v <= 0) return 0;
+      if (mode === 'min_100') {
+        const comm = Math.max(v * 0.0176, 100.0);
+        return Math.round((comm * 1.16 + v * 0.0034) * 100) / 100;
+      }
+      return Math.round(v * 0.021 * 100) / 100;
+    }
+
+    function runFeeCalculator() {
+      const sym = (document.getElementById('calc-ticker').value || '').trim().toUpperCase();
+      const budget = Math.max(0, Number(document.getElementById('calc-budget').value || 0));
+      const customPx = Number(document.getElementById('calc-price').value || 0);
+      const mode = document.getElementById('pf-fee-mode') ? document.getElementById('pf-fee-mode').value : 'percentage';
+      const comp = COMPANIES[sym];
+      const px = customPx > 0 ? customPx : (comp ? Number(comp.price_kes || 0) : 0);
+      const out = document.getElementById('calc-output');
+      if (!out) return;
+      if (px <= 0 || budget <= 0) {
+        out.innerHTML = '<span style="color:var(--muted);">Enter a valid NSE ticker (or custom price) and KES budget.</span>';
+        return;
+      }
+      // Find max whole shares affordable within budget (principal + buy fee <= budget)
+      let shares = Math.floor(budget / px);
+      while (shares > 0 && (shares * px + calcFeeLocal(shares * px, mode)) > budget) {
+        shares -= 1;
+      }
+      if (shares <= 0) {
+        const oneFee = calcFeeLocal(px, mode);
+        out.innerHTML = `<span style="color:var(--red);">KES ${budget.toFixed(0)} isn't enough for 1 share of <strong>${sym}</strong> (KES ${px.toFixed(2)} + ~KES ${oneFee.toFixed(2)} fee).</span>`;
+        return;
+      }
+      const principal = shares * px;
+      const buyFee = calcFeeLocal(principal, mode);
+      const totalBuy = principal + buyFee;
+      const estSellFee = calcFeeLocal(principal, mode);
+      const rtFees = buyFee + estSellFee;
+      const feeDragPct = (rtFees / totalBuy) * 100.0;
+      // Solve true break-even share price
+      let bePrice = 0;
+      if (mode === 'min_100') {
+        const vMin = (totalBuy + 116.0) / (1 - 0.0034);
+        const vPct = totalBuy / (1 - (0.0176 * 1.16 + 0.0034));
+        bePrice = Math.max(vMin, vPct) / shares;
+      } else {
+        bePrice = (totalBuy / (1 - 0.021)) / shares;
+      }
+      const neededGainPct = ((bePrice - px) / px) * 100.0;
+      const warn = feeDragPct >= 10.0
+        ? `<div style="margin-top:5px;color:var(--red);font-weight:700;">⚠ Fee Trap Warning: Round-trip fees eat ${feeDragPct.toFixed(1)}% of this order! Either combine into 1 larger order or use a percentage-only broker.</div>`
+        : `<div style="margin-top:5px;color:var(--green);">✓ Efficient order size (${feeDragPct.toFixed(1)}% round-trip fee drag).</div>`;
+      out.innerHTML = `
+        <div><strong>${sym}</strong> @ <strong>KES ${px.toFixed(2)}</strong> → You can buy <strong style="color:var(--amber);">${shares.toLocaleString()} shares</strong> (Principal: KES ${principal.toFixed(2)})</div>
+        <div>Buy Fee: <strong style="color:var(--red);">KES ${buyFee.toFixed(2)}</strong> • Total Cash Used: <strong>KES ${totalBuy.toFixed(2)}</strong> • Leftover: KES ${(budget - totalBuy).toFixed(2)}</div>
+        <div>True Break-Even Price (after buy + sell fees): <strong style="color:var(--cyan);">KES ${bePrice.toFixed(2)}</strong> (<strong style="color:var(--amber);">+${neededGainPct.toFixed(1)}%</strong> needed to break even)</div>
+        ${warn}
+      `;
+    }
+
+    function renderPortfolio(pf) {
+      PORTFOLIO_STATE = pf;
+      if (!pf) return;
+      const s = pf.summary || {};
+      const stg = pf.settings || {};
+      const modeSel = document.getElementById('pf-fee-mode');
+      if (modeSel && stg.fee_mode) modeSel.value = stg.fee_mode;
+
+      document.getElementById('pf-kpi-invested').innerText = `KES ${Number(s.total_invested_kes || 0).toLocaleString(undefined, { maximumFractionDigits: 2 })}`;
+      document.getElementById('pf-kpi-fees').innerText = `Buy Fees Paid: KES ${Number(s.total_buy_fees_kes || 0).toFixed(2)}`;
+      document.getElementById('pf-kpi-value').innerText = `KES ${Number(s.total_net_liquidation_kes || 0).toLocaleString(undefined, { maximumFractionDigits: 2 })}`;
+      document.getElementById('pf-kpi-sellfee').innerText = `Gross: KES ${Number(s.total_market_value_kes || 0).toLocaleString()} (−KES ${Number(s.total_est_sell_fees_kes || 0).toFixed(2)} sell fee)`;
+
+      const pnlEl = document.getElementById('pf-kpi-pnl');
+      const pnlVal = Number(s.total_net_pnl_kes || 0);
+      const pnlPct = Number(s.total_net_pnl_pct || 0);
+      pnlEl.style.color = pnlVal >= 0 ? 'var(--green)' : 'var(--red)';
+      pnlEl.innerText = `${pnlVal >= 0 ? '+' : ''}KES ${pnlVal.toLocaleString(undefined, { maximumFractionDigits: 2 })} (${pnlPct >= 0 ? '+' : ''}${pnlPct.toFixed(1)}%)`;
+      document.getElementById('pf-kpi-realized').innerText = `Realized Closed P&L: ${Number(s.total_realized_pnl_kes || 0) >= 0 ? '+' : ''}KES ${Number(s.total_realized_pnl_kes || 0).toFixed(2)}`;
+
+      document.getElementById('pf-kpi-div').innerText = `KES ${Number(s.annual_div_net_kes || 0).toLocaleString(undefined, { maximumFractionDigits: 2 })} / yr`;
+      document.getElementById('pf-kpi-divyld').innerText = `Net Yield: ${Number(s.portfolio_net_yield_pct || 0).toFixed(2)}% (Gross: KES ${Number(s.annual_div_gross_kes || 0).toFixed(0)})`;
+
+      const alEl = document.getElementById('pf-kpi-alerts');
+      alEl.style.color = (s.alert_count || 0) > 0 ? 'var(--red)' : 'var(--green)';
+      alEl.innerText = `${s.alert_count || 0}`;
+      document.getElementById('pf-kpi-count').innerText = `${s.positions_count || 0} open position(s)`;
+
+      const posTbl = document.getElementById('pf-positions-table');
+      const positions = pf.positions || [];
+      if (!positions.length) {
+        posTbl.innerHTML = '<tbody><tr><td style="padding:14px;color:var(--muted);text-align:center;">No NSE positions logged yet. Add your first buy above (e.g., KNRE, NSE, COOP) to track true break-even, live Net P&amp;L, dividends, and Stop/Target alerts.</td></tr></tbody>';
+      } else {
+        const rows = positions.map(p => {
+          const pnlCol = p.net_pnl_kes >= 0 ? 'var(--green)' : 'var(--red)';
+          const tagCls = p.status_color === 'red' ? 'red' : (p.status_color === 'cyan' ? 'cyan' : (p.status_color === 'amber' ? 'amber' : 'green'));
+          return `<tr>
+            <td style="cursor:pointer;" onclick="selectCompany('${p.ticker}')"><strong style="color:var(--amber);">${p.ticker}</strong><div style="font-size:10px;color:var(--muted);">${p.buy_date || ''}</div></td>
+            <td>${p.shares.toLocaleString()}</td>
+            <td>${p.buy_price.toFixed(2)}<div style="font-size:10px;color:var(--muted);">Fee: ${p.buy_fees_kes.toFixed(1)}</div></td>
+            <td><strong>${p.live_price.toFixed(2)}</strong></td>
+            <td style="color:var(--cyan);font-weight:700;">${p.breakeven_price.toFixed(2)}</td>
+            <td style="color:${pnlCol};font-weight:700;">${p.net_pnl_kes >= 0 ? '+' : ''}${p.net_pnl_kes.toFixed(2)}<div style="font-size:10px;">(${p.net_pnl_pct >= 0 ? '+' : ''}${p.net_pnl_pct.toFixed(1)}%)</div></td>
+            <td style="color:var(--green);">KES ${p.annual_div_net_kes.toFixed(0)}/yr<div style="font-size:10px;color:var(--muted);">@ ${p.dps_kes.toFixed(2)}/sh${p.ticker === 'QMRT' ? ' (IPO est)' : ''}</div></td>
+            <td style="font-size:10.5px;">SL: ${p.stop_loss != null ? p.stop_loss.toFixed(2) : '--'}<br/>TP: ${p.target_price != null ? p.target_price.toFixed(2) : '--'}</td>
+            <td><span class="tag ${tagCls}" style="font-size:10px;">${p.status_label}</span></td>
+            <td style="white-space:nowrap;">
+              <button class="btn btn-cyan" style="padding:3px 7px;font-size:10.5px;" onclick="promptClosePosition('${p.id}', '${p.ticker}', ${p.live_price})">Sell</button>
+              <button class="btn" style="padding:3px 7px;font-size:10.5px;background:#334155;color:#f8fafc;" onclick="removePortfolioPosition('${p.id}')">✕</button>
+            </td>
+          </tr>`;
+        }).join('');
+        posTbl.innerHTML = `<thead><tr><th>Ticker</th><th>Shares</th><th>Buy Px</th><th>Live Px</th><th>Break-Even</th><th>Net P&amp;L</th><th>Net Div/Yr</th><th>SL / TP</th><th>Live Alert</th><th>Action</th></tr></thead><tbody>${rows}</tbody>`;
+      }
+
+      const clTbl = document.getElementById('pf-closed-table');
+      const closed = pf.closed_trades || [];
+      if (!closed.length) {
+        clTbl.innerHTML = '<tbody><tr><td style="padding:12px;color:var(--muted);">No closed trades yet.</td></tr></tbody>';
+      } else {
+        clTbl.innerHTML = `<thead><tr><th>Ticker</th><th>Shares</th><th>In → Out</th><th>Fees</th><th>Net P&amp;L</th><th>Dates</th></tr></thead><tbody>` +
+          closed.map(c => `<tr>
+            <td><strong style="color:var(--amber);">${c.ticker}</strong></td>
+            <td>${c.shares}</td>
+            <td>${Number(c.buy_price).toFixed(2)} → ${Number(c.sell_price).toFixed(2)}</td>
+            <td style="color:var(--muted);">${Number(c.total_fees_kes).toFixed(1)}</td>
+            <td style="font-weight:700;color:${c.net_pnl_kes >= 0 ? 'var(--green)' : 'var(--red)'};">${c.net_pnl_kes >= 0 ? '+' : ''}${Number(c.net_pnl_kes).toFixed(2)} (${c.net_pnl_pct >= 0 ? '+' : ''}${Number(c.net_pnl_pct).toFixed(1)}%)</td>
+            <td style="font-size:10px;color:var(--muted);">${c.buy_date} → ${c.sell_date}</td>
+          </tr>`).join('') + '</tbody>';
+      }
+
+      const secs = pf.sector_allocation || [];
+      if (secs.length) {
+        safePlotlyNewPlot('chart-pf-sectors', [{
+          x: secs.map(x => x.sector),
+          y: secs.map(x => x.value_kes),
+          text: secs.map(x => `${x.weight_pct}%`),
+          textposition: 'auto',
+          type: 'bar',
+          marker: { color: '#06b6d4' }
+        }], {
+          paper_bgcolor: '#0f141f', plot_bgcolor: '#0f141f',
+          font: { color: '#e2e8f0', family: 'Consolas, monospace', size: 11 },
+          margin: { l: 48, r: 16, t: 14, b: 42 },
+          yaxis: { title: 'KES', gridcolor: '#1e293b' }
+        }, { responsive: true, displayModeBar: false });
+      } else {
+        document.getElementById('chart-pf-sectors').innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100%;color:var(--muted);font-size:12px;">Add positions to see sector weights.</div>';
+      }
+      runFeeCalculator();
+    }
+
+    async function loadPortfolio() {
+      const pfAct = document.getElementById('pf-active-sym');
+      if (pfAct) pfAct.innerText = CURRENT_TICKER;
+      const dtEl = document.getElementById('pf-in-date');
+      if (dtEl && !dtEl.value) dtEl.value = new Date().toISOString().slice(0, 10);
+      try {
+        const resp = await fetch('/api/portfolio');
+        const pf = await resp.json();
+        renderPortfolio(pf);
+      } catch (e) {
+        console.error('Portfolio load error:', e);
+      }
+    }
+
+    async function savePortfolioFeeSettings() {
+      const mode = document.getElementById('pf-fee-mode').value;
+      const resp = await fetch('/api/portfolio/settings', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ fee_mode: mode })
+      });
+      const data = await resp.json();
+      if (data.portfolio) renderPortfolio(data.portfolio);
+    }
+
+    async function submitPortfolioPosition() {
+      const msgEl = document.getElementById('pf-add-msg');
+      const payload = {
+        ticker: (document.getElementById('pf-in-ticker').value || '').trim().toUpperCase(),
+        shares: Number(document.getElementById('pf-in-shares').value || 0),
+        buy_price: Number(document.getElementById('pf-in-price').value || 0),
+        buy_date: document.getElementById('pf-in-date').value,
+        buy_fees_kes: document.getElementById('pf-in-fee').value,
+        stop_loss: document.getElementById('pf-in-stop').value,
+        target_price: document.getElementById('pf-in-target').value,
+        notes: document.getElementById('pf-in-notes').value
+      };
+      const resp = await fetch('/api/portfolio/add', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await resp.json();
+      if (data.status === 'ok') {
+        msgEl.style.color = 'var(--green)';
+        msgEl.innerText = `✓ Logged ${payload.shares} shares of ${payload.ticker} @ KES ${payload.buy_price.toFixed(2)}.`;
+        document.getElementById('pf-in-shares').value = '';
+        document.getElementById('pf-in-fee').value = '';
+        document.getElementById('pf-in-notes').value = '';
+        renderPortfolio(data.portfolio);
+      } else {
+        msgEl.style.color = 'var(--red)';
+        msgEl.innerText = data.error || 'Could not add position.';
+      }
+    }
+
+    async function promptClosePosition(id, ticker, defaultPx) {
+      const raw = prompt(`Sell / close ${ticker} at what price (KES)?`, Number(defaultPx).toFixed(2));
+      if (raw === null) return;
+      const px = Number(raw);
+      if (!px || px <= 0) return;
+      const resp = await fetch('/api/portfolio/close', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id, sell_price: px })
+      });
+      const data = await resp.json();
+      if (data.portfolio) renderPortfolio(data.portfolio);
+    }
+
+    async function removePortfolioPosition(id) {
+      if (!confirm('Remove this position from your tracker?')) return;
+      const resp = await fetch('/api/portfolio/delete', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id })
+      });
+      const data = await resp.json();
+      if (data.portfolio) renderPortfolio(data.portfolio);
+    }
+
+    // ================= TAB 9: AUTO-CLOCK MONTHLY ACCUMULATION RADAR =================
+    async function loadMonthlyAccumulation() {
+      const incSpec = document.getElementById('acc-inc-spec') && document.getElementById('acc-inc-spec').checked ? '1' : '0';
+      try {
+        const resp = await fetch(`/api/accumulate/this_month?include_speculative=${incSpec}`);
+        const d = await resp.json();
+
+        document.getElementById('acc-clock-banner').innerText =
+          `PC System Clock (CMOS): ${d.cmos_datetime}  |  Active Window: Accumulate in ${d.current_month_label} for ${d.next_month_label} → ${d.next2_month_label} Rallies`;
+        document.getElementById('acc-prime-title').innerText =
+          `TIER 1 — BUY NOW IN ${d.current_month_label.toUpperCase()} (STRICT: ALL 4 TFs 1W+1D+4H+2H BULLISH + 2H AOI + ${d.next_month_label} Seasonality)`;
+        document.getElementById('acc-watch-title').innerText =
+          `TIER 2 — WATCH IN ${d.current_month_label.toUpperCase()} FOR ${d.next_month_label} RALLY (Strong Seasonality — Missing 1+ Bullish Timeframe)`;
+        document.getElementById('acc-avoid-title').innerText =
+          `DO NOT ACCUMULATE IN ${d.current_month_label.toUpperCase()} (Historically Weak / Ex-Div Danger Months)`;
+
+        const primeEl = document.getElementById('acc-prime-grid');
+        const primes = d.prime_picks || [];
+        if (!primes.length) {
+          primeEl.innerHTML = `<div style="color:var(--muted); padding:10px;">No stocks currently pass all Tier-1 checks in ${d.current_month_label} — check Tier 2 below for seasonal setups waiting on a 2H technical flip.</div>`;
+        } else {
+          primeEl.innerHTML = primes.map(p => {
+            const all4Badge = p.all4_bullish ? '<span class="tag green">4-TF ALL BULL ✓</span>' : '';
+            const techTag = p.tech_score > 0 ? 'green' : 'amber';
+            return `
+              <div style="background:#080b11; border:1px solid #1e293b; border-left:4px solid var(--green); border-radius:5px; padding:10px 12px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:5px;">
+                  <span style="cursor:pointer;" onclick="selectCompany('${p.ticker}')">
+                    <strong style="color:var(--amber); font-size:14px;">${p.ticker}</strong>
+                    <span style="color:#e2e8f0;"> — ${(p.name || '').slice(0, 22)}</span>
+                  </span>
+                  <span>
+                    ${all4Badge}
+                    <span class="tag green" style="font-weight:700;">ACC SCORE ${p.accumulation_score}/99</span>
+                  </span>
+                </div>
+                <div style="display:flex; flex-wrap:wrap; gap:10px; font-size:11.5px; margin-bottom:5px;">
+                  <span>Spot: <strong style="color:#fff;">KES ${p.price_kes.toFixed(2)}</strong></span>
+                  <span>Target: <strong style="color:${(p.upside_pct || 0) >= 0 ? 'var(--green)' : 'var(--red)'};">${p.target_kes != null ? p.target_kes.toFixed(2) + ' (' + (p.upside_pct >= 0 ? '+' : '') + p.upside_pct + '%)' : 'After Breakout'}</strong></span>
+                  <span>Div Yield: <strong style="color:var(--green);">${p.div_yield_pct}%</strong></span>
+                  <span class="tag ${techTag}" style="margin:0;">5-TF: ${p.tech_score >= 0 ? '+' : ''}${p.tech_score}</span>
+                </div>
+                <div style="display:flex; flex-wrap:wrap; gap:10px; font-size:11px; color:var(--cyan); margin-bottom:5px;">
+                  <span>${p.cur_month}: <strong>${p.cur_avg_pct >= 0 ? '+' : ''}${p.cur_avg_pct}%</strong> (${Math.round(p.cur_win_rate_pct)}%W)</span>
+                  <span>→ ${p.next_month}: <strong style="color:var(--green);">${p.next_avg_pct >= 0 ? '+' : ''}${p.next_avg_pct}%</strong> (${Math.round(p.next_win_rate_pct)}%W)</span>
+                  <span>→ ${p.next2_month}: <strong>${p.next2_avg_pct >= 0 ? '+' : ''}${p.next2_avg_pct}%</strong> (${Math.round(p.next2_win_rate_pct)}%W)</span>
+                </div>
+                <div style="font-size:11px; color:#cbd5e1; margin-bottom:5px;">${p.reason}</div>
+                ${(() => {
+                  const st = p.aoi_stack || {};
+                  const parts = ['1W','1D','4H','2H'].filter(k => st[k]).map(k => `${k}: <strong>${Number(st[k].price).toFixed(2)}</strong>`);
+                  return parts.length ? `<div style="font-size:10.5px; color:#94a3b8; margin-bottom:5px;">4-TF AOI Stack: ${parts.join(' • ')}</div>` : '';
+                })()}
+                <div style="display:flex; justify-content:space-between; align-items:center; font-size:10.5px; color:var(--muted);">
+                  <span>Buy Zone: <strong style="color:var(--amber);">${p.buy_zone}</strong>${p.stop_loss ? ' | SL: ' + Number(p.stop_loss).toFixed(2) : ''}</span>
+                  <button class="btn btn-cyan" style="padding:2px 8px; font-size:10.5px;" onclick="selectCompany('${p.ticker}'); openTab('tab-analyst', document.querySelectorAll('.tab-btn')[0]);">Inspect →</button>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+
+        const watchTbl = document.getElementById('acc-watch-table');
+        const watches = d.watch_2h_picks || [];
+        if (!watches.length) {
+          watchTbl.innerHTML = '<tbody><tr><td style="padding:10px;color:var(--muted);">No Tier-2 watchlist setups for this month.</td></tr></tbody>';
+        } else {
+          watchTbl.innerHTML =
+            `<thead><tr><th>Ticker</th><th>Spot</th><th>Score</th><th>${d.current_month_label} Avg</th><th>${d.next_month_label} (Next)</th><th>5-TF Tech</th><th>Trigger Needed</th><th>Div%</th><th>Why Watch</th></tr></thead><tbody>` +
+            watches.map(w => `<tr style="cursor:pointer;" onclick="selectCompany('${w.ticker}')">
+              <td><strong style="color:var(--amber);">${w.ticker}</strong> <span style="color:var(--muted);font-size:10px;">${(w.name || '').slice(0, 15)}</span></td>
+              <td>KES ${w.price_kes.toFixed(2)}</td>
+              <td><strong style="color:var(--cyan);">${w.accumulation_score}</strong></td>
+              <td style="color:${w.cur_avg_pct >= 0 ? 'var(--green)' : 'var(--red)'};">${w.cur_avg_pct >= 0 ? '+' : ''}${w.cur_avg_pct}% (${Math.round(w.cur_win_rate_pct)}%W)</td>
+              <td style="color:var(--green);font-weight:700;">${w.next_avg_pct >= 0 ? '+' : ''}${w.next_avg_pct}% (${Math.round(w.next_win_rate_pct)}%W)</td>
+              <td style="color:${w.tech_score >= 0 ? 'var(--green)' : 'var(--red)'};">${w.tech_score >= 0 ? '+' : ''}${w.tech_score}</td>
+              <td style="color:var(--amber);font-size:10.5px;">${w.buy_zone}</td>
+              <td>${w.div_yield_pct}%</td>
+              <td style="font-size:10.5px;color:#cbd5e1;">${w.reason}</td>
+            </tr>`).join('') + '</tbody>';
+        }
+
+        const avoidEl = document.getElementById('acc-avoid-list');
+        const avoids = d.avoid_this_month || [];
+        avoidEl.innerHTML = avoids.length
+          ? avoids.map(a => `
+              <div style="background:#080b11; border:1px solid #1e293b; border-left:3px solid var(--red); border-radius:4px; padding:7px 9px; cursor:pointer;" onclick="selectCompany('${a.ticker}')">
+                <div style="display:flex; justify-content:space-between;">
+                  <span><strong style="color:var(--amber);">${a.ticker}</strong> — ${(a.name || '').slice(0, 20)} (KES ${a.price_kes.toFixed(2)})</span>
+                  <span style="color:var(--red); font-weight:700;">${a.cur_avg_pct.toFixed(1)}% (${Math.round(a.cur_win_rate_pct)}%W)</span>
+                </div>
+                <div style="color:var(--muted); font-size:10.5px; margin-top:3px;">${a.reason}</div>
+              </div>
+            `).join('')
+          : `<div style="color:var(--muted);">No major seasonal danger traps flagged in ${d.current_month_label}.</div>`;
+      } catch (e) {
+        console.error('Monthly accumulation load error:', e);
+      }
+    }
   </script>
 </body>
 </html>

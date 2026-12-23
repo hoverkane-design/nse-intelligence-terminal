@@ -65,7 +65,10 @@ def get_all_active_companies() -> Dict[str, Dict[str, Any]]:
                     try:
                         live_dps = float(str(m["dps"]).replace(",", ""))
                         if live_dps > 0:
+                            # TradingView trailing DPS already reflects total annual payouts (ordinary + special);
+                            # zero out hardcoded special_dps_kes[-1] so total DPS & yield are never double-counted.
                             comp["audited_7yr"]["dps_kes"][-1] = live_dps
+                            comp["audited_7yr"]["special_dps_kes"][-1] = 0.0
                     except Exception:
                         pass
         else:
@@ -234,16 +237,16 @@ def simulate_taylor_supply_chain_knock_on(
                 f"Rains shift grid mix from expensive diesel IPPs to cheap KenGen hydro + "
                 f"EPRA delta ({epra_diesel_delta_kes:+.1f} KES/L) lowers off-grid diesel generation cost."
             )
-        elif ticker in ("KAPC", "WTK"):
+        elif ticker in ("KAPC", "WTK", "LIMT"):
             impact_pct = round(rain_boost * 21.0 + epra_cut_boost * 3.0, 2)
             causal_chain = (
-                f"KMD West Rift rains ({rainfall_index_pct:.0f}% of normal) trigger heavy Nandi/Kericho green-leaf flush + "
+                f"KMD Rift/Highland rains ({rainfall_index_pct:.0f}% of normal) trigger heavy green-leaf tea flush + "
                 f"lower EPRA diesel cuts factory drying/Mombasa transport cost -> fuels Regular & Special Dividends."
             )
-        elif ticker in ("KUKZ", "SASN"):
+        elif ticker in ("KUKZ", "SASN", "EGAD", "AMAC"):
             impact_pct = round(rain_boost * 16.5 + epra_cut_boost * 2.5, 2)
             causal_chain = (
-                f"KMD East Rift/Murang'a rains ({rainfall_index_pct:.0f}%) fill earth dams (zero diesel irrigation cost) & boost Hass Avocado / Coffee sizing."
+                f"KMD East Rift/Kiambu/Murang'a rains ({rainfall_index_pct:.0f}%) lower estate irrigation cost & boost Coffee / Avocado / Agro-Processing crop volumes."
             )
         elif ticker == "SKL":
             impact_pct = round(rain_boost * 14.5 + epra_cut_boost * 4.2, 2)
@@ -309,8 +312,35 @@ def simulate_taylor_supply_chain_knock_on(
     return results
 
 
-_MARKET_NEWS_CACHE: Dict[str, Any] = {"ts": 0.0, "items": []}
+_MARKET_NEWS_CACHE: Dict[str, Any] = {"ts": 0.0, "fail_ts": 0.0, "items": []}
 _MARKET_NEWS_TTL_SEC = 300  # 5 minutes
+_MARKET_NEWS_OFFLINE_COOLDOWN_SEC = 60  # Avoid repeated network stalls while offline
+_MARKET_NEWS_DISK_CACHE = os.path.join(
+    os.path.dirname(os.path.dirname(__file__)), "data", "market_news_cache.json"
+)
+
+
+def _load_disk_news_cache() -> List[Dict[str, str]]:
+    if os.path.exists(_MARKET_NEWS_DISK_CACHE):
+        try:
+            with open(_MARKET_NEWS_DISK_CACHE, "r", encoding="utf-8") as f:
+                data = json.load(f)
+                if isinstance(data, list):
+                    return data
+                if isinstance(data, dict) and isinstance(data.get("items"), list):
+                    return data["items"]
+        except Exception:
+            pass
+    return []
+
+
+def _save_disk_news_cache(items: List[Dict[str, str]]) -> None:
+    try:
+        os.makedirs(os.path.dirname(_MARKET_NEWS_DISK_CACHE), exist_ok=True)
+        with open(_MARKET_NEWS_DISK_CACHE, "w", encoding="utf-8") as f:
+            json.dump({"cached_at": time.time(), "items": items}, f, indent=2)
+    except Exception:
+        pass
 
 _TICKER_KEYWORDS = [
     ("SCOM", ("safaricom", "m-pesa", "mpesa", "ethiopia telecom")),
@@ -350,6 +380,21 @@ _TICKER_KEYWORDS = [
     ("NMG", ("nation media", "daily nation")),
     ("SGL", ("standard group", "ktn")),
     ("CTUM", ("centum", "two rivers")),
+    ("QMRT", ("quickmart", "quick mart", "sokoni retail")),
+    ("SLAM", ("sanlam", "sanlam allianz")),
+    ("UMME", ("umeme", "uedcl")),
+    ("FTGH", ("flame tree", "roto tanks", "jojo tanks")),
+    ("NBV", ("nairobi business ventures", "delta international")),
+    ("SCAN", ("scangroup", "wpp scangroup")),
+    ("XPRS", ("express kenya",)),
+    ("LKL", ("longhorn publishers", "loho learning")),
+    ("UCHM", ("uchumi",)),
+    ("HAFR", ("home afrika", "migaa")),
+    ("OCH", ("olympia capital", "mather+platt")),
+    ("GLD", ("newgold", "gold etf")),
+    ("SMWF", ("satrix", "msci world etf")),
+    ("TRFC", ("trific", "trific reit")),
+    ("ALP", ("alp reit", "africa logistics properties")),
     ("NSE", ("nairobi securities exchange", "nse ", "cma ", "capital markets", "banking stocks", "basket fund")),
     ("BANKING", ("cbk", "central bank", "lenders", "shilling", "forex reserves", "interest rate", "npl", "banks")),
 ]
@@ -410,6 +455,10 @@ def fetch_live_kenyan_market_news(force: bool = False) -> List[Dict[str, str]]:
     now = time.time()
     if not force and _MARKET_NEWS_CACHE["items"] and (now - _MARKET_NEWS_CACHE["ts"]) < _MARKET_NEWS_TTL_SEC:
         return list(_MARKET_NEWS_CACHE["items"])
+    if not force and _MARKET_NEWS_CACHE["fail_ts"] and (now - _MARKET_NEWS_CACHE["fail_ts"]) < _MARKET_NEWS_OFFLINE_COOLDOWN_SEC:
+        cached_disk = _MARKET_NEWS_CACHE["items"] or _load_disk_news_cache()
+        if cached_disk:
+            return list(cached_disk)
 
     from concurrent.futures import ThreadPoolExecutor
     from bs4 import BeautifulSoup
@@ -566,7 +615,17 @@ def fetch_live_kenyan_market_news(force: bool = False) -> List[Dict[str, str]]:
 
     if result:
         _MARKET_NEWS_CACHE["ts"] = now
+        _MARKET_NEWS_CACHE["fail_ts"] = 0.0
         _MARKET_NEWS_CACHE["items"] = result
+        _save_disk_news_cache(result)
+        return result
+
+    # Offline / scrape failure fallback: return last cached articles from memory or disk
+    _MARKET_NEWS_CACHE["fail_ts"] = now
+    fallback = _MARKET_NEWS_CACHE["items"] or _load_disk_news_cache()
+    if fallback:
+        _MARKET_NEWS_CACHE["items"] = fallback
+        return list(fallback)
     return result
 
 

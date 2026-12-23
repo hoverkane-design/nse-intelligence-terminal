@@ -1,0 +1,8 @@
+ticker,name,sector,year,revenue_kes_b,net_profit_kes_b,operating_cash_flow_kes_b,eps_kes,dps_kes,special_dps_kes,total_dps_kes,directors_fees_kes_m,npl_ratio_pct,ocf_to_net_profit_ratio,payout_ratio_pct
+AMAC,Africa Mega Agricorp PLC,Agriculture,2019,0.06,0.008,0.01,0.62,0.0,0.0,0.0,2.5,0.0,0.0,0.0
+AMAC,Africa Mega Agricorp PLC,Agriculture,2020,0.05,-0.012,-0.01,-0.93,0.0,0.0,0.0,2.4,0.0,0.83,0.0
+AMAC,Africa Mega Agricorp PLC,Agriculture,2021,0.06,0.004,0.01,0.31,0.0,0.0,0.0,2.6,0.0,0.0,0.0
+AMAC,Africa Mega Agricorp PLC,Agriculture,2022,0.08,0.002,0.01,0.16,0.0,0.0,0.0,3.0,0.0,0.0,0.0
+AMAC,Africa Mega Agricorp PLC,Agriculture,2023,0.1,0.005,0.01,0.39,0.0,0.0,0.0,3.5,0.0,0.0,0.0
+AMAC,Africa Mega Agricorp PLC,Agriculture,2024,0.14,0.012,0.02,0.93,0.0,0.0,0.0,4.2,0.0,1.67,0.0
+AMAC,Africa Mega Agricorp PLC,Agriculture,2025,0.22,0.028,0.04,2.18,0.0,0.0,0.0,5.0,0.0,1.43,0.0

@@ -1,0 +1,8 @@
+ticker,name,sector,year,revenue_kes_b,net_profit_kes_b,operating_cash_flow_kes_b,eps_kes,dps_kes,special_dps_kes,total_dps_kes,directors_fees_kes_m,npl_ratio_pct,ocf_to_net_profit_ratio,payout_ratio_pct
+UMME,Umeme Ltd.,Energy & Power,2019,52.0,4.1,9.5,2.52,1.45,0.0,1.45,42.0,0.0,2.32,57.5
+UMME,Umeme Ltd.,Energy & Power,2020,54.5,1.5,8.2,0.92,0.42,0.0,0.42,40.0,0.0,5.47,45.7
+UMME,Umeme Ltd.,Energy & Power,2021,58.0,4.3,10.4,2.65,1.9,0.0,1.9,44.0,0.0,2.42,71.7
+UMME,Umeme Ltd.,Energy & Power,2022,61.2,4.9,11.2,3.02,2.2,0.0,2.2,46.0,0.0,2.29,72.8
+UMME,Umeme Ltd.,Energy & Power,2023,65.8,0.4,12.0,0.25,0.85,0.0,0.85,48.0,0.0,30.0,340.0
+UMME,Umeme Ltd.,Energy & Power,2024,68.4,2.8,14.5,1.72,2.1,0.0,2.1,50.0,0.0,5.18,122.1
+UMME,Umeme Ltd.,Energy & Power,2025,18.5,-2.7,16.0,-1.71,7.8,0.0,7.8,38.0,0.0,-5.93,0.0

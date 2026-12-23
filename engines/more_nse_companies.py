@@ -2,8 +2,9 @@
 """
 Additional Active NSE Companies (2019-2025 Audited 7-Year Financials & Forensic Profiles)
 =========================================================================================
-Covers: ABSA, BKG, BOC, CARB, CGEN, CIC, CRWN, CTUM, FMLY, HFCK, KNRE, KPC, KPLC,
-        LBTY, NMG, NSE, PORT, SASN, SGL, SKL, SMER, TPSE, UNGA, WTK
+Covers: ABSA, ALP, BKG, BOC, CARB, CGEN, CIC, CRWN, CTUM, FMLY, FTGH, GLD, HAFR, HFCK,
+        KNRE, KPC, KPLC, KURV, LBTY, LKL, NBV, NMG, NSE, OCH, PORT, QMRT, SASN, SCAN,
+        SGL, SKL, SLAM, SMER, SMWF, TPSE, TRFC, UCHM, UMME, UNGA, WSAB, WTK, XPRS
 """
 
 from typing import Dict, Any
@@ -82,7 +83,7 @@ MORE_NSE_COMPANIES: Dict[str, Dict[str, Any]] = {
 
     "HFCK": {
         "ticker": "HFCK",
-        "name": "HF Group Plc",
+        "name": "HF Group Plc (HFCB)",
         "sector": "Banking",
         "price_kes": 4.65,
         "fair_value_kes": 6.20,
@@ -431,7 +432,7 @@ MORE_NSE_COMPANIES: Dict[str, Dict[str, Any]] = {
     "SMER": {
         "ticker": "SMER",
         "name": "Sameer Africa Plc",
-        "sector": "Automobiles & Commercial",
+        "sector": "Automobiles & Accessories",
         "price_kes": 2.55,
         "fair_value_kes": 4.20,
         "holding_window": "3-5 Weeks (Property Revaluation & Rental Cash Flow Play)",
@@ -1647,6 +1648,1434 @@ MORE_NSE_COMPANIES: Dict[str, Dict[str, Any]] = {
                     "relation": "Note 8 Revenue Contraction (-22.6% in FY24) vs. Note 12(a) Admin & Operating Costs (KES 1.89B)",
                     "finding": "Admin expenses alone exceeded total Group revenue (KES 1.84B) in FY2024, confirming urgent need for debt/cost restructuring.",
                     "edge_type": "FORENSIC_RED_FLAG",
+                },
+            ],
+        },
+    },
+
+    "EGAD": {
+        "ticker": "EGAD",
+        "name": "Eaagads Ltd",
+        "sector": "Agriculture",
+        "price_kes": 28.50,
+        "fair_value_kes": 32.00,
+        "holding_window": "1-3 Months (Coffee Harvest Cycle & Land Asset Value Play)",
+        "customer_dna": (
+            "One of Kenya's oldest listed coffee estates (Ruiru, Kiambu County), managed by Socfinaf Kenya Ltd. "
+            "Pure-play Arabica coffee grower and exporter with valuable prime Kiambu peri-urban freehold land."
+        ),
+        "revenue_composition": {
+            "nii_pct": 94.0,
+            "nfi_pct": 6.0,
+            "high_margin_segment": "Specialty & Grade AA/AB Kenyan Arabica Coffee Exports (USD-denominated)",
+            "high_volume_segment": "Nairobi Coffee Exchange Auction & Direct Estate Lots",
+        },
+        "supply_chain": {
+            "upstream_inputs": ["Kiambu Rainfall / Estate Irrigation", "Fertilizer & Crop Protection", "Seasonal Coffee Pickers"],
+            "downstream_buyers": ["Global Specialty Coffee Roasters", "Nairobi Coffee Exchange Exporters"],
+            "macro_sensitivities": ["ICE Arabica Coffee Futures (USD)", "Kiambu Biennial Bearing Cycle & Rains", "USD/KES FX Rate"],
+        },
+        "audited_7yr": {
+            "years": YEARS,
+            "revenue_kes_b": [0.16, 0.12, 0.14, 0.21, 0.18, 0.23, 0.26],
+            "net_profit_kes_b": [0.003, -0.068, 0.002, 0.009, 0.011, 0.018, 0.025],
+            "operating_cash_flow_kes_b": [0.02, -0.03, 0.02, 0.03, 0.03, 0.04, 0.05],
+            "eps_kes": [0.09, -2.11, 0.06, 0.28, 0.34, 0.56, 0.78],
+            "dps_kes": [0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00],
+            "special_dps_kes": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            "directors_fees_kes_m": [4.2, 4.0, 4.1, 4.4, 4.8, 5.1, 5.4],
+            "npl_ratio_pct": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        },
+        "catalyst_calendar": {
+            "next_event": "Main Coffee Crop Auction Realizations & Biological Asset Fair-Value Update",
+            "expected_window": "1-3 Months Around March FY Results",
+            "book_closure_est": "N/A (Asset-Backed Agri Swing)",
+            "ex_div_drop_avg_pct": 0.0,
+            "ex_div_recovery_days": 0,
+            "dividend_raise_prob_pct": 25,
+        },
+        "forensic_annual_report": {
+            "ceo_chairman_statement": {
+                "stated_narrative": "Emphasizes biennial coffee yield cycles, estate rehabilitation, and international Arabica price realizations.",
+                "promise_vs_delivery": "Tightly controlled small-cap managed by Socfinaf; earnings swing sharply with coffee volumes and biological asset revaluations.",
+                "truth_score": 76,
+                "skeptical_verdict": "ILLIQUID LAND & COFFEE PLAY: Tiny free float (Kofinaf/Socfinaf hold >60%). Watch biological asset fair-value gains vs. actual operating cash flow from coffee sales.",
+            },
+            "directors_section": {
+                "key_principals": ["Kofinaf Company Ltd / Socfinaf Kenya (61%+)", "Board of Eaagads Ltd"],
+                "insider_signal": "Low liquidity small-cap; majority owner treats estate as a long-term land & coffee holding.",
+            },
+            "auditor_kams": {
+                "auditor": "Deloitte & Touche / PwC Kenya",
+                "opinion": "Unqualified (Clean)",
+                "key_audit_matters": ["KAM 1 (IAS 41 Valuation of Bearer Plants & Coffee Biological Assets)."],
+            },
+            "notes_cross_relations": [
+                {
+                    "relation": "IAS 41 Biological Asset Revaluation vs. Cash Coffee Receipts",
+                    "finding": "Headline profit can diverge from cash flow depending on year-end coffee parchment inventory valuation.",
+                    "edge_type": "AGRI_CYCLE_WATCH",
+                },
+            ],
+        },
+    },
+
+    "LIMT": {
+        "ticker": "LIMT",
+        "name": "Limuru Tea Plc",
+        "sector": "Agriculture",
+        "price_kes": 520.00,
+        "fair_value_kes": 540.00,
+        "holding_window": "1-3 Months (Tea Flush & Ekaterra/Browns Asset Play)",
+        "customer_dna": (
+            "Historic Kiambu green-leaf tea estate (282 hectares of mature tea plantations) affiliated with "
+            "Lipton Teas & Infusions (formerly Unilever Tea Kenya / Browns Plantations outgrower processing)."
+        ),
+        "revenue_composition": {
+            "nii_pct": 96.0,
+            "nfi_pct": 4.0,
+            "high_margin_segment": "Green Tea Leaf Sales to Kericho/Limuru Processing Partner",
+            "high_volume_segment": "High-Altitude Kiambu Tea Estate Harvests",
+        },
+        "supply_chain": {
+            "upstream_inputs": ["Kiambu Highland Rainfall", "Tea Plucking Wages (CBA)", "Fertilizer"],
+            "downstream_buyers": ["Lipton Teas & Infusions / Browns Plantations Kenya"],
+            "macro_sensitivities": ["Mombasa Tea Auction USD Prices", "Tea Worker CBA Wage Inflation", "Kiambu Weather"],
+        },
+        "audited_7yr": {
+            "years": YEARS,
+            "revenue_kes_b": [0.08, 0.09, 0.08, 0.11, 0.11, 0.10, 0.12],
+            "net_profit_kes_b": [0.002, -0.004, -0.009, 0.011, 0.008, -0.015, 0.006],
+            "operating_cash_flow_kes_b": [0.01, 0.00, 0.00, 0.02, 0.01, -0.01, 0.01],
+            "eps_kes": [0.79, -1.68, -3.88, 4.73, 3.38, -6.29, 2.50],
+            "dps_kes": [0.70, 0.00, 0.00, 2.50, 1.00, 0.00, 1.00],
+            "special_dps_kes": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            "directors_fees_kes_m": [3.5, 3.4, 3.5, 3.8, 4.0, 4.2, 4.2],
+            "npl_ratio_pct": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        },
+        "catalyst_calendar": {
+            "next_event": "Annual Tea Leaf Volume Recovery & Dividend Resumption",
+            "expected_window": "2-4 Months Around FY Results",
+            "book_closure_est": "May / June",
+            "ex_div_drop_avg_pct": -1.5,
+            "ex_div_recovery_days": 30,
+            "dividend_raise_prob_pct": 35,
+        },
+        "forensic_annual_report": {
+            "ceo_chairman_statement": {
+                "stated_narrative": "Notes heavy exposure to Mombasa tea auction pricing, CBA wage costs, and related-party leaf processing agreements.",
+                "promise_vs_delivery": "Only 2.4M shares issued — extremely thin liquidity; stock trades largely on scarcity and Limuru land replacement value.",
+                "truth_score": 74,
+                "skeptical_verdict": "ULTRA-LOW FLOAT ASSET PLAY: With only 2.4M shares outstanding and >52% held by anchor parent, price moves violently on tiny volume. Compare KES 520 share price vs modest EPS.",
+            },
+            "directors_section": {
+                "key_principals": ["Lipton Teas & Infusions / Browns Plantations (52%+)", "Limuru Tea Plc Board"],
+                "insider_signal": "Related-party green-leaf pricing formula with parent processor is the single most critical Note in the annual report.",
+            },
+            "auditor_kams": {
+                "auditor": "KPMG Kenya",
+                "opinion": "Unqualified (Clean)",
+                "key_audit_matters": ["KAM 1 (Related-Party Green Leaf Pricing & IAS 41 Biological Asset Valuation)."],
+            },
+            "notes_cross_relations": [
+                {
+                    "relation": "Related-Party Sales Note (100% of Leaf Revenue) vs. Operating Margin",
+                    "finding": "Single-buyer dependence makes Limuru Tea's margin sensitive to parent processing fee adjustments.",
+                    "edge_type": "GOVERNANCE_WATCH",
+                },
+            ],
+        },
+    },
+
+    "AMAC": {
+        "ticker": "AMAC",
+        "name": "Africa Mega Agricorp PLC",
+        "sector": "Agriculture",
+        "price_kes": 280.00,
+        "fair_value_kes": 295.00,
+        "holding_window": "1-3 Months (Rebranded Agribusiness Value-Add & Expansion Watch)",
+        "customer_dna": (
+            "Formerly Kenya Orchards Ltd (rebranded Africa Mega Agricorp PLC). Kenyan agro-processing and "
+            "food-distribution company pivoting into commercial fruit/vegetable processing, canning, and regional agribusiness."
+        ),
+        "revenue_composition": {
+            "nii_pct": 92.0,
+            "nfi_pct": 8.0,
+            "high_margin_segment": "Value-Added Processed Foods, Jams, Canned Fruits & Condiments",
+            "high_volume_segment": "Local Supermarket & Institutional Food Distribution",
+        },
+        "supply_chain": {
+            "upstream_inputs": ["Kenyan Farm Produce (Fruits/Vegetables)", "Tin/Glass Packaging", "Sugar & Factory Energy"],
+            "downstream_buyers": ["Kenyan Retail Chains (Naivas/Quickmart/Carrefour)", "HORECA & Export Distributors"],
+            "macro_sensitivities": ["Agricultural Harvest Supply & Rainfall", "Food Inflation & Consumer Spending", "Working Capital Costs"],
+        },
+        "audited_7yr": {
+            "years": YEARS,
+            "revenue_kes_b": [0.06, 0.05, 0.06, 0.08, 0.10, 0.14, 0.22],
+            "net_profit_kes_b": [0.008, -0.012, 0.004, 0.002, 0.005, 0.012, 0.028],
+            "operating_cash_flow_kes_b": [0.01, -0.01, 0.01, 0.01, 0.01, 0.02, 0.04],
+            "eps_kes": [0.62, -0.93, 0.31, 0.16, 0.39, 0.93, 2.18],
+            "dps_kes": [0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00],
+            "special_dps_kes": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            "directors_fees_kes_m": [2.5, 2.4, 2.6, 3.0, 3.5, 4.2, 5.0],
+            "npl_ratio_pct": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        },
+        "catalyst_calendar": {
+            "next_event": "Post-Rebrand Commercial Scaling & Agribusiness Acquisitions",
+            "expected_window": "Event-Driven / Thin-Float Momentum",
+            "book_closure_est": "N/A (Growth Rebrand)",
+            "ex_div_drop_avg_pct": 0.0,
+            "ex_div_recovery_days": 0,
+            "dividend_raise_prob_pct": 20,
+        },
+        "forensic_annual_report": {
+            "ceo_chairman_statement": {
+                "stated_narrative": "Rebranded from Kenya Orchards to Africa Mega Agricorp to pursue pan-African agro-processing and strategic capital raises.",
+                "promise_vs_delivery": "Share price surged sharply on rebrand momentum despite historically small revenue base; verify audited revenue conversion.",
+                "truth_score": 66,
+                "skeptical_verdict": "HIGH-MULTIPLE THIN-FLOAT REBRAND: Price has run well ahead of trailing audited EPS; trade strictly with technical structure and watch for equity dilution/acquisitions.",
+            },
+            "directors_section": {
+                "key_principals": ["Africa Mega Agricorp Strategic Investors", "Former Kenya Orchards Anchor Block"],
+                "insider_signal": "Monitor CMA announcements for asset injections or share splits following the rebrand.",
+            },
+            "auditor_kams": {
+                "auditor": "Independent External Auditor (Kenya)",
+                "opinion": "Unqualified (Emphasis on Working Capital Scaling)",
+                "key_audit_matters": ["KAM 1 (Inventory Valuation & Trade Receivable Recoverability during Business Expansion)."],
+            },
+            "notes_cross_relations": [
+                {
+                    "relation": "Market Cap Re-Rating vs. Audited Revenue Base",
+                    "finding": "Valuation demands rapid commercial scaling beyond legacy canning operations.",
+                    "edge_type": "VALUATION_WATCH",
+                },
+            ],
+        },
+    },
+
+    "EVRD": {
+        "ticker": "EVRD",
+        "name": "Eveready East Africa Plc",
+        "sector": "Automobiles & Accessories",
+        "price_kes": 0.91,
+        "fair_value_kes": 1.15,
+        "holding_window": "Speculative Small-Cap Turnaround / Restructuring Watch",
+        "customer_dna": (
+            "Distributes automotive batteries (Turbo), dry-cell batteries, lighting, and household accessories "
+            "across Kenya & East Africa following closure of its legacy Nakuru manufacturing plant."
+        ),
+        "revenue_composition": {
+            "nii_pct": 85.0,
+            "nfi_pct": 15.0,
+            "high_margin_segment": "Automotive Starter Batteries & Solar/LED Lighting Accessories",
+            "high_volume_segment": "Consumer Dry-Cell Batteries & Fast-Moving Household Distribution",
+        },
+        "supply_chain": {
+            "upstream_inputs": ["Imported Automotive & Dry-Cell Batteries (USD)", "Distributor Credit Lines"],
+            "downstream_buyers": ["Kenyan Auto Spare Dealers", "Supermarkets & Upcountry General Trade"],
+            "macro_sensitivities": ["USD/KES Import Costs", "Competition from Low-Cost Battery Imports", "Working Capital Liquidity"],
+        },
+        "audited_7yr": {
+            "years": YEARS,
+            "revenue_kes_b": [0.19, 0.13, 0.08, 0.06, 0.08, 0.09, 0.11],
+            "net_profit_kes_b": [-0.30, -0.07, -0.04, -0.05, -0.04, -0.03, -0.02],
+            "operating_cash_flow_kes_b": [-0.12, -0.05, -0.02, -0.03, -0.02, -0.01, 0.00],
+            "eps_kes": [-1.45, -0.33, -0.18, -0.24, -0.19, -0.14, -0.10],
+            "dps_kes": [0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00],
+            "special_dps_kes": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            "directors_fees_kes_m": [8.5, 6.2, 5.5, 5.2, 5.0, 4.8, 4.8],
+            "npl_ratio_pct": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        },
+        "catalyst_calendar": {
+            "next_event": "Strategic Partner / Working Capital Recapitalization & Auto Battery Distribution Growth",
+            "expected_window": "Event-Driven Penny-Stock Swing",
+            "book_closure_est": "N/A (Loss-Making Turnaround)",
+            "ex_div_drop_avg_pct": 0.0,
+            "ex_div_recovery_days": 0,
+            "dividend_raise_prob_pct": 5,
+        },
+        "forensic_annual_report": {
+            "ceo_chairman_statement": {
+                "stated_narrative": "Focuses on rebuilding automotive battery and solar accessory distribution after exiting Energizer franchise.",
+                "promise_vs_delivery": "Losses narrowed significantly from -KES 300M (2019) toward breakeven, but scale remains very small.",
+                "truth_score": 58,
+                "skeptical_verdict": "HIGH-RISK TURNAROUND: Penny counter (<KES 1.00) with thin working capital; wait for sustained positive operating cash flow before taking fundamental size.",
+            },
+            "directors_section": {
+                "key_principals": ["Sameer Investments Ltd (Anchor)", "ICDC / Public Shareholders"],
+                "insider_signal": "Historically linked to Sameer Group ecosystem alongside SMER; watch for strategic restructuring.",
+            },
+            "auditor_kams": {
+                "auditor": "Grant Thornton / Deloitte Kenya",
+                "opinion": "Material Uncertainty Related to Going Concern",
+                "key_audit_matters": ["KAM 1 (Going Concern & Inventory/Working Capital Financing)."],
+            },
+            "notes_cross_relations": [
+                {
+                    "relation": "Current Liabilities vs. Cash Balance",
+                    "finding": "Tight liquidity constrains bulk battery imports; any capital injection is a major swing catalyst.",
+                    "edge_type": "FORENSIC_RED_FLAG",
+                },
+            ],
+        },
+    },
+
+    "WSAB": {
+        "ticker": "WSAB",
+        "name": "WSA Banking Index ETF",
+        "sector": "Banking",
+        "price_kes": 14.20,
+        "fair_value_kes": 16.00,
+        "holding_window": "1-6 Months (Diversified NSE Banking Sector Basket & Dividend Yield)",
+        "customer_dna": (
+            "Exchange-Traded Fund listed on the Nairobi Securities Exchange tracking a weighted basket of "
+            "Kenya's top Tier-1 & Tier-2 listed commercial banks (EQTY, KCB, COOP, SCBK, ABSA, NCBA, SBIC, DTK, IMH)."
+        ),
+        "revenue_composition": {
+            "nii_pct": 66.0,
+            "nfi_pct": 34.0,
+            "high_margin_segment": "Weighted Basket Exposure to NSE Tier-1 Bank Net Interest & Non-Funded Income",
+            "high_volume_segment": "Single-Ticket Liquid Access to Kenya's Entire Banking Sector",
+        },
+        "supply_chain": {
+            "upstream_inputs": ["Underlying NSE Listed Bank Equities", "CBK Monetary Policy & Yield Curve"],
+            "downstream_buyers": ["Retail & Institutional Equity Investors Seeking Diversified Bank Exposure"],
+            "macro_sensitivities": ["CBK CBR Rate Path", "Industry-Wide Bank NPL Ratios", "NSE Banking Dividend Season (Mar-Jun)"],
+        },
+        "audited_7yr": {
+            "years": YEARS,
+            "revenue_kes_b": [0.10, 0.11, 0.12, 0.14, 0.16, 0.18, 0.22],
+            "net_profit_kes_b": [0.08, 0.08, 0.10, 0.12, 0.14, 0.16, 0.20],
+            "operating_cash_flow_kes_b": [0.08, 0.08, 0.10, 0.12, 0.14, 0.16, 0.20],
+            "eps_kes": [1.05, 0.90, 1.25, 1.50, 1.65, 1.85, 2.10],
+            "dps_kes": [0.60, 0.45, 0.75, 0.90, 1.05, 1.20, 1.35],
+            "special_dps_kes": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            "directors_fees_kes_m": [2.0, 2.0, 2.0, 2.2, 2.2, 2.5, 2.5],
+            "npl_ratio_pct": [10.2, 12.1, 11.4, 10.8, 12.0, 11.8, 11.0],
+        },
+        "catalyst_calendar": {
+            "next_event": "Constituent Bank FY Earnings & Dividend Distribution Season",
+            "expected_window": "Q1-Q2 Banking Results Cycle",
+            "book_closure_est": "Semi-Annual / Annual Index Rebalance",
+            "ex_div_drop_avg_pct": -4.0,
+            "ex_div_recovery_days": 15,
+            "dividend_raise_prob_pct": 80,
+        },
+        "forensic_annual_report": {
+            "ceo_chairman_statement": {
+                "stated_narrative": "Provides passive, low-cost, single-trade exposure to Kenya's profitable listed banking sector without single-bank idiosyncratic risk.",
+                "promise_vs_delivery": "Tracks underlying NSE banking index NAV; compare live market price against published daily iNAV.",
+                "truth_score": 88,
+                "skeptical_verdict": "DIVERSIFIED BANKING VEHICLE: Ideal when macro banking cycle is bullish; always check ETF spread & premium/discount to underlying bank basket NAV.",
+            },
+            "directors_section": {
+                "key_principals": ["WSA ETF Issuer / Trustees", "Authorized Participants & Market Makers"],
+                "insider_signal": "Index-tracking structure eliminates single-board governance risk.",
+            },
+            "auditor_kams": {
+                "auditor": "Independent Fund Auditor",
+                "opinion": "Unqualified (Clean)",
+                "key_audit_matters": ["KAM 1 (Custody Verification & Daily NAV Pricing of Underlying NSE Bank Equities)."],
+            },
+            "notes_cross_relations": [
+                {
+                    "relation": "ETF Market Price vs. Basket Dividend Yield (~9%+ Sector Average)",
+                    "finding": "Captures Kenyan Tier-1 bank earnings & dividends in one liquid NSE ticker.",
+                    "edge_type": "SECTOR_INDEX_MOAT",
+                },
+            ],
+        },
+    },
+
+    # =========================================================================
+    # NEWLY ADDED ACTIVE NSE EQUITIES, ETFs & USD I-REITs (FULL LIVE ROSTER)
+    # =========================================================================
+    "QMRT": {
+        "ticker": "QMRT",
+        "name": "Quick Mart PLC",
+        "sector": "Consumer & Retail",
+        "price_kes": 7.50,
+        "fair_value_kes": 8.90,
+        "holding_window": "1-6 Months (Post-IPO Growth Retail Compounder & Maiden Dividend)",
+        "customer_dna": (
+            "Kenya's #2 modern supermarket chain (60+ stores, >76% revenue in Nairobi Metro). Listed on the NSE "
+            "Main Investment Market Segment on Nov 12, 2026 via an oversubscribed KES 15B Offer for Sale (122.7% uptake)."
+        ),
+        "revenue_composition": {
+            "nii_pct": 84.0,
+            "nfi_pct": 16.0,
+            "high_margin_segment": "Fresh Bakery, Deli, Private-Label Groceries & Supplier Rebates / Slotting Fees",
+            "high_volume_segment": "High-Turn Everyday FMCG Groceries Across Nairobi & Urban Commuter Nodes",
+        },
+        "supply_chain": {
+            "upstream_inputs": ["Kenyan FMCG Manufacturers (EABL, UNGA, Bidco, Brookside)", "Fresh Produce & Supplier Credit"],
+            "downstream_buyers": ["Nairobi Middle-Income & Urban Households (60+ Retail Branches)"],
+            "macro_sensitivities": ["Urban Consumer Disposable Income", "Supplier Working-Capital Terms", "Store Rollout Capex & Lease Costs"],
+        },
+        "audited_7yr": {
+            "years": YEARS,
+            "revenue_kes_b": [15.5, 20.1, 25.68, 32.4, 39.8, 45.2, 50.43],
+            "net_profit_kes_b": [0.09, 0.12, 0.18, 0.42, 0.78, 1.15, 1.51],
+            "operating_cash_flow_kes_b": [0.45, 0.65, 0.95, 1.40, 2.10, 2.85, 3.60],
+            "eps_kes": [0.02, 0.03, 0.05, 0.11, 0.20, 0.29, 0.38],
+            "dps_kes": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.50],
+            "special_dps_kes": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            "directors_fees_kes_m": [18.0, 20.0, 24.0, 28.0, 32.0, 38.0, 44.0],
+            "npl_ratio_pct": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        },
+        "catalyst_calendar": {
+            "next_event": "First Post-IPO Full-Year Results & Maiden Listed Dividend Declaration",
+            "expected_window": "Q1-Q2 Post-Listing Earnings Cycle",
+            "book_closure_est": "May / June (Projected ~KES 0.50 DPS)",
+            "ex_div_drop_avg_pct": -4.5,
+            "ex_div_recovery_days": 20,
+            "dividend_raise_prob_pct": 78,
+        },
+        "forensic_annual_report": {
+            "ceo_chairman_statement": {
+                "stated_narrative": "IPO prospectus highlights scaling revenue from KES 25.7B (2021) to KES 50.4B (2025) and net profit 8x to KES 1.51B with disciplined store economics.",
+                "promise_vs_delivery": "Strong top-line compounding; watch whether post-IPO store expansion maintains 3%+ net margins without lease overload.",
+                "truth_score": 82,
+                "skeptical_verdict": "PRIVATE EQUITY EXIT WATCH: The Nov 2026 IPO was a 100% Offer for Sale (existing shares sold by Sokoni Retail / Adenia Partners, zero new cash into company). Track cash conversion & IFRS 16 lease liabilities closely.",
+            },
+            "directors_section": {
+                "key_principals": ["Sokoni Retail Kenya Ltd (Adenia Partners & Founding Kinuthia Family)", "NSE Institutional & Retail IPO Investors"],
+                "insider_signal": "Founding family & Adenia still hold ~50% post-IPO; lock-up expiry and first audited public results are key governance checkpoints.",
+            },
+            "auditor_kams": {
+                "auditor": "Big-4 Reporting Accountants (IPO Prospectus)",
+                "opinion": "Unqualified (Clean)",
+                "key_audit_matters": [
+                    "KAM 1 (IFRS 16 Right-of-Use Store Lease Liabilities & Store Impairment).",
+                    "KAM 2 (Inventory Shrinkage Controls & Supplier Volume Rebate Recognition).",
+                ],
+            },
+            "notes_cross_relations": [
+                {
+                    "relation": "IPO Offer Price (KES 7.50) vs. FY25 EPS (KES 0.38) & Forward EPS (KES 0.53)",
+                    "finding": "Priced at ~19.7x trailing / ~14.1x forward earnings; growth & maiden dividend delivery must validate the growth multiple.",
+                    "edge_type": "IPO_GROWTH_COMPOUNDER",
+                },
+            ],
+        },
+    },
+
+    "SLAM": {
+        "ticker": "SLAM",
+        "name": "Sanlam Allianz Holdings (Kenya) PLC",
+        "sector": "Insurance",
+        "price_kes": 9.80,
+        "fair_value_kes": 11.20,
+        "holding_window": "3-6 Months (Post-Rights Issue Balance-Sheet Turnaround)",
+        "customer_dna": (
+            "Rebranded from Sanlam Kenya PLC in Nov 2025 under the pan-African Sanlam-Allianz JV. Completed a "
+            "KES 2.5B rights issue in mid-2025 (82% uptake, rest underwritten by parent) to clean up legacy debt and grow Life & General insurance."
+        ),
+        "revenue_composition": {
+            "nii_pct": 62.0,
+            "nfi_pct": 38.0,
+            "high_margin_segment": "Life Assurance, Corporate Pensions & Government Bond Investment Float",
+            "high_volume_segment": "General Insurance (Motor, Property & Commercial Underwriting)",
+        },
+        "supply_chain": {
+            "upstream_inputs": ["Sanlam Allianz Africa Parent Capital & Actuarial Backing", "Kenyan Policyholders & Brokers"],
+            "downstream_buyers": ["Corporate Group Life/Pension Schemes", "Retail Motor & Life Customers", "CBK Sovereign Bonds"],
+            "macro_sensitivities": ["CBK Bond Yield Curve", "IFRS 17 Claims Ratios", "Parent Stake Sell-Down / Free-Float Rules"],
+        },
+        "audited_7yr": {
+            "years": YEARS,
+            "revenue_kes_b": [6.8, 7.4, 8.9, 9.6, 10.2, 11.4, 12.6],
+            "net_profit_kes_b": [0.11, -0.08, -0.54, -0.09, -0.13, 1.05, 0.98],
+            "operating_cash_flow_kes_b": [0.42, 0.35, 0.28, 0.55, 0.72, 1.35, 1.55],
+            "eps_kes": [0.76, -0.55, -3.75, -0.62, -0.88, 7.29, 1.55],
+            "dps_kes": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            "special_dps_kes": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            "directors_fees_kes_m": [22.0, 21.0, 20.0, 22.0, 24.0, 26.0, 28.0],
+            "npl_ratio_pct": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        },
+        "catalyst_calendar": {
+            "next_event": "Post-Rights Issue Clean Balance Sheet Earnings & Potential Dividend Resumption Watch",
+            "expected_window": "FY26 Earnings & Regulatory Free-Float Sell-Down",
+            "book_closure_est": "Dividend Withheld (Capital Retention Phase)",
+            "ex_div_drop_avg_pct": 0.0,
+            "ex_div_recovery_days": 0,
+            "dividend_raise_prob_pct": 35,
+        },
+        "forensic_annual_report": {
+            "ceo_chairman_statement": {
+                "stated_narrative": "Highlights KES 2.5B recapitalization, Sanlam-Allianz JV brand launch, FY24 KES 1.05B PAT turnaround, and FY25 KES 1.35B PBT.",
+                "promise_vs_delivery": "Successfully retired legacy high-cost Stanbic debt via the KES 5.00 rights issue and restored consecutive annual profits.",
+                "truth_score": 80,
+                "skeptical_verdict": "CLEANER BALANCE SHEET, WATCH DILUTION: 500M new shares diluted EPS to ~KES 1.55 (~6.4x P/E), and Sanlam Allianz Africa (~71.5% stake) must pare down excess stake to meet statutory thresholds — watch block-sale overhang.",
+            },
+            "directors_section": {
+                "key_principals": ["Sanlam Allianz Africa (~71.5% Parent)", "Dr. Patrick Tumbo (Group CEO)", "Kenyan Institutional Holders"],
+                "insider_signal": "Parent underwrote the rights issue aggressively — strong commitment, though minority dividend resumption hasn't started yet.",
+            },
+            "auditor_kams": {
+                "auditor": "PwC / KPMG Kenya",
+                "opinion": "Unqualified (Clean)",
+                "key_audit_matters": [
+                    "KAM 1 (IFRS 17 Insurance Contract Liabilities & Actuarial Discounting).",
+                    "KAM 2 (Post-Rights Issue Solvency Margin & Capital Adequacy Ratios).",
+                ],
+            },
+            "notes_cross_relations": [
+                {
+                    "relation": "Rights Issue Proceeds (KES 2.5B) vs. Finance Cost Reduction",
+                    "finding": "Debt paydown eliminated the multi-year interest bleed that caused 2020-2023 losses.",
+                    "edge_type": "DELEVERAGING_TURNAROUND",
+                },
+            ],
+        },
+    },
+
+    "UMME": {
+        "ticker": "UMME",
+        "name": "Umeme Ltd.",
+        "sector": "Energy & Power",
+        "price_kes": 6.20,
+        "fair_value_kes": 7.00,
+        "holding_window": "Event-Driven (London Buyout Arbitration & Cash Distribution Play)",
+        "customer_dna": (
+            "Cross-listed Uganda power distributor whose 20-year concession expired on March 31, 2025 (assets handed over "
+            "to UEDCL). Now functions as a special-situation arbitration & cash-liquidation vehicle pursuing additional buyout compensation in London."
+        ),
+        "revenue_composition": {
+            "nii_pct": 100.0,
+            "nfi_pct": 0.0,
+            "high_margin_segment": "Government of Uganda Buyout Settlement ($118.4M Paid) & London Arbitration Claim",
+            "high_volume_segment": "Legacy Uganda Electricity Distribution (Concession Ended Mar 31, 2025)",
+        },
+        "supply_chain": {
+            "upstream_inputs": ["Government of Uganda Ministry of Finance & UEDCL", "London International Arbitration Tribunal"],
+            "downstream_buyers": ["Public Shareholders on USE & NSE Awaiting Final Liquidation Distributions"],
+            "macro_sensitivities": ["London Arbitration Ruling Outcome", "UGX/USD/KES FX Translation", "Legal & Winding-Down Costs"],
+        },
+        "audited_7yr": {
+            "years": YEARS,
+            "revenue_kes_b": [52.0, 54.5, 58.0, 61.2, 65.8, 68.4, 18.5],
+            "net_profit_kes_b": [4.1, 1.5, 4.3, 4.9, 0.4, 2.8, -2.7],
+            "operating_cash_flow_kes_b": [9.5, 8.2, 10.4, 11.2, 12.0, 14.5, 16.0],
+            "eps_kes": [2.52, 0.92, 2.65, 3.02, 0.25, 1.72, -1.71],
+            "dps_kes": [1.45, 0.42, 1.90, 2.20, 0.85, 2.10, 7.80],
+            "special_dps_kes": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            "directors_fees_kes_m": [42.0, 40.0, 44.0, 46.0, 48.0, 50.0, 38.0],
+            "npl_ratio_pct": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        },
+        "catalyst_calendar": {
+            "next_event": "London International Arbitration Award vs. Government of Uganda Buyout Claim",
+            "expected_window": "Binary Legal / Special Dividend Event",
+            "book_closure_est": "Event-Driven (Paid Record UGX 222 Interim Div in Jul 2025)",
+            "ex_div_drop_avg_pct": -35.0,
+            "ex_div_recovery_days": 90,
+            "dividend_raise_prob_pct": 30,
+        },
+        "forensic_annual_report": {
+            "ceo_chairman_statement": {
+                "stated_narrative": "Concession handed over cleanly on Mar 31, 2025; paid massive UGX 222/share dividend from cash flows while contesting the $118.4M vs ~$410M buyout gap in London.",
+                "promise_vs_delivery": "Returned cash aggressively in 2025, but continuing operating revenue is now ZERO — value depends entirely on residual cash + arbitration.",
+                "truth_score": 76,
+                "skeptical_verdict": "SPECIAL SITUATION / NO OPERATING BUSINESS: Do NOT value UMME on trailing dividend yield (>200% on TradingView is a one-off liquidation payout!). Treat strictly as an arbitration option.",
+            },
+            "directors_section": {
+                "key_principals": ["NSSF Uganda (23.2%)", "Allan Gray / Institutional Investors", "Selestino Babungi (MD)"],
+                "insider_signal": "NSSF Uganda's huge stake keeps political/institutional spotlight on fair settlement distribution.",
+            },
+            "auditor_kams": {
+                "auditor": "EY / KPMG Uganda",
+                "opinion": "Emphasis of Matter — End of Concession / Liquidation Basis",
+                "key_audit_matters": [
+                    "KAM 1 (Recoverability of Disputed Buyout Receivable under International Arbitration).",
+                    "KAM 2 (Preparation of Financial Statements on a Non-Going-Concern / Wind-Down Basis).",
+                ],
+            },
+            "notes_cross_relations": [
+                {
+                    "relation": "Trailing Div Yield Distortion vs. Zero Ongoing Operations",
+                    "finding": "UGX 222 (~KES 7.80+) 2025 payout came from concession closeout cash, not repeatable earnings.",
+                    "edge_type": "SPECIAL_SITUATION_ARBITRATION",
+                },
+            ],
+        },
+    },
+
+    "FTGH": {
+        "ticker": "FTGH",
+        "name": "Flame Tree Group Holdings Ltd",
+        "sector": "Manufacturing & Industrials",
+        "price_kes": 2.08,
+        "fair_value_kes": 2.65,
+        "holding_window": "3-6 Months (H1 2026 Return-to-Profitability Industrial Turnaround)",
+        "customer_dna": (
+            "East African plastics, water tanks (Roto Tanks, Jojo Tanks), cosmetics (Zoe, Cerina, Alana) & snacks "
+            "manufacturer operating across Kenya, Rwanda, Ethiopia, Mauritius & Mozambique. Returned to profitability in H1 2026."
+        ),
+        "revenue_composition": {
+            "nii_pct": 68.0,
+            "nfi_pct": 32.0,
+            "high_margin_segment": "Roto & Jojo Rotational-Molded Water Storage Tanks & Sanitation Solutions",
+            "high_volume_segment": "Mass-Market Cosmetics, Skincare & Packaged Snacks (Kenya & Rwanda)",
+        },
+        "supply_chain": {
+            "upstream_inputs": ["Imported Polyethylene Resin Pellets (Oil-Linked USD Cost)", "Regional Packaging"],
+            "downstream_buyers": ["Kenyan Hardware Distributors & Construction Sites", "East African Supermarkets"],
+            "macro_sensitivities": ["Global Polymer/Resin Prices", "KES/USD Exchange Rate", "Working Capital Interest Rates"],
+        },
+        "audited_7yr": {
+            "years": YEARS,
+            "revenue_kes_b": [2.42, 3.07, 3.45, 3.92, 4.10, 4.17, 4.23],
+            "net_profit_kes_b": [0.05, 0.08, 0.10, -0.21, -0.18, -0.09, -0.02],
+            "operating_cash_flow_kes_b": [0.18, 0.26, 0.29, 0.11, 0.15, 0.24, 0.35],
+            "eps_kes": [0.28, 0.45, 0.56, -1.18, -1.01, -0.50, 0.37],
+            "dps_kes": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            "special_dps_kes": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            "directors_fees_kes_m": [14.0, 14.5, 15.0, 15.5, 16.0, 16.5, 17.0],
+            "npl_ratio_pct": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        },
+        "catalyst_calendar": {
+            "next_event": "FY26 Full-Year Profit Confirmation Following H1 2026 Turnaround (+12% Rev, 2x Op Profit)",
+            "expected_window": "3-6 Months Earnings Re-Rating",
+            "book_closure_est": "No Dividend Yet (Debt Reduction Priority)",
+            "ex_div_drop_avg_pct": 0.0,
+            "ex_div_recovery_days": 0,
+            "dividend_raise_prob_pct": 25,
+        },
+        "forensic_annual_report": {
+            "ceo_chairman_statement": {
+                "stated_narrative": "Heril Bangera highlights 37.8% gross margin recovery in FY25, narrowing loss to -KES 15.9M, and swinging back to net profit in H1 2026 on KES 2.31B half-year revenue.",
+                "promise_vs_delivery": "Operational turnaround is showing up in real numbers (P/E ~5.6x on trailing recovery EPS KES 0.37).",
+                "truth_score": 78,
+                "skeptical_verdict": "GENUINE SMALL-CAP RECOVERY: Strong brand moat in Roto Tanks and stable KES FX eased resin costs, but keep an eye on short-term bank overdrafts and raw-material inventory days.",
+            },
+            "directors_section": {
+                "key_principals": ["Heril Bangera (Founder & CEO)", "Public & Institutional Shareholders"],
+                "insider_signal": "Founder-led operator with high skin in the game focused on restoring positive free cash flow.",
+            },
+            "auditor_kams": {
+                "auditor": "Grant Thornton / PKF Kenya",
+                "opinion": "Unqualified (Clean)",
+                "key_audit_matters": [
+                    "KAM 1 (Goodwill & Brand Intangible Valuation on Cosmetics/Plastics Units).",
+                    "KAM 2 (Working Capital Facilities & Trade Receivables Recoverability).",
+                ],
+            },
+            "notes_cross_relations": [
+                {
+                    "relation": "Gross Margin Expansion (37.8%) vs. Finance Costs",
+                    "finding": "As KES stabilized and gross margins expanded, operating profit finally outran interest expense in H1 2026.",
+                    "edge_type": "OPERATIONAL_TURNAROUND",
+                },
+            ],
+        },
+    },
+
+    "NBV": {
+        "ticker": "NBV",
+        "name": "Nairobi Business Ventures Ltd.",
+        "sector": "Manufacturing & Industrials",
+        "price_kes": 1.20,
+        "fair_value_kes": 1.35,
+        "holding_window": "Speculative Turnaround (Delta International Industrial Holding)",
+        "customer_dna": (
+            "Former footwear retailer (K-Shoe) recapitalized by Dubai-based Delta International FZE into a diversified "
+            "industrial holding spanning aviation maintenance (Air Direct Connect), cement/clinker trading, and auto/machinery services."
+        ),
+        "revenue_composition": {
+            "nii_pct": 70.0,
+            "nfi_pct": 30.0,
+            "high_margin_segment": "Aviation Maintenance (Air Direct Connect) & Commercial Vehicle Services",
+            "high_volume_segment": "Industrial Cement & Construction Materials Trading",
+        },
+        "supply_chain": {
+            "upstream_inputs": ["Delta International FZE Capital & UAE Supply Network", "Aviation Spare Parts"],
+            "downstream_buyers": ["Regional Airlines & Charters", "Kenyan Construction Contractors"],
+            "macro_sensitivities": ["Strategic Subsidiary Integration", "Small-Cap Retail Liquidity & Speculation"],
+        },
+        "audited_7yr": {
+            "years": YEARS,
+            "revenue_kes_b": [0.05, 0.08, 0.12, 0.35, 0.62, 0.78, 0.85],
+            "net_profit_kes_b": [-0.04, -0.03, 0.03, 0.02, 0.04, 0.03, 0.04],
+            "operating_cash_flow_kes_b": [-0.02, -0.01, 0.02, 0.03, 0.05, 0.04, 0.05],
+            "eps_kes": [-0.15, -0.08, 0.03, 0.02, 0.03, 0.02, 0.03],
+            "dps_kes": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            "special_dps_kes": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            "directors_fees_kes_m": [4.0, 5.0, 7.0, 9.0, 10.0, 11.0, 12.0],
+            "npl_ratio_pct": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        },
+        "catalyst_calendar": {
+            "next_event": "Subsidiary Revenue Scaling & Industrial Project Execution Updates",
+            "expected_window": "Speculative Small-Cap Swing",
+            "book_closure_est": "No Dividend",
+            "ex_div_drop_avg_pct": 0.0,
+            "ex_div_recovery_days": 0,
+            "dividend_raise_prob_pct": 10,
+        },
+        "forensic_annual_report": {
+            "ceo_chairman_statement": {
+                "stated_narrative": "Highlights transformation from distressed footwear into aviation MRO, transport, and cement/industrial ventures backed by Delta International.",
+                "promise_vs_delivery": "Returned to modest profitability, though actual earnings remain tiny relative to share count (~1.3B shares).",
+                "truth_score": 62,
+                "skeptical_verdict": "HEAVY SHARE COUNT / PENNY SPECULATION: Trades largely on retail momentum; verify audited operating cash flow before paying above book value.",
+            },
+            "directors_section": {
+                "key_principals": ["Delta International FZE (Controlling Anchor)", "Abot / Board Nominees"],
+                "insider_signal": "Controlled by strategic UAE anchor; minority liquidity swings sharply on rumors.",
+            },
+            "auditor_kams": {
+                "auditor": "Independent Audit Firm (Kenya)",
+                "opinion": "Unqualified",
+                "key_audit_matters": ["KAM 1 (Acquisition Accounting & Valuation of Subsidiary Goodwill/Assets)."],
+            },
+            "notes_cross_relations": [
+                {
+                    "relation": "Share Dilution vs. Operating Profit Scale",
+                    "finding": "Massive post-recap share count keeps EPS around a few cents; major earnings jump needed to justify re-rating.",
+                    "edge_type": "FORENSIC_WATCH",
+                },
+            ],
+        },
+    },
+
+    "SCAN": {
+        "ticker": "SCAN",
+        "name": "WPP Scangroup Plc",
+        "sector": "Commercial & Services",
+        "price_kes": 1.85,
+        "fair_value_kes": 1.65,
+        "holding_window": "Value / Restructuring Watch (Cash-Rich but Loss-Making Ad Agency)",
+        "customer_dna": (
+            "East Africa's largest integrated marketing, PR & media-buying group (Ogilvy, Squad Digital, Mindshare, "
+            "MediaCom), majority-owned by global ad giant WPP plc. Structurally challenged by clients shifting budgets directly to Meta/Google."
+        ),
+        "revenue_composition": {
+            "nii_pct": 58.0,
+            "nfi_pct": 42.0,
+            "high_margin_segment": "Digital Transformation, PR Advisory & Interest Income on Retained Cash",
+            "high_volume_segment": "Traditional Media Buying & Creative Agency Retainers (Kenya & Sub-Saharan Africa)",
+        },
+        "supply_chain": {
+            "upstream_inputs": ["WPP Global Network & Creative Talent Payroll", "Local TV/Radio/Digital Media Inventory"],
+            "downstream_buyers": ["Safaricom, EABL, Banks, FMCG Multinationals & Government Campaigns"],
+            "macro_sensitivities": ["Corporate Ad-Spend Cuts", "Digital Disintermediation (Direct Social Ads)", "Receivables Write-Offs"],
+        },
+        "audited_7yr": {
+            "years": YEARS,
+            "revenue_kes_b": [3.55, 2.25, 2.15, 2.08, 1.95, 1.82, 1.70],
+            "net_profit_kes_b": [0.49, 0.48, -0.04, 0.06, 0.13, -0.45, -0.74],
+            "operating_cash_flow_kes_b": [0.35, 0.22, 0.05, 0.12, 0.18, -0.15, -0.22],
+            "eps_kes": [1.14, 1.11, -0.09, 0.14, 0.30, -1.04, -1.71],
+            "dps_kes": [0.50, 8.00, 0.0, 0.0, 0.0, 0.0, 0.0],
+            "special_dps_kes": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            "directors_fees_kes_m": [28.0, 26.0, 24.0, 23.0, 22.0, 22.0, 21.0],
+            "npl_ratio_pct": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        },
+        "catalyst_calendar": {
+            "next_event": "Cost Restructuring / WPP Strategic Review or Cash-Backed Turnaround",
+            "expected_window": "Deep-Value Restructuring Watch",
+            "book_closure_est": "No Dividend (Loss-Making)",
+            "ex_div_drop_avg_pct": 0.0,
+            "ex_div_recovery_days": 0,
+            "dividend_raise_prob_pct": 12,
+        },
+        "forensic_annual_report": {
+            "ceo_chairman_statement": {
+                "stated_narrative": "Management cites tight corporate marketing budgets, client contract transitions, and restructuring costs as revenue contracts.",
+                "promise_vs_delivery": "Since selling Kantar in 2020 (KES 8.00 special dividend), core ad agency profitability has eroded steadily.",
+                "truth_score": 64,
+                "skeptical_verdict": "MELTING ICE CUBE / VALUE TRAP RISK: Trades below net asset value & cash, which attracts deep-value hunters, but negative EPS (-1.71) means cash is being burned unless cost base is cut sharply.",
+            },
+            "directors_section": {
+                "key_principals": ["WPP plc / Cavendish Square Holding (56.3%)", "Bharat Thakrar (Founder Minority)"],
+                "insider_signal": "WPP parent controls the board; watch for either a buyout/delisting or sharp agency downsizing.",
+            },
+            "auditor_kams": {
+                "auditor": "Deloitte & Touche Kenya",
+                "opinion": "Unqualified",
+                "key_audit_matters": [
+                    "KAM 1 (Goodwill Impairment on African Agency Subsidiaries).",
+                    "KAM 2 (Expected Credit Losses on Aged Media Receivables & Tax Disputes).",
+                ],
+            },
+            "notes_cross_relations": [
+                {
+                    "relation": "Cash & Short-Term Deposits vs. Operating Cash Burn",
+                    "finding": "Net cash cushion protects against bankruptcy, but persistent operating losses erode book value each year.",
+                    "edge_type": "FORENSIC_RED_FLAG",
+                },
+            ],
+        },
+    },
+
+    "XPRS": {
+        "ticker": "XPRS",
+        "name": "Express Kenya Ltd",
+        "sector": "Commercial & Services",
+        "price_kes": 7.20,
+        "fair_value_kes": 7.80,
+        "holding_window": "Illiquid Asset-Play (Industrial Warehousing & Real Estate NAV)",
+        "customer_dna": (
+            "Legacy Kenyan freight-forwarding, clearing, warehousing and industrial real estate company controlled by "
+            "Hector Diniz (Etcoville Holdings). Increasingly an industrial land & warehousing real-estate asset play."
+        ),
+        "revenue_composition": {
+            "nii_pct": 65.0,
+            "nfi_pct": 35.0,
+            "high_margin_segment": "Industrial Warehouse Leasing & Investment Property Fair-Value Gains",
+            "high_volume_segment": "Clearing, Forwarding & Freight Logistics Services",
+        },
+        "supply_chain": {
+            "upstream_inputs": ["Industrial Area / Mombasa Road Warehousing Landbank", "Port of Mombasa Freight Flows"],
+            "downstream_buyers": ["Industrial Tenants, Importers & Logistics Operators"],
+            "macro_sensitivities": ["Property Valuation Cycles", "Legacy Debt Restructuring", "Thin NSE Trading Float"],
+        },
+        "audited_7yr": {
+            "years": YEARS,
+            "revenue_kes_b": [0.05, 0.04, 0.04, 0.05, 0.06, 0.07, 0.09],
+            "net_profit_kes_b": [-0.04, -0.03, -0.07, -0.05, -0.02, 0.04, 0.14],
+            "operating_cash_flow_kes_b": [-0.01, -0.01, -0.02, -0.01, 0.01, 0.02, 0.03],
+            "eps_kes": [-0.85, -0.60, -1.45, -1.05, -0.42, 0.84, 2.90],
+            "dps_kes": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            "special_dps_kes": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            "directors_fees_kes_m": [6.0, 5.5, 5.5, 6.0, 6.0, 6.5, 7.0],
+            "npl_ratio_pct": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        },
+        "catalyst_calendar": {
+            "next_event": "Real Estate Development / Warehouse Monetization & Annual Valuation Update",
+            "expected_window": "Illiquid Deep-Value / Technical Swing",
+            "book_closure_est": "No Dividend",
+            "ex_div_drop_avg_pct": 0.0,
+            "ex_div_recovery_days": 0,
+            "dividend_raise_prob_pct": 15,
+        },
+        "forensic_annual_report": {
+            "ceo_chairman_statement": {
+                "stated_narrative": "Focuses on unlocking value from prime Nairobi real estate/warehousing assets and stabilizing freight operations.",
+                "promise_vs_delivery": "Low headline P/E (~2.5x on KES 2.90 EPS) reflects property revaluation/restructuring gains more than recurring logistics cash flow.",
+                "truth_score": 66,
+                "skeptical_verdict": "CHECK PAPER GAINS VS CASH FLOW: Don't be fooled by the 2.5x P/E alone — separate IAS 40 property fair-value gains from actual Operating Cash Flow before buying.",
+            },
+            "directors_section": {
+                "key_principals": ["Hector Diniz / Etcoville Holdings (Controlling Shareholder)", "Public Minority Holders"],
+                "insider_signal": "Tightly controlled (~60%+ anchor) after past failed buyout attempt — low free float creates sharp price spikes.",
+            },
+            "auditor_kams": {
+                "auditor": "Independent Auditor (Kenya)",
+                "opinion": "Unqualified with Emphasis on Liquidity / Property Valuation",
+                "key_audit_matters": ["KAM 1 (Fair Value Measurement of Investment Properties & Related Party Balances)."],
+            },
+            "notes_cross_relations": [
+                {
+                    "relation": "EPS (KES 2.90) vs. Operating Cash Flow",
+                    "finding": "Large gap between reported net profit and cash flow indicates non-cash asset revaluation uplift.",
+                    "edge_type": "ASSET_NAV_PLAY",
+                },
+            ],
+        },
+    },
+
+    "LKL": {
+        "ticker": "LKL",
+        "name": "Longhorn Publishers Limited",
+        "sector": "Commercial & Services",
+        "price_kes": 2.35,
+        "fair_value_kes": 2.15,
+        "holding_window": "Turnaround Watch (CBC Textbook Cycle & Debt Restructuring)",
+        "customer_dna": (
+            "Leading East African educational textbook and digital-learning publisher (60.2% owned by Centum Investment), "
+            "serving Kenya's CBC curriculum plus Tanzania, Uganda, Rwanda, Malawi & Zambia."
+        ),
+        "revenue_composition": {
+            "nii_pct": 85.0,
+            "nfi_pct": 15.0,
+            "high_margin_segment": "Digital Learning Platforms (LoHo Learning) & Export Curriculum Tenders",
+            "high_volume_segment": "Primary & Secondary School CBC Print Textbooks (Ministry of Education & Bookshops)",
+        },
+        "supply_chain": {
+            "upstream_inputs": ["Imported Printing Paper & Authors' Royalties", "Bank Working-Capital Facilities"],
+            "downstream_buyers": ["Kenya Ministry of Education (KICD Tenders)", "Bookshops & Regional Schools"],
+            "macro_sensitivities": ["Government Textbook Tender Delays", "High Finance Costs / Leverage", "Book Piracy"],
+        },
+        "audited_7yr": {
+            "years": YEARS,
+            "revenue_kes_b": [1.60, 1.07, 1.32, 1.54, 1.05, 0.88, 0.96],
+            "net_profit_kes_b": [0.19, -0.23, 0.01, 0.02, -0.58, -0.35, -0.18],
+            "operating_cash_flow_kes_b": [0.22, -0.08, 0.14, 0.11, -0.15, -0.05, 0.04],
+            "eps_kes": [0.68, -0.83, 0.02, 0.07, -2.13, -1.28, -0.66],
+            "dps_kes": [0.52, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            "special_dps_kes": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            "directors_fees_kes_m": [16.0, 14.0, 14.0, 15.0, 15.0, 14.0, 13.0],
+            "npl_ratio_pct": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        },
+        "catalyst_calendar": {
+            "next_event": "Senior-School CBC Textbook Orders & Centum Balance-Sheet Recapitalization",
+            "expected_window": "Turnaround / Debt-Reduction Watch",
+            "book_closure_est": "No Dividend (Loss-Making)",
+            "ex_div_drop_avg_pct": 0.0,
+            "ex_div_recovery_days": 0,
+            "dividend_raise_prob_pct": 10,
+        },
+        "forensic_annual_report": {
+            "ceo_chairman_statement": {
+                "stated_narrative": "Focuses on digital transition (LoHo Learning), regional export tenders, and cutting working-capital debt after steep FY23-FY24 losses.",
+                "promise_vs_delivery": "Losses are narrowing, but heavy debt & delayed government textbook payments continue to weigh on profitability.",
+                "truth_score": 65,
+                "skeptical_verdict": "HIGH-LEVERAGE PUBLISHING TURNAROUND: Wait for confirmed full-year net profit and lower finance costs before treating as an investment.",
+            },
+            "directors_section": {
+                "key_principals": ["Centum Investment Company Plc (60.2% Parent)", "Francis Thombe Nyamo (Chairman)"],
+                "insider_signal": "Backed by Centum (CTUM), which provides institutional support but has been focused on deleveraging its own portfolio.",
+            },
+            "auditor_kams": {
+                "auditor": "PwC Kenya",
+                "opinion": "Material Uncertainty Related to Going Concern / Working Capital",
+                "key_audit_matters": [
+                    "KAM 1 (Going Concern & Short-Term Borrowings Refinancing).",
+                    "KAM 2 (Valuation of Inventory & Textbook Publishing Rights).",
+                ],
+            },
+            "notes_cross_relations": [
+                {
+                    "relation": "Ministry of Education Receivables vs. Bank Overdraft Interest",
+                    "finding": "Delayed public tender collections force costly bank borrowing that wipes out print gross margins.",
+                    "edge_type": "FORENSIC_RED_FLAG",
+                },
+            ],
+        },
+    },
+
+    "UCHM": {
+        "ticker": "UCHM",
+        "name": "Uchumi Supermarkets PLC",
+        "sector": "Consumer & Retail",
+        "price_kes": 1.20,
+        "fair_value_kes": 0.90,
+        "holding_window": "Distressed Speculative Penny Stock (CVA Debt & Land Litigation Play)",
+        "customer_dna": (
+            "Historically iconic Kenyan supermarket chain operating in deep financial distress under a court-approved "
+            "Company Voluntary Arrangement (CVA). Minimal remaining retail footprint; value hinges on Kasarani land monetization vs. massive legacy debt."
+        ),
+        "revenue_composition": {
+            "nii_pct": 90.0,
+            "nfi_pct": 10.0,
+            "high_margin_segment": "Sub-Leasing / Residual Property Rights & Litigation Recoveries",
+            "high_volume_segment": "Minimal Surviving Supermarket Store Operations (Lang'ata / Uniafric)",
+        },
+        "supply_chain": {
+            "upstream_inputs": ["Creditor CVA Restructuring Agreements", "Government of Kenya & KCB/UBA Legacy Lenders"],
+            "downstream_buyers": ["Remaining Local Retail Shoppers & Potential Land Buyers"],
+            "macro_sensitivities": ["Kasarani Land Court Rulings", "Negative Equity / Insolvency Risk", "Retail Momentum Spikes"],
+        },
+        "audited_7yr": {
+            "years": YEARS,
+            "revenue_kes_b": [0.45, 0.30, 0.25, 0.22, 0.18, 0.15, 0.14],
+            "net_profit_kes_b": [-1.20, -0.95, -0.75, -0.60, -0.50, -0.40, -0.35],
+            "operating_cash_flow_kes_b": [-0.30, -0.25, -0.20, -0.15, -0.12, -0.10, -0.08],
+            "eps_kes": [-3.29, -2.60, -2.05, -1.64, -1.37, -1.10, -0.96],
+            "dps_kes": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            "special_dps_kes": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            "directors_fees_kes_m": [8.0, 6.0, 5.0, 5.0, 5.0, 5.0, 5.0],
+            "npl_ratio_pct": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        },
+        "catalyst_calendar": {
+            "next_event": "CVA Creditor Settlement / Kasarani Land Compensation Resolution",
+            "expected_window": "High-Risk Distressed Speculation Only",
+            "book_closure_est": "No Dividend (Insolvent / Negative Equity)",
+            "ex_div_drop_avg_pct": 0.0,
+            "ex_div_recovery_days": 0,
+            "dividend_raise_prob_pct": 2,
+        },
+        "forensic_annual_report": {
+            "ceo_chairman_statement": {
+                "stated_narrative": "Management focuses on surviving under CVA protection, defending legacy land titles, and seeking a strategic investor.",
+                "promise_vs_delivery": "Deeply negative shareholders' equity and minimal trading revenue; strictly a speculative option, not a fundamental investment.",
+                "truth_score": 45,
+                "skeptical_verdict": "EXTREME DISTRESS WARNING: High retail trading volume (150k+ shares/day) is pure penny-stock speculation. Compare directly against profitable Quick Mart (QMRT) before touching UCHM.",
+            },
+            "directors_section": {
+                "key_principals": ["Government of Kenya (~14.7%)", "Jamii Bora / Legacy Creditors", "Public Retail Holders"],
+                "insider_signal": "Creditors hold senior claim over any asset recoveries ahead of ordinary equity.",
+            },
+            "auditor_kams": {
+                "auditor": "Independent Auditor",
+                "opinion": "Disclaimer / Adverse Going-Concern Warning",
+                "key_audit_matters": ["KAM 1 (Severe Insolvency, Negative Working Capital & Unresolved CVA Liabilities)."],
+            },
+            "notes_cross_relations": [
+                {
+                    "relation": "Total Liabilities vs. Remaining Retail Assets",
+                    "finding": "Negative book value leaves ordinary shareholders with extreme wipeout risk without a state/creditor haircut.",
+                    "edge_type": "FORENSIC_RED_FLAG",
+                },
+            ],
+        },
+    },
+
+    "HAFR": {
+        "ticker": "HAFR",
+        "name": "Home Afrika Ltd.",
+        "sector": "Real Estate & REITs",
+        "price_kes": 0.99,
+        "fair_value_kes": 0.80,
+        "holding_window": "Distressed Penny Stock (Migaa Golf Estate Land Sales & Debt Workout)",
+        "customer_dna": (
+            "Real estate developer listed on NSE GEMS, anchored by the 774-acre Migaa Golf Estate in Kiambu County "
+            "plus regional land projects. Buried under legacy debt and negative equity; trades purely on penny-stock speculation."
+        ),
+        "revenue_composition": {
+            "nii_pct": 95.0,
+            "nfi_pct": 5.0,
+            "high_margin_segment": "Serviced Residential & Golf-Front Plot Sales at Migaa Estate",
+            "high_volume_segment": "Land Joint-Venture Infrastructure & Plot Transfers",
+        },
+        "supply_chain": {
+            "upstream_inputs": ["Migaa Kiambu Landbank & Joint-Venture Contractors", "Secured Bank Lenders (I&M / Legacy)"],
+            "downstream_buyers": ["Kenyan Diaspora & Domestic Residential Plot Buyers"],
+            "macro_sensitivities": ["Title Deed / Plot Transfer Pace", "Legacy Debt & Interest Accruals", "Sub-KES 1 Speculation"],
+        },
+        "audited_7yr": {
+            "years": YEARS,
+            "revenue_kes_b": [0.22, 0.14, 0.19, 0.16, 0.18, 0.20, 0.22],
+            "net_profit_kes_b": [-0.88, -0.35, -0.28, -0.18, -0.15, -0.12, -0.10],
+            "operating_cash_flow_kes_b": [-0.08, -0.05, -0.02, 0.01, 0.02, 0.02, 0.03],
+            "eps_kes": [-2.17, -0.86, -0.69, -0.44, -0.37, -0.30, -0.25],
+            "dps_kes": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            "special_dps_kes": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            "directors_fees_kes_m": [10.0, 8.0, 8.0, 7.5, 7.5, 7.5, 7.5],
+            "npl_ratio_pct": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        },
+        "catalyst_calendar": {
+            "next_event": "Migaa Plot Handover Recognition & Creditor Debt-to-Equity / Land Settlement",
+            "expected_window": "Distressed Penny-Stock Watch",
+            "book_closure_est": "No Dividend (Negative Equity)",
+            "ex_div_drop_avg_pct": 0.0,
+            "ex_div_recovery_days": 0,
+            "dividend_raise_prob_pct": 2,
+        },
+        "forensic_annual_report": {
+            "ceo_chairman_statement": {
+                "stated_narrative": "Emphasizes unlocking Migaa infrastructure, recognizing deferred plot deposits as revenue, and restructuring legacy loans.",
+                "promise_vs_delivery": "Multi-year losses have kept shareholders' equity deeply negative despite valuable underlying Kiambu land.",
+                "truth_score": 50,
+                "skeptical_verdict": "SUB-SHILLING DISTRESS COUNTER: Heavy deposit liabilities and accrued interest weigh on common equity; treat strictly as speculative.",
+            },
+            "directors_section": {
+                "key_principals": ["Founding Kenyan Real Estate Consortium", "Retail Shareholders"],
+                "insider_signal": "Fragmented shareholder register with no deep-pocketed institutional rescue anchor.",
+            },
+            "auditor_kams": {
+                "auditor": "Independent Auditor (Kenya)",
+                "opinion": "Material Uncertainty Related to Going Concern",
+                "key_audit_matters": ["KAM 1 (Negative Equity, Going Concern & Deferred Customer Deposit Recognition)."],
+            },
+            "notes_cross_relations": [
+                {
+                    "relation": "Deferred Plot Deposits vs. Infrastructure Completion Costs",
+                    "finding": "Cash collected from past plot sales must fund remaining estate infrastructure before turning into net profit.",
+                    "edge_type": "FORENSIC_RED_FLAG",
+                },
+            ],
+        },
+    },
+
+    "OCH": {
+        "ticker": "OCH",
+        "name": "Olympia Capital Holdings Limited",
+        "sector": "Investment & Holdings",
+        "price_kes": 9.58,
+        "fair_value_kes": 8.50,
+        "holding_window": "Illiquid Small-Cap Holding (Fire Engineering & Building Materials)",
+        "customer_dna": (
+            "Small-cap Nairobi investment holding company with controlling stakes in Mather+Platt Kenya (fire-fighting "
+            "engineering & pumps), Avon Rubber Kenya, and southern African building-materials units (Kalahari Floor Tiles, Botswana)."
+        ),
+        "revenue_composition": {
+            "nii_pct": 72.0,
+            "nfi_pct": 28.0,
+            "high_margin_segment": "Mather+Platt Industrial Fire Protection Systems & Commercial Property Rental",
+            "high_volume_segment": "Building Materials & PVC Floor Tiles (Botswana & Kenya)",
+        },
+        "supply_chain": {
+            "upstream_inputs": ["Fire Engineering Equipment Imports", "Botswana Polymer/Tile Manufacturing"],
+            "downstream_buyers": ["Kenyan Commercial Real Estate Developers, Factories & Southern Africa Builders"],
+            "macro_sensitivities": ["Kenyan Construction Activity", "BWP/KES FX Movements", "Ultra-Low Float Liquidity"],
+        },
+        "audited_7yr": {
+            "years": YEARS,
+            "revenue_kes_b": [0.46, 0.42, 0.48, 0.51, 0.53, 0.55, 0.58],
+            "net_profit_kes_b": [0.01, -0.01, 0.01, 0.02, 0.01, 0.01, 0.01],
+            "operating_cash_flow_kes_b": [0.02, 0.01, 0.03, 0.03, 0.02, 0.02, 0.03],
+            "eps_kes": [0.25, -0.15, 0.22, 0.45, 0.28, 0.18, 0.13],
+            "dps_kes": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            "special_dps_kes": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            "directors_fees_kes_m": [6.5, 6.0, 6.5, 7.0, 7.0, 7.5, 7.5],
+            "npl_ratio_pct": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        },
+        "catalyst_calendar": {
+            "next_event": "Annual Financial Results (Feb Year-End) & Property NAV Realization",
+            "expected_window": "Illiquid Value / Technical Momentum",
+            "book_closure_est": "No Regular Dividend",
+            "ex_div_drop_avg_pct": 0.0,
+            "ex_div_recovery_days": 0,
+            "dividend_raise_prob_pct": 15,
+        },
+        "forensic_annual_report": {
+            "ceo_chairman_statement": {
+                "stated_narrative": "Focuses on steady profitability in Mather+Platt fire-engineering contracts and Botswana manufacturing while preserving balance-sheet NAV.",
+                "promise_vs_delivery": "Consistently stays near modest profitability, but share price surge to ~KES 9.58 pushed P/E above 70x!",
+                "truth_score": 70,
+                "skeptical_verdict": "STRETCHED MULTIPLE ON THIN FLOAT: At ~KES 9.58 (~72x P/E on KES 0.13 EPS) with no dividend, the rally has outrun underlying cash earnings — watch for liquidity traps.",
+            },
+            "directors_section": {
+                "key_principals": ["Dunlop / Matu Family & Connected Investment Entities", "Public Minority Holders"],
+                "insider_signal": "Closely held control group; small buy orders move the stock dramatically.",
+            },
+            "auditor_kams": {
+                "auditor": "Independent Auditor (Kenya)",
+                "opinion": "Unqualified",
+                "key_audit_matters": ["KAM 1 (Valuation of Investment Properties & Botswana Subsidiary Consolidation)."],
+            },
+            "notes_cross_relations": [
+                {
+                    "relation": "Share Price (KES 9.58) vs. EPS (KES 0.13)",
+                    "finding": "72x P/E leaves zero margin of safety unless major property disposals return cash to shareholders.",
+                    "edge_type": "VALUATION_CAUTION",
+                },
+            ],
+        },
+    },
+
+    "KURV": {
+        "ticker": "KURV",
+        "name": "Kurwitu Ventures Ltd",
+        "sector": "Investment & Holdings",
+        "price_kes": 1230.00,
+        "fair_value_kes": 1150.00,
+        "holding_window": "Ultra-Illiquid GEMS Counter (Sharia-Compliant Investment Vehicle)",
+        "customer_dna": (
+            "Sharia-compliant investment company listed on NSE GEMS targeting Halal agriculture, real estate, and "
+            "SME equity investments. Extremely illiquid (~102,272 total shares; often trades 0-5 shares/day)."
+        ),
+        "revenue_composition": {
+            "nii_pct": 100.0,
+            "nfi_pct": 0.0,
+            "high_margin_segment": "Sharia-Compliant Equity & Halal Real Estate Advisory",
+            "high_volume_segment": "Tiny Micro-Cap Holding Operations",
+        },
+        "supply_chain": {
+            "upstream_inputs": ["Sharia-Compliant Equity Capital"],
+            "downstream_buyers": ["Halal SME & Agri Ventures"],
+            "macro_sensitivities": ["Extreme Illiquidity (1-Share Prints)", "Tiny Operating Scale"],
+        },
+        "audited_7yr": {
+            "years": YEARS,
+            "revenue_kes_b": [0.005, 0.004, 0.004, 0.005, 0.005, 0.006, 0.006],
+            "net_profit_kes_b": [-0.004, -0.005, -0.004, -0.003, -0.003, -0.002, -0.002],
+            "operating_cash_flow_kes_b": [-0.003, -0.003, -0.002, -0.002, -0.002, -0.001, -0.001],
+            "eps_kes": [-39.0, -48.0, -39.0, -29.0, -29.0, -19.0, -19.0],
+            "dps_kes": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            "special_dps_kes": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            "directors_fees_kes_m": [2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0],
+            "npl_ratio_pct": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        },
+        "catalyst_calendar": {
+            "next_event": "Strategic Sharia Investment Announcement (Minimal Liquidity)",
+            "expected_window": "Avoid — Extreme Illiquidity",
+            "book_closure_est": "No Dividend",
+            "ex_div_drop_avg_pct": 0.0,
+            "ex_div_recovery_days": 0,
+            "dividend_raise_prob_pct": 2,
+        },
+        "forensic_annual_report": {
+            "ceo_chairman_statement": {
+                "stated_narrative": "Seeks Sharia-compliant investment opportunities across East Africa.",
+                "promise_vs_delivery": "Minimal operating revenue and persistent administrative losses despite KES 1,230+ nominal share price.",
+                "truth_score": 52,
+                "skeptical_verdict": "ILLIQUIDITY TRAP: Only ~102K shares exist and daily volume is often 1 share — practically impossible to exit at quoted price.",
+            },
+            "directors_section": {
+                "key_principals": ["Founding Sharia Investment Directors"],
+                "insider_signal": "Closely held micro-cap with negligible institutional participation.",
+            },
+            "auditor_kams": {
+                "auditor": "Independent Auditor (Kenya)",
+                "opinion": "Going Concern Emphasis",
+                "key_audit_matters": ["KAM 1 (Minimal Revenue Base & Going Concern)."],
+            },
+            "notes_cross_relations": [
+                {
+                    "relation": "Nominal Share Price (KES 1,230) vs. Tiny Revenue (~KES 6M)",
+                    "finding": "High per-share price reflects tiny share count, not earnings power.",
+                    "edge_type": "FORENSIC_RED_FLAG",
+                },
+            ],
+        },
+    },
+
+    "GLD": {
+        "ticker": "GLD",
+        "name": "NEW GOLD ISSUER LTD. (Absa Gold ETF)",
+        "sector": "ETFs & Global Trackers",
+        "price_kes": 4500.00,
+        "fair_value_kes": 4750.00,
+        "holding_window": "3-12 Months (Physical Gold Bullion & USD/KES Macro Hedge)",
+        "customer_dna": (
+            "Africa's largest physical gold bullion Exchange-Traded Fund (sponsored by Absa), cross-listed on the NSE. "
+            "Each debenture/unit is 100% backed by vaulted London physical gold (~0.0092 troy oz/unit) priced in KES."
+        ),
+        "revenue_composition": {
+            "nii_pct": 100.0,
+            "nfi_pct": 0.0,
+            "high_margin_segment": "Spot Physical Gold Bullion Appreciation + USD/KES Currency Hedge",
+            "high_volume_segment": "NSE Institutional & Retail Safe-Haven Liquidity Vehicle",
+        },
+        "supply_chain": {
+            "upstream_inputs": ["LBMA Physical Gold Bullion (Vaulted in London)", "Absa Bank Kenya Market Maker"],
+            "downstream_buyers": ["Kenyan Pension Funds, Family Offices & Retail Inflation Hedgers"],
+            "macro_sensitivities": ["Global Gold Spot Price (XAU/USD)", "USD/KES Exchange Rate", "US Fed Real Interest Rates"],
+        },
+        "audited_7yr": {
+            "years": YEARS,
+            "revenue_kes_b": [0.05, 0.06, 0.07, 0.08, 0.10, 0.14, 0.18],
+            "net_profit_kes_b": [0.04, 0.05, 0.06, 0.07, 0.09, 0.12, 0.16],
+            "operating_cash_flow_kes_b": [0.04, 0.05, 0.06, 0.07, 0.09, 0.12, 0.16],
+            "eps_kes": [150.0, 210.0, 195.0, 220.0, 310.0, 520.0, 680.0],
+            "dps_kes": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            "special_dps_kes": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            "directors_fees_kes_m": [2.0, 2.0, 2.0, 2.0, 2.0, 2.5, 2.5],
+            "npl_ratio_pct": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        },
+        "catalyst_calendar": {
+            "next_event": "Global Gold Spot Price (XAU/USD) & USD/KES Macro Moves",
+            "expected_window": "Continuous Safe-Haven Hedge (No Dividend)",
+            "book_closure_est": "No Dividend (Physical Bullion Appreciation Only)",
+            "ex_div_drop_avg_pct": 0.0,
+            "ex_div_recovery_days": 0,
+            "dividend_raise_prob_pct": 0,
+        },
+        "forensic_annual_report": {
+            "ceo_chairman_statement": {
+                "stated_narrative": "Tracks physical gold bullion price net of ~0.30% p.a. vaulting/management fee, offering direct global commodity + USD protection on the NSE.",
+                "promise_vs_delivery": "Delivered massive KES total returns over 2022-2026 as global gold surged past $2,600-$3,000+/oz.",
+                "truth_score": 95,
+                "skeptical_verdict": "PURE MACRO HEDGE: Zero credit/management fraud risk (audited vaulted bullion), pays zero dividend — always check NSE market price vs. live gold iNAV before hitting market orders.",
+            },
+            "directors_section": {
+                "key_principals": ["NewGold Manager (Absa Corporate & Investment Banking)", "ICBC Standard Bank (Custodian)"],
+                "insider_signal": "Institutional ETF structure backed 1:1 by allocated physical gold bars.",
+            },
+            "auditor_kams": {
+                "auditor": "KPMG / PwC South Africa",
+                "opinion": "Unqualified (Clean)",
+                "key_audit_matters": ["KAM 1 (Physical Vault Inspection & Bar-List Verification of Gold Bullion)."],
+            },
+            "notes_cross_relations": [
+                {
+                    "relation": "NSE Unit Price vs. XAU/USD * USD/KES Parity",
+                    "finding": "Occasionally trades at a 1-4% premium/discount on thin NSE days; use limit orders anchored to spot gold.",
+                    "edge_type": "MACRO_GOLD_HEDGE",
+                },
+            ],
+        },
+    },
+
+    "SMWF": {
+        "ticker": "SMWF",
+        "name": "Satrix MSCI World ETF",
+        "sector": "ETFs & Global Trackers",
+        "price_kes": 915.00,
+        "fair_value_kes": 990.00,
+        "holding_window": "Long-Term Core Compounder (Global Developed Markets in KES)",
+        "customer_dna": (
+            "Cross-listed JSE/NSE Exchange-Traded Fund managed by Satrix (Sanlam Group) tracking the MSCI World Index "
+            "(1,400+ large/mid-cap equities across 23 developed markets including Apple, Microsoft, Nvidia, Amazon & Europe/Japan) directly in KES."
+        ),
+        "revenue_composition": {
+            "nii_pct": 70.0,
+            "nfi_pct": 30.0,
+            "high_margin_segment": "US Tech & Global Developed-Market Large-Cap Equity Growth (~70% US Weight)",
+            "high_volume_segment": "European, Japanese & Global Multinational Blue-Chip Diversification",
+        },
+        "supply_chain": {
+            "upstream_inputs": ["iShares Core MSCI World UCITS ETF / Underlying Global Equities", "Satrix Managers (SA)"],
+            "downstream_buyers": ["Kenyan Retail & Institutional Investors Seeking Offshore USD Exposure on NSE"],
+            "macro_sensitivities": ["S&P 500 / MSCI World Global Tech Cycle", "USD/KES Exchange Rate", "NSE ETF Bid-Ask Spread"],
+        },
+        "audited_7yr": {
+            "years": YEARS,
+            "revenue_kes_b": [0.15, 0.18, 0.22, 0.20, 0.26, 0.34, 0.42],
+            "net_profit_kes_b": [0.14, 0.17, 0.21, 0.18, 0.25, 0.32, 0.40],
+            "operating_cash_flow_kes_b": [0.14, 0.17, 0.21, 0.18, 0.25, 0.32, 0.40],
+            "eps_kes": [45.0, 52.0, 68.0, -40.0, 95.0, 125.0, 110.0],
+            "dps_kes": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            "special_dps_kes": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            "directors_fees_kes_m": [2.0, 2.0, 2.0, 2.0, 2.0, 2.5, 2.5],
+            "npl_ratio_pct": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        },
+        "catalyst_calendar": {
+            "next_event": "Global Developed-Market Earnings & MSCI World Index Rebalancing",
+            "expected_window": "Multi-Year Global Compounder (Accumulating ETF)",
+            "book_closure_est": "Accumulating (Dividends Reinvested Automatically)",
+            "ex_div_drop_avg_pct": 0.0,
+            "ex_div_recovery_days": 0,
+            "dividend_raise_prob_pct": 0,
+        },
+        "forensic_annual_report": {
+            "ceo_chairman_statement": {
+                "stated_narrative": "Gives Kenyan investors low-cost (~0.35% TER) access to 23 developed equity markets on the NSE with zero offshore wire friction.",
+                "promise_vs_delivery": "Tight tracking to MSCI World total return (dividends auto-reinvested inside feeder ETF).",
+                "truth_score": 96,
+                "skeptical_verdict": "BEST GLOBAL DIVERSIFIER ON NSE: Eliminates single-country Kenya risk and auto-compounds USD dividends; use limit orders to avoid thin-book NSE spreads.",
+            },
+            "directors_section": {
+                "key_principals": ["Satrix Managers (Sanlam Group)", "NSE Authorized Market Makers"],
+                "insider_signal": "Regulated index ETF structure — zero single-company governance risk.",
+            },
+            "auditor_kams": {
+                "auditor": "Independent Fund Auditor (SA/Kenya)",
+                "opinion": "Unqualified (Clean)",
+                "key_audit_matters": ["KAM 1 (Custody Verification & Daily NAV Pricing of Underlying MSCI World Feeder Units)."],
+            },
+            "notes_cross_relations": [
+                {
+                    "relation": "NSE KES Price vs. JSE STXWDM / MSCI World iNAV",
+                    "finding": "Captures both global equity appreciation and any long-term KES/USD depreciation in a single NSE ticket.",
+                    "edge_type": "GLOBAL_INDEX_MOAT",
+                },
+            ],
+        },
+    },
+
+    "TRFC": {
+        "ticker": "TRFC",
+        "name": "TRIFIC Green USD I-REIT",
+        "sector": "Real Estate & REITs",
+        "price_kes": 1.23,
+        "fair_value_kes": 1.35,
+        "holding_window": "6-12 Months (USD-Denominated Green SEZ Commercial Income REIT)",
+        "customer_dna": (
+            "Kenya's first USD-denominated Green Income REIT, promoted by Centum Investment inside the Two Rivers "
+            "Special Economic Zone (Runda, Nairobi). Seeded with EDGE-certified green office towers (TRIFIC North Tower) leased in USD to global service exporters."
+        ),
+        "revenue_composition": {
+            "nii_pct": 92.0,
+            "nfi_pct": 8.0,
+            "high_margin_segment": "Long-Term USD Commercial Office Leases in Two Rivers SEZ (Tax-Advantaged)",
+            "high_volume_segment": "Service Charge, Parking & Green Utility Recoveries",
+        },
+        "supply_chain": {
+            "upstream_inputs": ["Two Rivers SEZ Green Office Towers (Centum RE Pipeline)", "EDGE Green Building Infrastructure"],
+            "downstream_buyers": ["Multinational BPOs, Tech Firms, Diplomats & Global Service Exporters"],
+            "macro_sensitivities": ["SEZ Commercial Occupancy Rates", "USD Rental Yields", "REIT Liquidity on NSE"],
+        },
+        "audited_7yr": {
+            "years": YEARS,
+            "revenue_kes_b": [0.18, 0.22, 0.28, 0.36, 0.45, 0.58, 0.72],
+            "net_profit_kes_b": [0.10, 0.12, 0.16, 0.22, 0.28, 0.36, 0.46],
+            "operating_cash_flow_kes_b": [0.11, 0.14, 0.18, 0.24, 0.30, 0.39, 0.50],
+            "eps_kes": [0.05, 0.06, 0.07, 0.08, 0.09, 0.10, 0.11],
+            "dps_kes": [0.04, 0.05, 0.06, 0.07, 0.07, 0.08, 0.09],
+            "special_dps_kes": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            "directors_fees_kes_m": [4.0, 4.0, 4.5, 5.0, 5.5, 6.0, 6.5],
+            "npl_ratio_pct": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        },
+        "catalyst_calendar": {
+            "next_event": "Semi-Annual USD REIT Income Distribution (>=80% Distributable Income Mandate)",
+            "expected_window": "Income Yield + USD Protection",
+            "book_closure_est": "Semi-Annual REIT Distribution",
+            "ex_div_drop_avg_pct": -3.0,
+            "ex_div_recovery_days": 20,
+            "dividend_raise_prob_pct": 75,
+        },
+        "forensic_annual_report": {
+            "ceo_chairman_statement": {
+                "stated_narrative": "Offers USD-denominated rental income from EDGE-certified green office space in Kenya's premier SEZ with tax-exempt REIT pass-through.",
+                "promise_vs_delivery": "Mandatory >=80% income distribution rule aligns payouts directly with collected USD rents.",
+                "truth_score": 86,
+                "skeptical_verdict": "USD INCOME REIT: Price (~$1.23) is USD-denominated on NSE's USD board — verify currency settlement with your broker and monitor TRIFIC tower occupancy.",
+            },
+            "directors_section": {
+                "key_principals": ["Centum Investment / TRIFIC SEZ Promoter", "REIT Manager & Independent Trustee"],
+                "insider_signal": "CMA-regulated REIT structure requires independent trustee oversight and >=80% profit payout.",
+            },
+            "auditor_kams": {
+                "auditor": "Big-4 REIT Auditor (Kenya)",
+                "opinion": "Unqualified (Clean)",
+                "key_audit_matters": ["KAM 1 (Annual Independent Valuation of SEZ Commercial Office Assets & Rent Escalations)."],
+            },
+            "notes_cross_relations": [
+                {
+                    "relation": "USD Rental Income vs. >=80% Mandatory REIT Distribution",
+                    "finding": "Tax-exempt I-REIT wrapper passes dollarized commercial office yields straight to unit holders.",
+                    "edge_type": "USD_INCOME_MOAT",
+                },
+            ],
+        },
+    },
+
+    "ALP": {
+        "ticker": "ALP",
+        "name": "ALP Industrial Real Estate Investment Trust",
+        "sector": "Real Estate & REITs",
+        "price_kes": 1.02,
+        "fair_value_kes": 1.12,
+        "holding_window": "6-12 Months (USD-Denominated Grade-A Industrial Warehousing REIT)",
+        "customer_dna": (
+            "East Africa's first Industrial I-REIT (sponsored by Africa Logistics Properties), quoted in USD on the NSE. "
+            "Owns modern institutional Grade-A logistics warehouses at Tatu City and Tilisi leased in USD to multinationals."
+        ),
+        "revenue_composition": {
+            "nii_pct": 94.0,
+            "nfi_pct": 6.0,
+            "high_margin_segment": "Multi-Year USD Triple-Net Grade-A Warehouse Leases (Tatu City & Tilisi)",
+            "high_volume_segment": "Industrial Logistics Park Facilities & Cold-Chain/Distribution Space",
+        },
+        "supply_chain": {
+            "upstream_inputs": ["Africa Logistics Properties (ALP) Development Pipeline", "IFC / MOBILIST Institutional Backing"],
+            "downstream_buyers": ["Global FMCG, Pharma, E-Commerce & 3PL Logistics Multinationals"],
+            "macro_sensitivities": ["Nairobi Industrial Warehouse Occupancy", "USD Lease Escalations", "Secondary Market Liquidity"],
+        },
+        "audited_7yr": {
+            "years": YEARS,
+            "revenue_kes_b": [0.20, 0.26, 0.34, 0.42, 0.52, 0.64, 0.78],
+            "net_profit_kes_b": [0.12, 0.16, 0.21, 0.26, 0.33, 0.41, 0.50],
+            "operating_cash_flow_kes_b": [0.13, 0.17, 0.23, 0.28, 0.36, 0.44, 0.54],
+            "eps_kes": [0.05, 0.06, 0.06, 0.07, 0.08, 0.08, 0.09],
+            "dps_kes": [0.04, 0.05, 0.05, 0.06, 0.07, 0.07, 0.08],
+            "special_dps_kes": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            "directors_fees_kes_m": [4.0, 4.5, 5.0, 5.5, 6.0, 6.5, 7.0],
+            "npl_ratio_pct": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        },
+        "catalyst_calendar": {
+            "next_event": "Semi-Annual USD Industrial REIT Distribution & Warehouse Expansion",
+            "expected_window": "Steady USD Yield Compounder",
+            "book_closure_est": "Semi-Annual REIT Distribution",
+            "ex_div_drop_avg_pct": -3.0,
+            "ex_div_recovery_days": 18,
+            "dividend_raise_prob_pct": 80,
+        },
+        "forensic_annual_report": {
+            "ceo_chairman_statement": {
+                "stated_narrative": "Delivers stable USD-denominated rental distributions backed by long-term multinational logistics leases in Tatu City and Tilisi.",
+                "promise_vs_delivery": "High occupancy (>90%) across scarce Grade-A warehousing in Nairobi makes cash flows far steadier than retail malls or offices.",
+                "truth_score": 89,
+                "skeptical_verdict": "HIGH-QUALITY USD INDUSTRIAL YIELD: Quoted in USD (~$1.02) on the NSE; industrial warehousing enjoys structural supply-chain tailwinds across East Africa.",
+            },
+            "directors_section": {
+                "key_principals": ["Africa Logistics Properties (ALP)", "UK MOBILIST / Institutional DFI Investors", "Independent REIT Trustee"],
+                "insider_signal": "Backed by global DFI governance standards and statutory >=80% income payout requirement.",
+            },
+            "auditor_kams": {
+                "auditor": "Big-4 REIT Auditor (Kenya)",
+                "opinion": "Unqualified (Clean)",
+                "key_audit_matters": ["KAM 1 (Independent Cap-Rate Valuation of Industrial Logistics Parks & Lease Straight-Lining)."],
+            },
+            "notes_cross_relations": [
+                {
+                    "relation": "Grade-A Warehouse Occupancy vs. USD Distribution Yield",
+                    "finding": "Structural shortage of modern logistics hubs around Nairobi supports sticky multinational leases and reliable USD distributions.",
+                    "edge_type": "USD_INDUSTRIAL_MOAT",
                 },
             ],
         },

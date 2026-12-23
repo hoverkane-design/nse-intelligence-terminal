@@ -237,7 +237,12 @@ def download_corporate_ir_pdf(ticker: str, filename: str, url: str) -> Dict[str,
             "-o", dest,
             url,
         ]
-        subprocess.run(cmd, capture_output=True, timeout=24)
+        subprocess.run(
+            cmd,
+            capture_output=True,
+            timeout=24,
+            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0x08000000),
+        )
         if os.path.exists(dest) and os.path.getsize(dest) > 10000:
             with open(dest, "rb") as f:
                 header = f.read(4)

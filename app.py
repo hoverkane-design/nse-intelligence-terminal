@@ -60,6 +60,18 @@ from engines.technical_bridge import (
     get_technical_snapshot,
     launch_chart_terminal,
 )
+from engines.seasonality_engine import (
+    build_monthly_accumulation_radar,
+    get_ticker_seasonality,
+    scan_nse_seasonality_for_month,
+)
+from engines.portfolio_tracker import (
+    add_position,
+    build_portfolio_snapshot,
+    close_position,
+    delete_position,
+    update_portfolio_settings,
+)
 from engines.alert_engine import (
     dispatch_new_alerts,
     evaluate_live_alerts,
@@ -70,6 +82,7 @@ from engines.alert_engine import (
     send_email_alert,
     send_ntfy_push,
 )
+import subprocess
 import threading
 import time as _time
 
@@ -128,19 +141,24 @@ def build_enriched_company_payload(force_refresh: bool = False) -> dict:
         else:
             # Fundamental / momentum fallback only for new listings lacking OHLCV bars in nse_data.db
             spot = float(c_copy.get("price_kes", 10.0))
-            a7 = c_copy.get("audited_7yr", {})
-            eps_last = float((a7.get("eps_kes") or [0])[-1])
-            dps_last = float((a7.get("dps_kes") or [0])[-1])
-            if eps_last > 0:
-                # Conservative 6.5x P/E blended with 8% dividend yield anchor
-                pe_val = eps_last * 6.5
-                dy_val = (dps_last / 0.08) if dps_last > 0 else pe_val
-                fv = round(max(spot * 0.65, min(spot * 1.40, 0.6 * pe_val + 0.4 * dy_val)), 2)
-                c_copy["fair_value_kes"] = fv
-                c_copy["target_basis"] = "Fundamental P/E & Yield Valuation (No Chart Cache)"
+            sector_str = str(c_copy.get("sector") or "")
+            if sector_str in ("ETFs & Global Trackers", "Real Estate & REITs") and c_copy.get("fair_value_kes"):
+                c_copy["fair_value_kes"] = round(float(c_copy["fair_value_kes"]), 2)
+                c_copy["target_basis"] = "NAV / Income Yield Valuation (No Chart Cache)"
             else:
-                c_copy["fair_value_kes"] = round(spot * 0.85, 2)
-                c_copy["target_basis"] = "Distressed / Negative-EPS Haircut (No Chart Cache)"
+                a7 = c_copy.get("audited_7yr", {})
+                eps_last = float((a7.get("eps_kes") or [0])[-1])
+                dps_last = float((a7.get("dps_kes") or [0])[-1])
+                if eps_last > 0:
+                    # Conservative 6.5x P/E blended with 8% dividend yield anchor
+                    pe_val = eps_last * 6.5
+                    dy_val = (dps_last / 0.08) if dps_last > 0 else pe_val
+                    fv = round(max(spot * 0.65, min(spot * 1.40, 0.6 * pe_val + 0.4 * dy_val)), 2)
+                    c_copy["fair_value_kes"] = fv
+                    c_copy["target_basis"] = "Fundamental P/E & Yield Valuation (No Chart Cache)"
+                else:
+                    c_copy["fair_value_kes"] = round(spot * 0.85, 2)
+                    c_copy["target_basis"] = "Distressed / Negative-EPS Haircut (No Chart Cache)"
             c_copy["invalidation_label"] = ""
             c_copy["target_direction"] = "UPSIDE" if c_copy["fair_value_kes"] >= spot else "DOWNSIDE"
 
@@ -167,6 +185,7 @@ def build_enriched_company_payload(force_refresh: bool = False) -> dict:
         c_copy["profit_bridge"] = build_profit_bridge(ticker, c_copy)
         c_copy["debt_profile"] = get_debt_lender_profile(ticker, c_copy)
         c_copy["subsidiary_tree"] = get_subsidiary_tree(ticker, c_copy)
+        c_copy["seasonality"] = get_ticker_seasonality(ticker)
         c_copy["quick_questions"] = get_sector_quick_questions(c_copy.get("sector", ""))
         c_copy["pdf_reports"] = comp_pdfs.get(ticker, [
             {
@@ -235,9 +254,12 @@ def api_family_tree(ticker: str):
 
 @app.route("/api/sync_live_nse", methods=["POST", "GET"])
 def api_sync_live_nse():
-    snap = sync_all_live_nse_data()
+    force_nasi = request.args.get("force_nasi", "").lower() in ("1", "true", "yes")
+    snap = sync_all_live_nse_data(force_nasi=force_nasi)
     _ENRICHED_CACHE["ts"] = 0.0
     _ENRICHED_CACHE["data"] = None
+    companies = build_enriched_company_payload(force_refresh=True)
+
     tickers_payload = {}
     for sym, info in (snap.get("tickers") or {}).items():
         tickers_payload[sym] = {
@@ -246,6 +268,26 @@ def api_sync_live_nse():
             "change_pct": info.get("change_pct", 0.0),
             "volume": info.get("volume", 0),
         }
+
+    enriched_payload = {}
+    for sym, comp in companies.items():
+        enriched_payload[sym] = {
+            "price_kes": comp.get("price_kes"),
+            "current_price": comp.get("current_price"),
+            "fair_value_kes": comp.get("fair_value_kes"),
+            "target_basis": comp.get("target_basis"),
+            "invalidation_label": comp.get("invalidation_label"),
+            "target_direction": comp.get("target_direction"),
+            "live_change": comp.get("live_change", 0.0),
+            "live_change_pct": comp.get("live_change_pct", 0.0),
+            "live_volume": comp.get("live_volume", 0),
+            "live_metrics": comp.get("live_metrics", {}),
+            "live_performance": comp.get("live_performance", {}),
+            "forensic_metrics": comp.get("forensic_metrics", {}),
+            "technical": comp.get("technical", {}),
+            "audited_7yr": comp.get("audited_7yr", {}),
+        }
+
     return jsonify({
         "status": "ok",
         "source": snap.get("source"),
@@ -255,6 +297,7 @@ def api_sync_live_nse():
         "market_cap": snap.get("market_cap"),
         "active_tickers_count": len(tickers_payload),
         "tickers": tickers_payload,
+        "enriched": enriched_payload,
     })
 
 
@@ -401,6 +444,90 @@ def api_subsidiaries(ticker: str):
     return jsonify(comp.get("subsidiary_tree") or get_subsidiary_tree(t, comp))
 
 
+@app.route("/api/seasonality/ticker/<ticker>")
+def api_seasonality_ticker(ticker: str):
+    mo = request.args.get("month", type=int)
+    return jsonify(get_ticker_seasonality(ticker, ref_month=mo))
+
+
+@app.route("/api/seasonality/scanner")
+def api_seasonality_scanner():
+    mo = request.args.get("month", type=int)
+    companies = build_enriched_company_payload()
+    return jsonify(scan_nse_seasonality_for_month(month=mo, companies_meta=companies))
+
+
+@app.route("/api/accumulate/this_month")
+def api_accumulate_this_month():
+    inc_spec = request.args.get("include_speculative", "").lower() in ("1", "true", "yes")
+    companies = build_enriched_company_payload()
+    return jsonify(build_monthly_accumulation_radar(companies, include_speculative=inc_spec))
+
+
+@app.route("/api/portfolio", methods=["GET"])
+def api_portfolio_get():
+    companies = build_enriched_company_payload()
+    return jsonify(build_portfolio_snapshot(companies))
+
+
+@app.route("/api/portfolio/settings", methods=["POST"])
+def api_portfolio_settings():
+    payload = request.get_json(force=True) or {}
+    update_portfolio_settings(payload)
+    companies = build_enriched_company_payload()
+    return jsonify({"status": "ok", "portfolio": build_portfolio_snapshot(companies)})
+
+
+@app.route("/api/portfolio/add", methods=["POST"])
+def api_portfolio_add():
+    payload = request.get_json(force=True) or {}
+    try:
+        pos = add_position(
+            ticker=payload.get("ticker", ""),
+            shares=int(payload.get("shares") or 0),
+            buy_price=float(payload.get("buy_price") or 0.0),
+            buy_date=payload.get("buy_date"),
+            buy_fees_kes=payload.get("buy_fees_kes"),
+            stop_loss=payload.get("stop_loss"),
+            target_price=payload.get("target_price"),
+            notes=payload.get("notes", ""),
+        )
+    except Exception as exc:
+        return jsonify({"status": "error", "error": str(exc)}), 400
+    companies = build_enriched_company_payload()
+    return jsonify({"status": "ok", "position": pos, "portfolio": build_portfolio_snapshot(companies)})
+
+
+@app.route("/api/portfolio/close", methods=["POST"])
+def api_portfolio_close():
+    payload = request.get_json(force=True) or {}
+    pos_id = str(payload.get("id", "")).strip()
+    sell_px = payload.get("sell_price")
+    if not pos_id or sell_px is None:
+        return jsonify({"status": "error", "error": "Missing position id or sell_price"}), 400
+    closed = close_position(
+        pos_id=pos_id,
+        sell_price=float(sell_px),
+        sell_date=payload.get("sell_date"),
+        sell_fees_kes=payload.get("sell_fees_kes"),
+    )
+    if closed is None:
+        return jsonify({"status": "error", "error": "Position not found"}), 404
+    companies = build_enriched_company_payload()
+    return jsonify({"status": "ok", "closed": closed, "portfolio": build_portfolio_snapshot(companies)})
+
+
+@app.route("/api/portfolio/delete", methods=["POST"])
+def api_portfolio_delete():
+    payload = request.get_json(force=True) or {}
+    pos_id = str(payload.get("id", "")).strip()
+    if not pos_id:
+        return jsonify({"status": "error", "error": "Missing position id"}), 400
+    ok = delete_position(pos_id)
+    companies = build_enriched_company_payload()
+    return jsonify({"status": "ok" if ok else "not_found", "portfolio": build_portfolio_snapshot(companies)})
+
+
 @app.route("/api/pdf/upload", methods=["POST"])
 def api_pdf_upload():
     os.makedirs(PDF_DIR, exist_ok=True)
@@ -523,9 +650,83 @@ def _alert_monitor_loop() -> None:
             _time.sleep(300)
 
 
+_OHLCV_SYNC_LOCK = threading.Lock()
+_OHLCV_SYNC_STATE = {
+    "running": False,
+    "last_run_utc": None,
+    "last_exit_code": None,
+    "last_summary": "",
+}
+
+
+def _run_ohlcv_stale_sync_bg(no_cooldown: bool = False) -> bool:
+    """Trigger incremental 5-TF OHLCV sync via nse-charting-app/precache_nse.py in background."""
+    with _OHLCV_SYNC_LOCK:
+        if _OHLCV_SYNC_STATE["running"]:
+            return False
+        _OHLCV_SYNC_STATE["running"] = True
+
+    def _worker() -> None:
+        try:
+            py_exe = r"C:\Users\Alex\nse-charting-app\.venv\Scripts\python.exe"
+            script = r"C:\Users\Alex\nse-charting-app\precache_nse.py"
+            if not os.path.exists(py_exe) or not os.path.exists(script):
+                _OHLCV_SYNC_STATE["last_summary"] = "Charting app sync script not found."
+                _OHLCV_SYNC_STATE["last_exit_code"] = -1
+                return
+            cmd = [py_exe, script, "--quiet"]
+            if no_cooldown:
+                cmd.append("--no-cooldown")
+            proc = subprocess.run(
+                cmd,
+                cwd=r"C:\Users\Alex\nse-charting-app",
+                capture_output=True,
+                text=True,
+                timeout=900,
+                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0x08000000),
+            )
+            out_lines = [ln.strip() for ln in (proc.stdout or "").splitlines() if ln.strip()]
+            _OHLCV_SYNC_STATE["last_exit_code"] = proc.returncode
+            _OHLCV_SYNC_STATE["last_summary"] = out_lines[-1] if out_lines else f"Exit {proc.returncode}"
+            _OHLCV_SYNC_STATE["last_run_utc"] = _time.strftime("%Y-%m-%dT%H:%M:%SZ", _time.gmtime())
+            # Invalidate enriched payload cache so fresh 5-TF bars reflect immediately
+            _ENRICHED_CACHE["ts"] = 0.0
+        except Exception as exc:
+            _OHLCV_SYNC_STATE["last_exit_code"] = -1
+            _OHLCV_SYNC_STATE["last_summary"] = f"Sync error: {exc}"
+        finally:
+            with _OHLCV_SYNC_LOCK:
+                _OHLCV_SYNC_STATE["running"] = False
+
+    threading.Thread(target=_worker, daemon=True).start()
+    return True
+
+
+@app.route("/api/sync_stale_ohlcv", methods=["GET", "POST"])
+def api_sync_stale_ohlcv():
+    if request.method == "POST":
+        payload = request.get_json(silent=True) or {}
+        started = _run_ohlcv_stale_sync_bg(no_cooldown=bool(payload.get("no_cooldown", False)))
+        return jsonify({"started": started, "state": dict(_OHLCV_SYNC_STATE)})
+    return jsonify({"state": dict(_OHLCV_SYNC_STATE)})
+
+
+def _ohlcv_daily_sync_loop() -> None:
+    """Keep nse_data.db fresh across all 5 TFs automatically (checks once at boot + every 4h)."""
+    _time.sleep(25)
+    while True:
+        try:
+            _run_ohlcv_stale_sync_bg(no_cooldown=False)
+        except Exception as exc:
+            print(f"[ohlcv_daily_sync_loop warning]: {exc}")
+        _time.sleep(4 * 3600)
+
+
 if __name__ == "__main__":
     _mon_thread = threading.Thread(target=_alert_monitor_loop, daemon=True)
     _mon_thread.start()
+    _ohlcv_thread = threading.Thread(target=_ohlcv_daily_sync_loop, daemon=True)
+    _ohlcv_thread.start()
     print("=" * 88)
     print("  KENYA NSE 'AXE & TAYLOR' EQUITY INTELLIGENCE & FORENSIC TERMINAL (v2 LIVE)")
     print(f"  7-Year Audited CSV Vault : {MASTER_CSV_PATH}")

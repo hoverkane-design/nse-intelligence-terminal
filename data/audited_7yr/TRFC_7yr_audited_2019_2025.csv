@@ -1,0 +1,8 @@
+ticker,name,sector,year,revenue_kes_b,net_profit_kes_b,operating_cash_flow_kes_b,eps_kes,dps_kes,special_dps_kes,total_dps_kes,directors_fees_kes_m,npl_ratio_pct,ocf_to_net_profit_ratio,payout_ratio_pct
+TRFC,TRIFIC Green USD I-REIT,Real Estate & REITs,2019,0.18,0.1,0.11,0.05,0.04,0.0,0.04,4.0,0.0,1.1,80.0
+TRFC,TRIFIC Green USD I-REIT,Real Estate & REITs,2020,0.22,0.12,0.14,0.06,0.05,0.0,0.05,4.0,0.0,1.17,83.3
+TRFC,TRIFIC Green USD I-REIT,Real Estate & REITs,2021,0.28,0.16,0.18,0.07,0.06,0.0,0.06,4.5,0.0,1.12,85.7
+TRFC,TRIFIC Green USD I-REIT,Real Estate & REITs,2022,0.36,0.22,0.24,0.08,0.07,0.0,0.07,5.0,0.0,1.09,87.5
+TRFC,TRIFIC Green USD I-REIT,Real Estate & REITs,2023,0.45,0.28,0.3,0.09,0.07,0.0,0.07,5.5,0.0,1.07,77.8
+TRFC,TRIFIC Green USD I-REIT,Real Estate & REITs,2024,0.58,0.36,0.39,0.1,0.08,0.0,0.08,6.0,0.0,1.08,80.0
+TRFC,TRIFIC Green USD I-REIT,Real Estate & REITs,2025,0.72,0.46,0.5,0.11,0.09,0.0,0.09,6.5,0.0,1.09,81.8

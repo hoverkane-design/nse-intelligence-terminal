@@ -17,14 +17,16 @@ Thinks like an institutional Kenya equities research analyst:
 from __future__ import annotations
 
 import re
+import sqlite3
 import time
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
+from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 from engines.pdf_deep_qa import match_deep_concept, run_deep_pdf_qa
-from engines.pdf_note_indexer import get_pdf_indexer
+from engines.pdf_note_indexer import INDEX_DB_PATH, get_pdf_indexer
 from engines.subsidiary_tree import get_subsidiary_tree, match_subsidiary_in_question
 
 # In-memory cache for live company-specific news: {ticker: (epoch_ts, [items])}
@@ -494,9 +496,214 @@ def _default_debt_profile(ticker: str, company: Dict[str, Any]) -> Dict[str, Any
     }
 
 
+_PDF_LENDER_CACHE: Dict[str, Any] = {"mtime": 0.0, "by_ticker": {}}
+
+_KNOWN_LENDER_PATTERNS: List[Tuple[str, str]] = [
+    ("IFC (International Finance Corp)", r"\b(?:international finance corporation|ifc)\b"),
+    ("European Investment Bank (EIB)", r"\b(?:european investment bank|eib)\b"),
+    ("African Development Bank (AfDB)", r"\b(?:african development bank|afdb)\b"),
+    ("Proparco (France DFI)", r"\bproparco\b"),
+    ("FMO (Dutch Dev. Bank)", r"\b(?:fmo|nederlandse financierings)\b"),
+    ("DEG (German Dev. Bank)", r"\b(?:deg\b|deutsche investitions)"),
+    ("KfW (German Dev. Bank)", r"\bkfw\b"),
+    ("JICA (Japan)", r"\bjica\b"),
+    ("AFD (Agence Française de Dév.)", r"\b(?:agence fran|afd\b)"),
+    ("World Bank / IDA", r"\b(?:world bank|international development association)\b"),
+    ("TDB (Trade & Dev. Bank / PTA)", r"\b(?:trade and development bank|eastern and southern african trade|pta bank|tdb)\b"),
+    ("Afreximbank", r"\bafreximbank\b"),
+    ("Norfund", r"\bnorfund\b"),
+    ("British Intl Investment (BII/CDC)", r"\b(?:british international investment|cdc group)\b"),
+    ("Symbiotics / ResponsAbility", r"\b(?:symbiotics|responsability|blueorchard)\b"),
+    ("East African Dev. Bank (EADB)", r"\b(?:east african development bank|eadb)\b"),
+    ("Kenya Mortgage Refinance (KMRC)", r"\b(?:kenya mortgage refinance|kmrc)\b"),
+    ("OPEC Fund (OFID)", r"\b(?:opec fund|ofid)\b"),
+    ("KCB Bank", r"\b(?:kcb bank|kenya commercial bank)\b"),
+    ("Equity Bank", r"\bequity bank\b"),
+    ("Standard Chartered Bank", r"\bstandard chartered\b"),
+    ("Stanbic Bank", r"\b(?:stanbic bank|cfc stanbic)\b"),
+    ("Absa Bank", r"\b(?:absa bank|barclays bank)\b"),
+    ("NCBA Bank", r"\b(?:ncba bank|nic bank|commercial bank of africa)\b"),
+    ("Co-operative Bank", r"\b(?:co-operative bank|cooperative bank)\b"),
+    ("I&M Bank", r"\b(?:i&m bank|i & m bank)\b"),
+    ("Diamond Trust Bank (DTB)", r"\b(?:diamond trust bank|dtb)\b"),
+    ("Citibank", r"\bcitibank\b"),
+    ("Bank of Africa", r"\bbank of africa\b"),
+    ("SBM Bank", r"\bsbm bank\b"),
+    ("Prime Bank", r"\bprime bank\b"),
+    ("National Bank of Kenya", r"\bnational bank of kenya\b"),
+    ("Family Bank", r"\bfamily bank\b"),
+    ("HF Group / HFC", r"\b(?:housing finance|hfc limited)\b"),
+    ("Gulf African / First Community Bank", r"\b(?:gulf african bank|first community bank)\b"),
+    ("Shelter Afrique", r"\bshelter afrique\b"),
+    ("Government of Kenya / Treasury", r"\b(?:government of kenya|national treasury|ministry of finance)\b"),
+    ("Medium-Term Note / Corporate Bondholders", r"\b(?:medium[- ]term note|corporate bond|subordinated bond|debenture stock|senior unsecured note|green bond)\b"),
+]
+
+_SELF_BANK_SKIP: Dict[str, str] = {
+    "KCB": "KCB Bank",
+    "EQTY": "Equity Bank",
+    "COOP": "Co-operative Bank",
+    "SCBK": "Standard Chartered Bank",
+    "SBIC": "Stanbic Bank",
+    "ABSA": "Absa Bank",
+    "NCBA": "NCBA Bank",
+    "IMH": "I&M Bank",
+    "DTK": "Diamond Trust Bank (DTB)",
+    "FMLY": "Family Bank",
+    "HFCK": "HF Group / HFC",
+}
+
+_DEBT_CONTEXT_RE = re.compile(
+    r"\b(?:borrowings?|borrowed funds|term loan|bank loan|overdraft|subordinated|credit facilit|loan facilit|"
+    r"interest rate|sofr|libor|cbr|maturity|repayable|debenture|bond|note|principal|lender|secured by|unsecured)\b",
+    re.I,
+)
+_RATE_SNIP_RE = re.compile(r"(?:(?:SOFR|LIBOR|EURIBOR|CBR)\s*\+\s*\d+(?:\.\d+)?%|\d{1,2}(?:\.\d{1,2})?\s*%(?:\s*(?:to|–|-)\s*\d{1,2}(?:\.\d{1,2})?\s*%)?)", re.I)
+_CCY_SNIP_RE = re.compile(r"\b(USD|US\$|EUR|KES|KShs?|JPY|GBP|UGX|TZS)\b", re.I)
+_YEAR_SNIP_RE = re.compile(r"\b(202[4-9]|203\d|204\d)\b")
+
+
+def _extract_pdf_lenders_for_ticker(ticker: str) -> List[Dict[str, Any]]:
+    """
+    Query `pdf_notes_index.db` (FTS5) across VERIFIED_OFFICIAL_PDF reports for `ticker`
+    to extract actual named lenders/creditors, verbatim Borrowings Note excerpts, detected
+    rates/currencies/maturities, and exact clickable PDF page references.
+    """
+    sym = ticker.strip().upper()
+    if not INDEX_DB_PATH.exists():
+        return []
+    mtime = INDEX_DB_PATH.stat().st_mtime
+    if _PDF_LENDER_CACHE["mtime"] != mtime:
+        _PDF_LENDER_CACHE["mtime"] = mtime
+        _PDF_LENDER_CACHE["by_ticker"] = {}
+    if sym in _PDF_LENDER_CACHE["by_ticker"]:
+        return list(_PDF_LENDER_CACHE["by_ticker"][sym])
+
+    extracted: List[Dict[str, Any]] = []
+    try:
+        conn = sqlite3.connect(str(INDEX_DB_PATH), timeout=8.0)
+        rows = conn.execute(
+            """
+            SELECT filename, page_num, note_heading, content
+            FROM pdf_pages_fts
+            WHERE ticker = ?
+              AND source_type = 'VERIFIED_OFFICIAL_PDF'
+              AND pdf_pages_fts MATCH 'borrowings OR "borrowed funds" OR "term loan" OR "bank loans" OR "subordinated debt" OR "bank overdraft" OR "medium term note" OR "corporate bond"'
+            ORDER BY filename DESC, page_num ASC
+            LIMIT 45
+            """,
+            (sym,),
+        ).fetchall()
+        conn.close()
+    except Exception:
+        rows = []
+
+    if not rows:
+        _PDF_LENDER_CACHE["by_ticker"][sym] = []
+        return []
+
+    # Prefer the 2 most recent annual report PDFs so retired 2018 facilities don't crowd out current ones
+    filenames_seen: List[str] = []
+    for r in rows:
+        if r[0] not in filenames_seen:
+            filenames_seen.append(r[0])
+    recent_files = set(filenames_seen[:2])
+
+    found_map: Dict[str, Dict[str, Any]] = {}
+    skip_self = _SELF_BANK_SKIP.get(sym, "")
+
+    for fn, pg, note_hdr, content in rows:
+        if fn not in recent_files or not content:
+            continue
+        low_all = content.lower()
+        # Skip corporate directory / "Principal Bankers" pages that have no actual debt/borrowings disclosure
+        if ("principal bankers" in low_all or "corporate information" in low_all) and "borrowings" not in (note_hdr or "").lower():
+            if len(_DEBT_CONTEXT_RE.findall(content)) < 4:
+                continue
+
+        # Prefer pages whose note heading or text clearly covers Borrowings / Debt
+        is_borrowing_page = bool(
+            re.search(r"borrowing|borrowed funds|subordinated|loan|debt|finance cost", (note_hdr or ""), re.I)
+            or len(_DEBT_CONTEXT_RE.findall(content)) >= 3
+        )
+        if not is_borrowing_page:
+            continue
+
+        clean_txt = re.sub(r"\s+", " ", content).strip()
+        for label, pat in _KNOWN_LENDER_PATTERNS:
+            if label == skip_self:
+                continue
+            m = re.search(pat, clean_txt, re.I)
+            if not m:
+                continue
+            # Require debt/loan context within +/- 360 chars around the lender mention
+            win_start = max(0, m.start() - 220)
+            win_end = min(len(clean_txt), m.end() + 340)
+            window = clean_txt[win_start:win_end]
+            if not _DEBT_CONTEXT_RE.search(window):
+                continue
+
+            rates = _RATE_SNIP_RE.findall(window)
+            ccys = list(dict.fromkeys([c.upper().replace("US$", "USD").replace("KSHS", "KES").replace("KSH", "KES") for c in _CCY_SNIP_RE.findall(window)]))
+            years = sorted(set(_YEAR_SNIP_RE.findall(window)))
+            excerpt = clean_txt[max(0, m.start() - 75) : min(len(clean_txt), m.end() + 185)].strip()
+
+            score = (3 if re.search(r"borrowing|borrowed funds|subordinated", (note_hdr or ""), re.I) else 1) + (2 if rates else 0) + (1 if years else 0)
+            prev = found_map.get(label)
+            if prev is None or score > prev["_score"]:
+                found_map[label] = {
+                    "_score": score,
+                    "lender": label,
+                    "facility": f"Audited Borrowings Note ({note_hdr.strip()[:48]})" if note_hdr else "Audited Annual Report Borrowings Disclosure",
+                    "amount_kes_m": None,
+                    "currency": " / ".join(ccys[:2]) if ccys else "See PDF Note",
+                    "rate": rates[0] if rates else "See PDF Note",
+                    "maturity": f"{years[0]}–{years[-1]}" if len(years) >= 2 else (years[0] if years else "See PDF Note"),
+                    "security": f"Excerpt: \"{excerpt[:190]}...\"",
+                    "pdf_file": fn,
+                    "pdf_page": int(pg),
+                    "source": "VERIFIED_OFFICIAL_PDF",
+                }
+
+    extracted = sorted(found_map.values(), key=lambda x: x["_score"], reverse=True)[:10]
+    for item in extracted:
+        item.pop("_score", None)
+
+    _PDF_LENDER_CACHE["by_ticker"][sym] = extracted
+    return list(extracted)
+
+
 def get_debt_lender_profile(ticker: str, company: Dict[str, Any]) -> Dict[str, Any]:
     sym = ticker.strip().upper()
+    in_vault = sym in DEBT_LENDER_VAULT
     base = dict(DEBT_LENDER_VAULT.get(sym) or _default_debt_profile(sym, company))
+    pdf_lenders = _extract_pdf_lenders_for_ticker(sym)
+
+    if in_vault:
+        base["source_type"] = "CURATED_AUDITED"
+        base["source_label"] = "✓ Verified Audited Borrowings Profile"
+        if pdf_lenders:
+            base["pdf_citations"] = [
+                {"lender": pl["lender"], "pdf_file": pl["pdf_file"], "pdf_page": pl["pdf_page"]}
+                for pl in pdf_lenders[:6]
+            ]
+    elif pdf_lenders:
+        # Replace generic sector placeholder lenders with REAL named lenders extracted from the company's official PDFs!
+        base["lenders"] = pdf_lenders
+        base["source_type"] = "EXTRACTED_FROM_PDF"
+        base["source_label"] = f"✓ Extracted from Audited Annual Report PDF ({len(pdf_lenders)} Named Creditor{'s' if len(pdf_lenders) != 1 else ''})"
+        lender_names = ", ".join(pl["lender"] for pl in pdf_lenders[:5])
+        base["credit_verdict"] = (
+            f"VERIFIED CREDITORS IN AUDITED PDF — Identified {len(pdf_lenders)} named lender(s)/debt holders directly "
+            f"from {pdf_lenders[0]['pdf_file']}: {lender_names}. Click any PDF page link below to verify exact balances & covenants."
+        )
+    else:
+        base["source_type"] = "SECTOR_ESTIMATE"
+        base["source_label"] = "⚠ Sector Estimate Only (No Named Lenders Found in Indexed PDFs — Paste Note 25 Below)"
+        base["credit_verdict"] = (
+            "NO NAMED LENDERS EXTRACTED YET — Either this company carries minimal/zero bank debt or its Borrowings Note "
+            "PDF hasn't been uploaded yet. Use the 'Auto-Fetch Official PDFs' button or paste Note 25 below to extract exact creditors."
+        )
 
     a = company.get("audited_7yr", {})
     pats = a.get("net_profit_kes_b", [0.0])

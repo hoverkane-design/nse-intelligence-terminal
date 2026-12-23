@@ -1,0 +1,167 @@
+{
+  "cached_at": 1797993257.629806,
+  "items": [
+    {
+      "source": "Business Daily Markets",
+      "title": "Banks cut returns on deposits faster than lending rates as CBK eases policy",
+      "url": "https://www.businessdailyafrica.com/bd/markets/market-news/banks-cut-returns-on-deposits-faster-than-lending-rates-11258434",
+      "published": "6 hours ago - 5 min read",
+      "tickers": "KCB, EQTY, COOP",
+      "taylor_knock_on": "Banking transmission -> check CBK capital/NPL impact & T-bond yields across KCB, EQTY, COOP.",
+      "status": "LIVE_ARTICLE"
+    },
+    {
+      "source": "Business Daily Markets",
+      "title": "CBK seeks Sh70bn from January bonds auction",
+      "url": "https://www.businessdailyafrica.com/bd/markets/capital-markets/cbk-seeks-sh70bn-from-january-bonds-auction-11252338",
+      "published": "Latest",
+      "tickers": "KCB, EQTY, COOP",
+      "taylor_knock_on": "Banking transmission -> check CBK capital/NPL impact & T-bond yields across KCB, EQTY, COOP.",
+      "status": "LIVE_ARTICLE"
+    },
+    {
+      "source": "Business Daily Markets",
+      "title": "How sky-high demand for NSE \u2018basket\u2019 of bank stocks spooked issuer",
+      "url": "https://www.businessdailyafrica.com/bd/markets/capital-markets/demand-for-nse-basket-of-bank-stocks-spooked-issuer-11251056",
+      "published": "Latest",
+      "tickers": "NSE",
+      "taylor_knock_on": "Direct NSE issuer catalyst -> cross-check against audited annual report notes for NSE.",
+      "status": "LIVE_ARTICLE"
+    },
+    {
+      "source": "Business Daily Corporate",
+      "title": "Uchumi profit jumps fivefold to Sh51.2m as sales recover",
+      "url": "https://www.businessdailyafrica.com/bd/corporate/companies/uchumi-profit-jumps-fivefold-to-sh51-2m-as-sales-recover-11258432",
+      "published": "6 hours ago - 3 min read",
+      "tickers": "UCHM",
+      "taylor_knock_on": "Direct NSE issuer catalyst -> cross-check against audited annual report notes for UCHM.",
+      "status": "LIVE_ARTICLE"
+    },
+    {
+      "source": "Business Daily Corporate",
+      "title": "EABL takeover delay clouds Asahi\u2019s premium beer plans",
+      "url": "https://www.businessdailyafrica.com/bd/corporate/companies/eabl-takeover-delay-clouds-asahi-s-premium-beer-plans-11258154",
+      "published": "11 hours ago - 3 min read",
+      "tickers": "EABL",
+      "taylor_knock_on": "Direct NSE issuer catalyst -> cross-check against audited annual report notes for EABL.",
+      "status": "LIVE_ARTICLE"
+    },
+    {
+      "source": "Business Daily Corporate",
+      "title": "Safaricom pumps over half of Sh20bn green bond cash into 5G sites",
+      "url": "https://www.businessdailyafrica.com/bd/corporate/technology/safaricom-pumps-half-of-sh20bn-green-bond-cash-into-5g-sites-11258124",
+      "published": "11 hours ago - 3 min read",
+      "tickers": "SCOM",
+      "taylor_knock_on": "Direct NSE issuer catalyst -> cross-check against audited annual report notes for SCOM.",
+      "status": "LIVE_ARTICLE"
+    },
+    {
+      "source": "Business Daily Corporate",
+      "title": "Kenya hits geothermal permit speculators with 5-year rule",
+      "url": "https://www.businessdailyafrica.com/bd/corporate/industry/kenya-hits-geothermal-permit-speculators-with-5-year-rule-11257458",
+      "published": "22 hours ago - 5 min read",
+      "tickers": "KEGN",
+      "taylor_knock_on": "Energy & power transmission -> check tariff, hydro dispatch, or EPRA fuel pass-through for KEGN.",
+      "status": "LIVE_ARTICLE"
+    },
+    {
+      "source": "Capital FM Business",
+      "title": "EABL deal with Asahi delayed to 2027 over court order",
+      "url": "https://capitalfm.africa/eabl-deal-with-asahi-delayed-to-2027-over-court-order/?utm_source=rss&utm_medium=feed&utm_campaign=feed-business",
+      "published": "Tue, 22 Dec 2026 10:12",
+      "tickers": "EABL",
+      "taylor_knock_on": "Direct NSE issuer catalyst -> cross-check against audited annual report notes for EABL.",
+      "status": "LIVE_ARTICLE"
+    },
+    {
+      "source": "Kenyan Wall Street",
+      "title": "\u2018African Banks Can Lead,\u2019 CRDB\u2019s Joseph Maji on Turning Climate Pledges Into Capital",
+      "url": "https://kenyanwallstreet.com/african-banks-can-lead-crd-bs-joseph-maji-on-turning-climate-pledges-into-capital",
+      "published": "Live",
+      "tickers": "KCB, EQTY, COOP",
+      "taylor_knock_on": "Banking transmission -> check CBK capital/NPL impact & T-bond yields across KCB, EQTY, COOP.",
+      "status": "LIVE_ARTICLE"
+    },
+    {
+      "source": "Kenyan Wall Street",
+      "title": "Can Kenya retire petrol boda bodas in a decade?",
+      "url": "https://kenyanwallstreet.com/newsletter/from-lagos-to-nairobi-dangote-refinery-is-cooking-60d1c00b4adada2f",
+      "published": "Live",
+      "tickers": "TOTL, KNRE",
+      "taylor_knock_on": "Energy & power transmission -> check tariff, hydro dispatch, or EPRA fuel pass-through for TOTL, KNRE.",
+      "status": "LIVE_ARTICLE"
+    },
+    {
+      "source": "Business Daily Markets",
+      "title": "Where investors earned and lost money in 2026",
+      "url": "https://www.businessdailyafrica.com/bd/markets/capital-markets/where-investors-earned-and-lost-money-in-2026-11257446",
+      "published": "23 hours ago - 6 min read",
+      "tickers": "NSE MACRO",
+      "taylor_knock_on": "Live Kenyan business dispatch \u2014 verify impact against sector supply chain & latest annual report notes.",
+      "status": "LIVE_ARTICLE"
+    },
+    {
+      "source": "Business Daily Markets",
+      "title": "Hass, Dalbit among nine firms picked to supply Tanzania with fuel",
+      "url": "https://www.businessdailyafrica.com/bd/markets/commodities/hass-dalbit-picked-to-supply-tanzania-with-fuel-11257280",
+      "published": "Yesterday - 4 min read",
+      "tickers": "NSE MACRO",
+      "taylor_knock_on": "Live Kenyan business dispatch \u2014 verify impact against sector supply chain & latest annual report notes.",
+      "status": "LIVE_ARTICLE"
+    },
+    {
+      "source": "Business Daily Markets",
+      "title": "NSE-listed banking ETF hits 10pc of targeted float",
+      "url": "https://www.businessdailyafrica.com/bd/markets/capital-markets/nse-listed-banking-etf-hits-10pc-of-targeted-float-11253682",
+      "published": "Latest",
+      "tickers": "NSE MACRO",
+      "taylor_knock_on": "Live Kenyan business dispatch \u2014 verify impact against sector supply chain & latest annual report notes.",
+      "status": "LIVE_ARTICLE"
+    },
+    {
+      "source": "Business Daily Markets",
+      "title": "Share trading costs to rise from January on higher CDSC fees",
+      "url": "https://www.businessdailyafrica.com/bd/markets/capital-markets/share-trading-costs-to-rise-from-january-on-higher-cdsc-fees-11253684",
+      "published": "Latest",
+      "tickers": "NSE MACRO",
+      "taylor_knock_on": "Live Kenyan business dispatch \u2014 verify impact against sector supply chain & latest annual report notes.",
+      "status": "LIVE_ARTICLE"
+    },
+    {
+      "source": "Business Daily Markets",
+      "title": "ABC Capital now distances itself from parent\u2019s woes",
+      "url": "https://www.businessdailyafrica.com/bd/markets/capital-markets/abc-capital-now-distances-itself-from-parent-s-woes-11252350",
+      "published": "Latest",
+      "tickers": "NSE MACRO",
+      "taylor_knock_on": "Live Kenyan business dispatch \u2014 verify impact against sector supply chain & latest annual report notes.",
+      "status": "LIVE_ARTICLE"
+    },
+    {
+      "source": "Business Daily Corporate",
+      "title": "NBK loses bid to halt audit in Sh1.95bn Islamic financing dispute",
+      "url": "https://www.businessdailyafrica.com/bd/corporate/companies/nbk-loses-bid-halt-audit-sh1-95bn-islamic-financing-dispute-11258436",
+      "published": "6 hours ago - 4 min read",
+      "tickers": "NSE MACRO",
+      "taylor_knock_on": "Live Kenyan business dispatch \u2014 verify impact against sector supply chain & latest annual report notes.",
+      "status": "LIVE_ARTICLE"
+    },
+    {
+      "source": "Business Daily Corporate",
+      "title": "Unilever loses trademark fight over Sunlight detergent packaging",
+      "url": "https://www.businessdailyafrica.com/bd/corporate/companies/unilever-loses-trademark-fight-over-sunlight-detergent-packaging-11257932",
+      "published": "12 hours ago - 4 min read",
+      "tickers": "NSE MACRO",
+      "taylor_knock_on": "Live Kenyan business dispatch \u2014 verify impact against sector supply chain & latest annual report notes.",
+      "status": "LIVE_ARTICLE"
+    },
+    {
+      "source": "Business Daily Corporate",
+      "title": "Liz Aluvanze on what\u2019s driving domestic air travel boom despite rising costs",
+      "url": "https://www.businessdailyafrica.com/bd/corporate/boss-talk/what-driving-domestic-air-travel-boom-despite-rising-costs-11253760",
+      "published": "Latest",
+      "tickers": "NSE MACRO",
+      "taylor_knock_on": "Live Kenyan business dispatch \u2014 verify impact against sector supply chain & latest annual report notes.",
+      "status": "LIVE_ARTICLE"
+    }
+  ]
+}

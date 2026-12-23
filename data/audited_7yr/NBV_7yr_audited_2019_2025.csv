@@ -1,0 +1,8 @@
+ticker,name,sector,year,revenue_kes_b,net_profit_kes_b,operating_cash_flow_kes_b,eps_kes,dps_kes,special_dps_kes,total_dps_kes,directors_fees_kes_m,npl_ratio_pct,ocf_to_net_profit_ratio,payout_ratio_pct
+NBV,Nairobi Business Ventures Ltd.,Manufacturing & Industrials,2019,0.05,-0.04,-0.02,-0.15,0.0,0.0,0.0,4.0,0.0,0.5,0.0
+NBV,Nairobi Business Ventures Ltd.,Manufacturing & Industrials,2020,0.08,-0.03,-0.01,-0.08,0.0,0.0,0.0,5.0,0.0,0.33,0.0
+NBV,Nairobi Business Ventures Ltd.,Manufacturing & Industrials,2021,0.12,0.03,0.02,0.03,0.0,0.0,0.0,7.0,0.0,0.67,0.0
+NBV,Nairobi Business Ventures Ltd.,Manufacturing & Industrials,2022,0.35,0.02,0.03,0.02,0.0,0.0,0.0,9.0,0.0,1.5,0.0
+NBV,Nairobi Business Ventures Ltd.,Manufacturing & Industrials,2023,0.62,0.04,0.05,0.03,0.0,0.0,0.0,10.0,0.0,1.25,0.0
+NBV,Nairobi Business Ventures Ltd.,Manufacturing & Industrials,2024,0.78,0.03,0.04,0.02,0.0,0.0,0.0,11.0,0.0,1.33,0.0
+NBV,Nairobi Business Ventures Ltd.,Manufacturing & Industrials,2025,0.85,0.04,0.05,0.03,0.0,0.0,0.0,12.0,0.0,1.25,0.0

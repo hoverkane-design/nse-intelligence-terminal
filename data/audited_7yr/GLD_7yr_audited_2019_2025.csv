@@ -1,0 +1,8 @@
+ticker,name,sector,year,revenue_kes_b,net_profit_kes_b,operating_cash_flow_kes_b,eps_kes,dps_kes,special_dps_kes,total_dps_kes,directors_fees_kes_m,npl_ratio_pct,ocf_to_net_profit_ratio,payout_ratio_pct
+GLD,NEW GOLD ISSUER LTD. (Absa Gold ETF),ETFs & Global Trackers,2019,0.05,0.04,0.04,150.0,0.0,0.0,0.0,2.0,0.0,1.0,0.0
+GLD,NEW GOLD ISSUER LTD. (Absa Gold ETF),ETFs & Global Trackers,2020,0.06,0.05,0.05,210.0,0.0,0.0,0.0,2.0,0.0,1.0,0.0
+GLD,NEW GOLD ISSUER LTD. (Absa Gold ETF),ETFs & Global Trackers,2021,0.07,0.06,0.06,195.0,0.0,0.0,0.0,2.0,0.0,1.0,0.0
+GLD,NEW GOLD ISSUER LTD. (Absa Gold ETF),ETFs & Global Trackers,2022,0.08,0.07,0.07,220.0,0.0,0.0,0.0,2.0,0.0,1.0,0.0
+GLD,NEW GOLD ISSUER LTD. (Absa Gold ETF),ETFs & Global Trackers,2023,0.1,0.09,0.09,310.0,0.0,0.0,0.0,2.0,0.0,1.0,0.0
+GLD,NEW GOLD ISSUER LTD. (Absa Gold ETF),ETFs & Global Trackers,2024,0.14,0.12,0.12,520.0,0.0,0.0,0.0,2.5,0.0,1.0,0.0
+GLD,NEW GOLD ISSUER LTD. (Absa Gold ETF),ETFs & Global Trackers,2025,0.18,0.16,0.16,680.0,0.0,0.0,0.0,2.5,0.0,1.0,0.0

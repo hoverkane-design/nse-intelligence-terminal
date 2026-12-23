@@ -13,6 +13,11 @@ LIVE_MARKET_CACHE = os.path.join(DATA_DIR, "live_nse_market_snapshot.json")
 EXCLUDED_TICKERS = {"BAMB", "CABL", "TCL", "KQ"}
 # Auto-refresh cached snapshot when older than 180 seconds
 SNAPSHOT_TTL_SEC = 180
+# Refresh official NASI index from AFX at most every 10 minutes
+NASI_REFRESH_TTL_SEC = 600
+# Brief offline cooldown so repeated page loads don't stall waiting for DNS/socket timeouts
+_OFFLINE_COOLDOWN_SEC = 45
+_LAST_SYNC_FAIL_EPOCH = 0.0
 
 
 def curl_get(url: str, timeout: int = 15) -> str:
@@ -23,7 +28,14 @@ def curl_get(url: str, timeout: int = 15) -> str:
             "-A", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
             url,
         ]
-        res = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="ignore")
+        res = subprocess.run(
+            cmd,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="ignore",
+            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0x08000000),
+        )
         if res.stdout:
             return res.stdout
     except Exception:
@@ -117,6 +129,8 @@ def scrape_tradingview_nse() -> dict:
         "scraped_epoch": time.time(),
         "source": "TradingView Live NSEKE Exchange Feed",
         "nasi_index": prev_cache.get("nasi_index"),
+        "nasi_base_index": prev_cache.get("nasi_base_index") or prev_cache.get("nasi_index"),
+        "nasi_fetched_epoch": prev_cache.get("nasi_fetched_epoch", 0.0),
         "nasi_change": prev_cache.get("nasi_change"),
         "nasi_ytd": prev_cache.get("nasi_ytd"),
         "market_cap": None,
@@ -195,18 +209,43 @@ def scrape_tradingview_nse() -> dict:
             "history_10d": old_entry.get("history_10d", []),
         }
 
-    # Compute live NSE total market cap & NASI estimate from cap-weighted change
+    # Compute live NSE total market cap & cap-weighted move as fallback until official NASI refresh
     if total_mcap > 0:
         result["market_cap"] = f"KES {total_mcap / 1e12:.2f}Tr"
     if weighted_chg_den > 0:
         mkt_chg_pct = weighted_chg_num / weighted_chg_den
-        base_nasi = float(prev_cache.get("nasi_index") or 231.74)
-        # Keep exact NASI from AFX/NSE if available below; otherwise show live weighted move
         result["nasi_change"] = f"{mkt_chg_pct:+.2f}%"
+        base_nasi = float(result.get("nasi_base_index") or prev_cache.get("nasi_index") or 231.74)
         if not result.get("nasi_index"):
-            result["nasi_index"] = round(base_nasi, 2)
+            result["nasi_index"] = round(base_nasi * (1.0 + mkt_chg_pct / 100.0), 2)
 
     return result
+
+
+def fetch_official_nasi(timeout: int = 5) -> dict:
+    """Fetch official NASI index, daily change, YTD, and market cap from afx.kwayisi.org/nse/."""
+    html = curl_get("https://afx.kwayisi.org/nse/", timeout=timeout)
+    if not html:
+        return {}
+    m_nasi = re.search(
+        r"NASI Index.*?<tbody[^>]*><tr><td>([0-9,\.]+)\s*<span[^>]*>\(([^)]+)\)</span><td[^>]*>([^<]+)<td>(KES\s*[0-9\.]+Tr)",
+        html,
+        re.I | re.S,
+    )
+    if not m_nasi:
+        return {}
+    try:
+        nasi_val = float(m_nasi.group(1).replace(",", ""))
+        return {
+            "nasi_index": round(nasi_val, 2),
+            "nasi_base_index": round(nasi_val, 2),
+            "nasi_change": m_nasi.group(2).strip(),
+            "nasi_ytd": m_nasi.group(3).strip(),
+            "market_cap": m_nasi.group(4).strip(),
+            "nasi_fetched_epoch": time.time(),
+        }
+    except Exception:
+        return {}
 
 
 def scrape_nse_main_table() -> dict:
@@ -267,26 +306,47 @@ def scrape_nse_main_table() -> dict:
     return result
 
 
-def sync_all_live_nse_data(target_tickers=None) -> dict:
+def sync_all_live_nse_data(target_tickers=None, force_nasi: bool = False) -> dict:
     """
     Fast live NSE market sync (<1s):
       1. Pulls real-time NSEKE prices, change, volume, P/E, EPS, yield, and performance via TradingView Kenya Scanner.
-      2. Optionally enriches NASI index from AFX if AFX is online (non-blocking 5s timeout).
+      2. Refreshes official NASI index from AFX when stale (>10 min) or forced (5s timeout).
       3. Saves fresh snapshot to `data/live_nse_market_snapshot.json`.
     """
+    global _LAST_SYNC_FAIL_EPOCH
     os.makedirs(DATA_DIR, exist_ok=True)
     snapshot = scrape_tradingview_nse()
 
     # Fallback to AFX if TradingView ever fails
     if not snapshot.get("tickers"):
         snapshot = scrape_nse_main_table()
+        if snapshot.get("nasi_index"):
+            snapshot["nasi_base_index"] = snapshot["nasi_index"]
+            snapshot["nasi_fetched_epoch"] = time.time()
+    else:
+        # Enrich with official NASI index from AFX if missing or older than NASI_REFRESH_TTL_SEC
+        last_nasi_ts = float(snapshot.get("nasi_fetched_epoch") or 0.0)
+        if force_nasi or not snapshot.get("nasi_index") or (time.time() - last_nasi_ts) >= NASI_REFRESH_TTL_SEC:
+            nasi_info = fetch_official_nasi(timeout=8)
+            if nasi_info.get("nasi_index"):
+                snapshot["nasi_index"] = nasi_info["nasi_index"]
+                snapshot["nasi_base_index"] = nasi_info["nasi_base_index"]
+                snapshot["nasi_fetched_epoch"] = nasi_info["nasi_fetched_epoch"]
+                if nasi_info.get("nasi_change"):
+                    snapshot["nasi_change"] = nasi_info["nasi_change"]
+                if nasi_info.get("nasi_ytd"):
+                    snapshot["nasi_ytd"] = nasi_info["nasi_ytd"]
+                if not snapshot.get("market_cap") and nasi_info.get("market_cap"):
+                    snapshot["market_cap"] = nasi_info["market_cap"]
 
     if not snapshot.get("tickers"):
+        _LAST_SYNC_FAIL_EPOCH = time.time()
         cached = _load_existing_cache()
         if cached:
             return cached
         return snapshot
 
+    _LAST_SYNC_FAIL_EPOCH = 0.0
     with open(LIVE_MARKET_CACHE, "w", encoding="utf-8") as f:
         json.dump(snapshot, f, indent=2)
     return snapshot
@@ -298,8 +358,11 @@ def load_live_nse_snapshot(force: bool = False) -> dict:
         try:
             age = time.time() - os.path.getmtime(LIVE_MARKET_CACHE)
             cached = _load_existing_cache()
-            if cached.get("tickers") and age < SNAPSHOT_TTL_SEC:
-                return cached
+            if cached.get("tickers"):
+                if age < SNAPSHOT_TTL_SEC:
+                    return cached
+                if _LAST_SYNC_FAIL_EPOCH and (time.time() - _LAST_SYNC_FAIL_EPOCH) < _OFFLINE_COOLDOWN_SEC:
+                    return cached
         except Exception:
             pass
     return sync_all_live_nse_data()

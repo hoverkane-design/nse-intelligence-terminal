@@ -22,7 +22,15 @@ def curl_fetch_html(url: str, timeout: int = 10) -> str:
             "-A", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
             url
         ]
-        res = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="ignore", timeout=timeout + 3)
+        res = subprocess.run(
+            cmd,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="ignore",
+            timeout=timeout + 3,
+            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0x08000000),
+        )
         return res.stdout or ""
     except Exception as e:
         print(f"[KMD curl_fetch_html error] {url}: {e}")
@@ -37,7 +45,12 @@ def curl_download_file(url: str, dest_path: str, timeout: int = 12) -> bool:
             "-o", dest_path,
             url
         ]
-        subprocess.run(cmd, capture_output=True, timeout=timeout + 3)
+        subprocess.run(
+            cmd,
+            capture_output=True,
+            timeout=timeout + 3,
+            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0x08000000),
+        )
         return os.path.exists(dest_path) and os.path.getsize(dest_path) > 1000
     except Exception as e:
         print(f"[KMD curl_download_file error] {url}: {e}")

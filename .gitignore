@@ -6,10 +6,12 @@ __pycache__/
 *.egg-info/
 .pytest_cache/
 
-# Local secrets & logs
+# Local secrets, personal portfolio & logs
 .env
 data/alerts_config.json
 data/alerts_history.json
+data/portfolio.json
+logs/
 *.log
 *.db-wal
 *.db-shm

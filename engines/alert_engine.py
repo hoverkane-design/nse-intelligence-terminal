@@ -39,6 +39,8 @@ DEFAULT_CONFIG: Dict[str, Any] = {
     "scan_entire_market_signals": True,
     "alert_on_news": True,
     "alert_on_support_zone": True,
+    "min_buy_upside_pct": 8.0,        # Must clear ~4.2% NSE round-trip fees with real profit room
+    "min_buy_turnover_kes": 250000.0, # Block 1-share / odd-lot NSE breakout spikes
     "cooldown_hours": 6,
     "interval_minutes": 10,
     "email_enabled": True,
@@ -149,17 +151,56 @@ def evaluate_live_alerts(
         # 1. Strict Strategy BUY (> +5.0) or SELL (< -5.0) Signal
         if in_watch or scan_all:
             if sc > 5.0:
-                alerts.append({
-                    "key": f"STRAT_BUY:{sym}:{sig}",
-                    "severity": "BULLISH",
-                    "type": "STRATEGY_BUY_SIGNAL",
-                    "ticker": sym,
-                    "title": f"{sym} ({comp['name']}): {sig} — Spot KES {spot:.2f} → Target KES {target:.2f} ({tgt_pct:+.1f}%)",
-                    "detail": f"5-TF Score {sc:+.1f}/8.0 | Alpha {alpha}/99 | {comp.get('target_basis', '')} | {comp.get('invalidation_label', '')}",
-                    "url": "",
-                    "triggered_at": now_str,
-                    "watched": in_watch,
-                })
+                tf_states = tech.get("tf_states") or {}
+                min_upside = float(cfg.get("min_buy_upside_pct") or 8.0)
+                min_turnover = float(cfg.get("min_buy_turnover_kes") or 250000.0)
+
+                # Filter A: Strict 4-TF alignment (1W + 1D + 4H + 2H ALL BULLISH, no 4H/2H internal bear break)
+                all4_bull = all(
+                    (tf_states.get(code) or {}).get("structure") == "BULLISH"
+                    for code in ("1W", "1D", "4H", "2H")
+                )
+                int_bear_break = any(
+                    (tf_states.get(code) or {}).get("internal_structure") == "BEARISH"
+                    for code in ("4H", "2H")
+                )
+
+                # Filter B: Fee-clearing upside (>= +8% gross vs ~4.2% NSE round-trip fees)
+                clears_fees = tgt_pct >= min_upside
+
+                # Filter C: AOI discipline (not fallen below 2H/1D AOI support, not chasing >4.5% above 2H AOI)
+                aoi_2h = (tf_states.get("2H") or {}).get("aoi") or {}
+                aoi_1d = (tf_states.get("1D") or {}).get("aoi") or {}
+                aoi_ok = True
+                if spot > 0:
+                    if aoi_2h.get("zone_low") and spot < float(aoi_2h["zone_low"]) * 0.995:
+                        aoi_ok = False
+                    elif aoi_1d.get("zone_low") and spot < float(aoi_1d["zone_low"]) * 0.995:
+                        aoi_ok = False
+                    elif aoi_2h.get("zone_high") and spot > float(aoi_2h["zone_high"]) * 1.045:
+                        aoi_ok = False
+
+                # Filter D: Anti-odd-lot liquidity check (blocks 1-share / 121-share NSE spike alerts)
+                day_vol = max(float(comp.get("live_volume") or 0.0), float(tech.get("tv_last_vol") or 0.0))
+                turnover_kes = day_vol * spot if (day_vol > 0 and spot > 0) else 0.0
+                liquid_ok = (day_vol == 0.0) or (turnover_kes >= min_turnover)
+
+                if all4_bull and not int_bear_break and clears_fees and aoi_ok and liquid_ok:
+                    alerts.append({
+                        "key": f"STRAT_BUY:{sym}:{sig}",
+                        "severity": "BULLISH",
+                        "type": "STRATEGY_BUY_SIGNAL",
+                        "ticker": sym,
+                        "title": f"{sym} ({comp['name']}): {sig} — Spot KES {spot:.2f} → Target KES {target:.2f} ({tgt_pct:+.1f}%)",
+                        "detail": (
+                            f"5-TF Score {sc:+.1f}/8.0 | Alpha {alpha}/99 | "
+                            f"4-TF Aligned + AOI Valid | Turnover KES {turnover_kes:,.0f} | "
+                            f"{comp.get('target_basis', '')} | {comp.get('invalidation_label', '')}"
+                        ),
+                        "url": "",
+                        "triggered_at": now_str,
+                        "watched": in_watch,
+                    })
             elif sc < -5.0:
                 alerts.append({
                     "key": f"STRAT_SELL:{sym}:{sig}",
@@ -267,13 +308,30 @@ def evaluate_live_alerts(
     return alerts
 
 
+def _ascii_header(text: str, max_len: int = 120) -> str:
+    """Convert Unicode punctuation to safe ASCII so HTTP headers never fail latin-1 encoding."""
+    cleaned = (
+        str(text or "")
+        .replace("\u2014", "-")
+        .replace("\u2013", "-")
+        .replace("\u2192", "->")
+        .replace("\u2022", "|")
+        .replace("\u2713", "OK")
+    )
+    cleaned = cleaned.encode("ascii", errors="ignore").decode("ascii")
+    return " ".join(cleaned.split())[:max_len]
+
+
 def send_email_alert(subject: str, html_body: str, text_body: str, cfg: Optional[Dict[str, Any]] = None) -> Tuple[bool, str]:
-    """Send outbound TLS email via SMTP (e.g., Gmail App Password -> instant phone push)."""
+    """Send outbound TLS/SSL email via SMTP (auto-falls back from STARTTLS 587 to SMTP_SSL 465)."""
     cfg = cfg or load_alerts_config()
     host = str(cfg.get("smtp_host") or "smtp.gmail.com").strip()
     port = int(cfg.get("smtp_port") or 587)
     user = str(cfg.get("smtp_user") or "").strip()
     pw = str(cfg.get("smtp_pass") or "").strip()
+    if "gmail.com" in host.lower():
+        # Google displays 16-char App Passwords with spaces ("xxxx xxxx xxxx xxxx"); strip them safely
+        pw = pw.replace(" ", "")
     to_addr = str(cfg.get("recipient_email") or user).strip()
 
     if not user or not pw or not to_addr:
@@ -286,33 +344,74 @@ def send_email_alert(subject: str, html_body: str, text_body: str, cfg: Optional
     msg.attach(MIMEText(text_body, "plain", "utf-8"))
     msg.attach(MIMEText(html_body, "html", "utf-8"))
 
-    try:
-        context = ssl.create_default_context()
-        with smtplib.SMTP(host, port, timeout=15) as server:
-            server.ehlo()
-            server.starttls(context=context)
-            server.ehlo()
-            server.login(user, pw)
-            server.sendmail(user, [to_addr], msg.as_string())
-        return True, f"Email sent to {to_addr}"
-    except Exception as exc:
-        return False, f"SMTP error: {exc}"
+    context = ssl.create_default_context()
+    attempts = [(port, port == 465)]
+    if port == 587:
+        attempts.append((465, True))
+    elif port == 465:
+        attempts.append((587, False))
+
+    last_err = ""
+    for try_port, use_ssl in attempts:
+        try:
+            if use_ssl:
+                with smtplib.SMTP_SSL(host, try_port, timeout=15, context=context) as server:
+                    server.ehlo()
+                    server.login(user, pw)
+                    server.sendmail(user, [to_addr], msg.as_string())
+            else:
+                with smtplib.SMTP(host, try_port, timeout=15) as server:
+                    server.ehlo()
+                    server.starttls(context=context)
+                    server.ehlo()
+                    server.login(user, pw)
+                    server.sendmail(user, [to_addr], msg.as_string())
+            return True, f"Email sent to {to_addr} (port {try_port})"
+        except (smtplib.SMTPAuthenticationError, smtplib.SMTPServerDisconnected) as exc:
+            if "gmail.com" in host.lower():
+                if len(pw) != 16:
+                    return (
+                        False,
+                        f"Gmail rejected login (535 BadCredentials): your saved password is {len(pw)} characters, "
+                        f"not a 16-character Google App Password. Turn on 2-Step Verification and create one at "
+                        f"https://myaccount.google.com/apppasswords (do NOT use your normal Gmail password).",
+                    )
+                return (
+                    False,
+                    "Gmail rejected login (535 BadCredentials) — verify your Gmail address and 16-character App Password at https://myaccount.google.com/apppasswords.",
+                )
+            return False, f"SMTP Auth failed: {exc}"
+        except Exception as exc:
+            last_err = f"port {try_port}: {exc}"
+
+    return False, f"SMTP error ({last_err})"
 
 
 def send_ntfy_push(title: str, message: str, click_url: str = "", cfg: Optional[Dict[str, Any]] = None) -> Tuple[bool, str]:
     """Optional outbound-only mobile push via ntfy.sh (zero open ports on PC)."""
     cfg = cfg or load_alerts_config()
-    topic = str(cfg.get("ntfy_topic") or "").strip().strip("/")
+    raw_topic = str(cfg.get("ntfy_topic") or "").strip()
+    # Allow user to paste either "my-topic" or "https://ntfy.sh/my-topic"
+    if raw_topic.startswith("http://") or raw_topic.startswith("https://"):
+        topic = raw_topic.rstrip("/").rsplit("/", 1)[-1]
+    else:
+        topic = raw_topic.strip("/")
     if not cfg.get("ntfy_enabled") or not topic:
         return False, "ntfy disabled"
     url = f"https://ntfy.sh/{topic}"
-    headers = {"Title": title[:120], "Priority": "high", "Tags": "chart_with_upwards_trend"}
-    if click_url:
-        headers["Click"] = click_url
+    headers = {
+        "Title": _ascii_header(title, 120) or "NSE Terminal Alert",
+        "Priority": "high",
+        "Tags": "chart_with_upwards_trend",
+        "User-Agent": "NSE-Intelligence-Terminal/2.0",
+    }
+    if click_url and click_url.startswith(("http://", "https://")):
+        headers["Click"] = _ascii_header(click_url, 500)
     try:
+        ctx = ssl.create_default_context()
         req = urllib.request.Request(url, data=message.encode("utf-8"), headers=headers, method="POST")
-        with urllib.request.urlopen(req, timeout=10) as resp:
-            return True, f"ntfy push sent ({resp.status})"
+        with urllib.request.urlopen(req, timeout=12, context=ctx) as resp:
+            return True, f"ntfy push sent to '{topic}' ({resp.status})"
     except Exception as exc:
         return False, f"ntfy error: {exc}"
 

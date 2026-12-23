@@ -1,0 +1,8 @@
+ticker,name,sector,year,revenue_kes_b,net_profit_kes_b,operating_cash_flow_kes_b,eps_kes,dps_kes,special_dps_kes,total_dps_kes,directors_fees_kes_m,npl_ratio_pct,ocf_to_net_profit_ratio,payout_ratio_pct
+SCAN,WPP Scangroup Plc,Commercial & Services,2019,3.55,0.49,0.35,1.14,0.5,0.0,0.5,28.0,0.0,0.71,43.9
+SCAN,WPP Scangroup Plc,Commercial & Services,2020,2.25,0.48,0.22,1.11,8.0,0.0,8.0,26.0,0.0,0.46,720.7
+SCAN,WPP Scangroup Plc,Commercial & Services,2021,2.15,-0.04,0.05,-0.09,0.0,0.0,0.0,24.0,0.0,-1.25,0.0
+SCAN,WPP Scangroup Plc,Commercial & Services,2022,2.08,0.06,0.12,0.14,0.0,0.0,0.0,23.0,0.0,2.0,0.0
+SCAN,WPP Scangroup Plc,Commercial & Services,2023,1.95,0.13,0.18,0.3,0.0,0.0,0.0,22.0,0.0,1.38,0.0
+SCAN,WPP Scangroup Plc,Commercial & Services,2024,1.82,-0.45,-0.15,-1.04,0.0,0.0,0.0,22.0,0.0,0.33,0.0
+SCAN,WPP Scangroup Plc,Commercial & Services,2025,1.7,-0.74,-0.22,-1.71,0.0,0.0,0.0,21.0,0.0,0.3,0.0

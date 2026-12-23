@@ -1,0 +1,8 @@
+ticker,name,sector,year,revenue_kes_b,net_profit_kes_b,operating_cash_flow_kes_b,eps_kes,dps_kes,special_dps_kes,total_dps_kes,directors_fees_kes_m,npl_ratio_pct,ocf_to_net_profit_ratio,payout_ratio_pct
+QMRT,Quick Mart PLC,Consumer & Retail,2019,15.5,0.09,0.45,0.02,0.0,0.0,0.0,18.0,0.0,5.0,0.0
+QMRT,Quick Mart PLC,Consumer & Retail,2020,20.1,0.12,0.65,0.03,0.0,0.0,0.0,20.0,0.0,5.42,0.0
+QMRT,Quick Mart PLC,Consumer & Retail,2021,25.68,0.18,0.95,0.05,0.0,0.0,0.0,24.0,0.0,5.28,0.0
+QMRT,Quick Mart PLC,Consumer & Retail,2022,32.4,0.42,1.4,0.11,0.0,0.0,0.0,28.0,0.0,3.33,0.0
+QMRT,Quick Mart PLC,Consumer & Retail,2023,39.8,0.78,2.1,0.2,0.0,0.0,0.0,32.0,0.0,2.69,0.0
+QMRT,Quick Mart PLC,Consumer & Retail,2024,45.2,1.15,2.85,0.29,0.0,0.0,0.0,38.0,0.0,2.48,0.0
+QMRT,Quick Mart PLC,Consumer & Retail,2025,50.43,1.51,3.6,0.38,0.5,0.0,0.5,44.0,0.0,2.38,131.6

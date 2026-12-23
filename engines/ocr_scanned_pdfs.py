@@ -131,6 +131,7 @@ def ocr_single_pdf(pdf_path: Path, ps_script: Path, dpi: int = 185) -> Tuple[str
                 check=True,
                 stdout=subprocess.DEVNULL,
                 stderr=subprocess.PIPE,
+                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0x08000000),
             )
             if out_json.exists():
                 new_data = json.loads(out_json.read_text(encoding="utf-8-sig"))
